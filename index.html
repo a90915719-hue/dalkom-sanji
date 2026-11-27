@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>🍊 달콤산지 (DALKOM SANJI) | AI 과일 매니저 수아 · 산지직송 특가</title>
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="🍊 달콤산지 (DALKOM SANJI) | AI 매니저 수아 산지직송 특가">
+  <meta property="og:description" content="당일 새벽 수확 제주 감귤·청송 가공사과·청도 단감! AI 과일 매니저 수아가 직접 얼굴을 보고 산지직송 특가를 안내해 드립니다.">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="달콤산지">
+  <meta name="theme-color" content="#FF6B00">
+  <link rel="icon" type="image/png" href="./icon-192.png">
+  <link rel="apple-touch-icon" href="./icon-192.png">
+  <link rel="manifest" href="./manifest.json">
+  <style>
+    :root {
+      --bg-deep: #1A110B;
+      --bg-panel: #261810;
+      --bg-card: #322015;
+      --orange: #FF7A1A;
+      --orange-bright: #FFB067;
+      --green: #22C55E;
+      --green-dark: #15803D;
+      --cream: #FFFBF5;
+      --muted: #D6C3B3;
+      --border: rgba(255, 160, 80, 0.30);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Malgun Gothic', 'Pretendard', -apple-system, sans-serif; -webkit-tap-highlight-color: transparent; }
+    html { scroll-behavior: smooth; }
+    body {
+      background: var(--bg-deep);
+      color: var(--cream);
+      line-height: 1.55;
+      padding-bottom: 110px;
+      background-image:
+        radial-gradient(circle at 18% 0%, rgba(255, 122, 26, 0.22) 0%, transparent 48%),
+        radial-gradient(circle at 86% 14%, rgba(34, 197, 94, 0.14) 0%, transparent 45%);
+    }
+
+    .top-bar {
+      background: linear-gradient(90deg, #C2410C, #EA580C, #15803D);
+      color: #fff;
+      text-align: center;
+      padding: 8px 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+    .top-bar span { color: #FEF08A; }
+
+    header {
+      position: sticky; top: 0; z-index: 1000;
+      background: rgba(26, 17, 11, 0.94);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 16px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+    .brand img { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid var(--orange); background: #fff; }
+    .brand-eng { font-size: 0.62rem; font-weight: 900; color: var(--orange-bright); letter-spacing: 1.6px; }
+    .brand-name { font-size: 1.15rem; font-weight: 900; color: #fff; line-height: 1.15; }
+    .brand-sub { font-size: 0.68rem; color: #86EFAC; font-weight: 700; }
+
+    .hdr-btns { display: flex; gap: 7px; align-items: center; }
+    .hdr-btn {
+      text-decoration: none; font-weight: 900; font-size: 0.78rem; padding: 8px 12px;
+      border-radius: 50px; white-space: nowrap; cursor: pointer; border: none;
+    }
+    .hdr-admin { background: rgba(255, 176, 103, 0.16); border: 1px solid var(--orange-bright); color: var(--orange-bright); }
+    .hdr-install { background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; }
+
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 18px 14px; }
+
+    /* AI 말하는 영상 비서 스튜디오 */
+    .studio {
+      background: linear-gradient(155deg, rgba(50, 32, 21, 0.96) 0%, rgba(24, 15, 10, 0.99) 100%);
+      border: 2px solid rgba(255, 150, 60, 0.65);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+      margin-bottom: 24px;
+    }
+    .studio-head {
+      display: flex; align-items: center; justify-content: space-between;
+      flex-wrap: wrap; gap: 8px; padding-bottom: 12px; margin-bottom: 16px;
+      border-bottom: 1px solid rgba(255, 176, 103, 0.2);
+    }
+    .live-pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(255, 122, 26, 0.18); border: 1px solid var(--orange);
+      color: var(--orange-bright); font-size: 0.74rem; font-weight: 900;
+      padding: 4px 10px; border-radius: 50px;
+    }
+    .live-pill.speaking { background: rgba(34, 197, 94, 0.22); border-color: #4ADE80; color: #DCFCE7; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--orange); animation: pulse 1.4s infinite; }
+    .live-pill.speaking .live-dot { background: #4ADE80; }
+    @keyframes pulse { 0%,100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.4); opacity: 0.5; } }
+
+    .studio-title { font-size: 1.18rem; font-weight: 900; }
+    .studio-title span { color: var(--orange-bright); }
+
+    .studio-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
+    @media (max-width: 780px) { .studio-grid { grid-template-columns: 1fr; } }
+
+    .stage {
+      position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 440px;
+      border-radius: 18px; overflow: hidden; background: #140D08;
+      border: 2px solid var(--orange); box-shadow: 0 12px 32px rgba(0,0,0,0.55);
+      cursor: pointer; user-select: none; margin: 0 auto;
+    }
+    .motion-box {
+      position: absolute; inset: -3%; width: 106%; height: 106%;
+      will-change: transform; transition: transform 0.12s ease-out;
+      animation: breath 4.8s ease-in-out infinite;
+    }
+    @keyframes breath {
+      0%,100% { transform: scale(1.0) translate3d(0,0,0) rotate(0deg); }
+      40% { transform: scale(1.02) translate3d(0,-3px,0) rotate(0.4deg); }
+      75% { transform: scale(1.01) translate3d(1px,-1px,0) rotate(-0.3deg); }
+    }
+    .avatar-img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 14%; pointer-events: none;
+    }
+    #avatarTalk { opacity: 0; will-change: opacity; }
+
+    .vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(180deg, rgba(26,17,11,0.35) 0%, transparent 22%, transparent 56%, rgba(26,17,11,0.92) 100%);
+    }
+    .stage-top {
+      position: absolute; top: 10px; left: 10px; right: 10px;
+      display: flex; justify-content: space-between; align-items: center; z-index: 5;
+    }
+    .mgr-tag {
+      background: rgba(26,17,11,0.82); border: 1px solid rgba(255,176,103,0.45);
+      border-radius: 10px; padding: 5px 10px; line-height: 1.2;
+    }
+    .mgr-tag b { display: block; font-size: 0.78rem; color: #fff; }
+    .mgr-tag span { font-size: 0.65rem; color: #86EFAC; font-weight: 700; }
+
+    .wave-bar {
+      position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: flex-end; gap: 4px; height: 24px; z-index: 6; opacity: 0; transition: opacity 0.2s;
+    }
+    .wave-bar.on { opacity: 1; }
+    .wave-bar i {
+      display: block; width: 4px; height: 6px; border-radius: 4px;
+      background: linear-gradient(180deg, #FEF08A, #FF6B00); transition: height 0.08s;
+    }
+
+    .caption-box {
+      position: absolute; bottom: 12px; left: 10px; right: 10px; z-index: 6;
+      background: rgba(15, 10, 6, 0.86); border: 1px solid rgba(255, 176, 103, 0.45);
+      border-radius: 12px; padding: 9px 12px; text-align: center;
+      font-size: 0.84rem; font-weight: 800; color: #FEF9C3; min-height: 46px;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    .tap-overlay {
+      position: absolute; inset: 0; z-index: 8;
+      display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
+      padding: 20px 14px 24px;
+      background: linear-gradient(180deg, transparent 42%, rgba(20,12,7,0.92) 100%);
+      transition: opacity 0.25s;
+    }
+    .tap-overlay.hidden { opacity: 0; pointer-events: none; }
+    .play-cta {
+      background: linear-gradient(135deg, #FF7A1A, #EA580C);
+      color: #fff; font-weight: 900; font-size: 0.95rem;
+      padding: 12px 22px; border-radius: 999px;
+      box-shadow: 0 8px 24px rgba(234,88,12,0.55);
+      border: 2px solid #FEF08A; animation: pulse 1.8s infinite;
+    }
+    .tap-sub { font-size: 0.75rem; color: #FDE68A; margin-top: 8px; font-weight: 700; }
+
+    /* 오른쪽 주제 버튼 & 안내 패널 */
+    .topic-list { display: grid; gap: 10px; }
+    .topic-btn {
+      width: 100%; text-align: left; cursor: pointer;
+      background: rgba(255,255,255,0.05); border: 1.5px solid rgba(255,176,103,0.28);
+      border-radius: 14px; padding: 13px 15px; color: #fff;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      transition: all 0.16s;
+    }
+    .topic-btn:hover { background: rgba(255,122,26,0.16); border-color: var(--orange); }
+    .topic-btn.active {
+      background: linear-gradient(135deg, rgba(255,122,26,0.28), rgba(21,128,61,0.22));
+      border-color: #FEF08A; box-shadow: 0 0 18px rgba(255,122,26,0.28);
+    }
+    .topic-btn b { display: block; font-size: 0.95rem; color: #fff; }
+    .topic-btn span { font-size: 0.77rem; color: var(--muted); }
+    .topic-play {
+      background: var(--orange); color: #fff; font-size: 0.74rem; font-weight: 900;
+      padding: 6px 11px; border-radius: 999px; white-space: nowrap;
+    }
+
+    .speech-bubble {
+      margin-top: 14px; background: rgba(255,251,245,0.06);
+      border-left: 4px solid var(--orange); border-radius: 10px;
+      padding: 13px 15px; font-size: 0.87rem; color: #FDE6D2;
+    }
+
+    .quick-actions { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-top: 14px; }
+    .act-btn {
+      text-decoration: none; text-align: center; font-weight: 900; font-size: 0.86rem;
+      padding: 12px 14px; border-radius: 12px; display: block;
+    }
+    .act-orange { background: linear-gradient(135deg, #FF7A1A, #EA580C); color: #fff; }
+    .act-green { background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; }
+    .act-dark { background: #3B281B; border: 1px solid var(--orange-bright); color: #FEF08A; }
+
+    /* 오늘의 산지직송 상품 쇼케이스 */
+    .sec-title { font-size: 1.25rem; font-weight: 900; margin: 26px 0 14px; display: flex; align-items: center; gap: 8px; }
+    .sec-title span { color: var(--orange-bright); }
+    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
+    .prod-card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
+    }
+    .prod-tag {
+      display: inline-block; background: rgba(34,197,94,0.2); color: #86EFAC;
+      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .prod-card h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
+    .prod-card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
+    .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
+    .price { font-size: 1.35rem; font-weight: 900; color: #FEF08A; }
+    .origin { font-size: 0.75rem; color: var(--orange-bright); font-weight: 700; }
+
+    /* 1초 PWA 설치 배너 */
+    .pwa-banner {
+      position: fixed; bottom: 0; left: 0; right: 0; z-index: 2000;
+      background: linear-gradient(90deg, #1C1917, #7C2D12);
+      border-top: 2px solid var(--orange);
+      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .pwa-banner b { font-size: 0.9rem; display: block; }
+    .pwa-banner span { font-size: 0.74rem; color: #FDBA74; }
+    .pwa-btn {
+      background: #22C55E; color: #fff; border: none; border-radius: 999px;
+      padding: 10px 16px; font-weight: 900; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+    }
+    .toast {
+      position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
+      background: #15803D; color: #fff; padding: 10px 18px; border-radius: 999px;
+      font-weight: 800; font-size: 0.84rem; display: none; z-index: 3000;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.35);
+    }
+  </style>
+</head>
+<body>
+
+<div class="top-bar">🍊 당일 새벽 수확 · 산지직송 신선농산물 <span>부가세 면세 특가</span> · 100% 신선 안심보장!</div>
+
+<header>
+  <a href="./" class="brand">
+    <img src="./icon-192.png" alt="달콤산지 로고">
+    <div>
+      <div class="brand-eng">DALKOM SANJI</div>
+      <div class="brand-name">달콤산지</div>
+      <div class="brand-sub">산지직송 AI 스마트 과일마켓</div>
+    </div>
+  </a>
+  <div class="hdr-btns">
+    <a href="./admin.html" class="hdr-btn hdr-admin">⚙️ 사장님 5단계 자동화본부</a>
+    <button class="hdr-btn hdr-install" onclick="installApp()">📲 1초 앱설치</button>
+  </div>
+</header>
+
+<div class="wrap">
+  <!-- 1. AI 말하는 영상 안내 비서 -->
+  <section class="studio">
+    <div class="studio-head">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+        <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveTxt">AI 매니저 대기중</span></span>
+        <div class="studio-title">달콤산지 <span>AI 과일 매니저 수아</span> 실시간 영상 안내</div>
+      </div>
+      <span style="font-size:0.74rem;color:#86EFAC;font-weight:800">🔊 터치하면 성우급 음성으로 직접 안내합니다</span>
+    </div>
+
+    <div class="studio-grid">
+      <!-- 왼쪽 아바타 무대 -->
+      <div class="stage" onclick="togglePlayCurrent()">
+        <div class="motion-box" id="motionBox">
+          <img src="./avatar_idle.png" class="avatar-img" id="avatarIdle" alt="달콤산지 AI 매니저 수아">
+          <img src="./avatar_talk.png" class="avatar-img" id="avatarTalk" alt="달콤산지 AI 매니저 수아 말하는 모습">
+        </div>
+        <div class="vignette"></div>
+        <div class="stage-top">
+          <div class="mgr-tag">
+            <b>AI 매니저 수아</b>
+            <span>달콤산지 산지직송 전담</span>
+          </div>
+          <button class="hdr-btn" style="background:rgba(0,0,0,0.7);color:#FEF08A;border:1px solid #FFB067;padding:5px 10px" onclick="event.stopPropagation();stopAudio()">⏹ 정지</button>
+        </div>
+        <div class="wave-bar" id="waveBar">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <div class="caption-box" id="captionBox">🍊 화면을 터치하시면 수아가 산지직송 특가를 직접 안내해 드립니다!</div>
+        <div class="tap-overlay" id="tapOverlay">
+          <div class="play-cta">▶ 달콤 매니저 수아 영상 듣기</div>
+          <div class="tap-sub">산지직송 특가 · 100% 신선 안심보장 안내</div>
+        </div>
+      </div>
+
+      <!-- 오른쪽 원터치 주제 버튼 -->
+      <div>
+        <div class="topic-list" id="topicList">
+          <button class="topic-btn active" onclick="playTrack(0, this)">
+            <div>
+              <b>🍊 1. 달콤산지 산지직송 인사 + 오늘의 특가</b>
+              <span>마트보다 3배 신선한 당일 새벽 수확 직배송</span>
+            </div>
+            <span class="topic-play">▶ 듣기</span>
+          </button>
+          <button class="topic-btn" onclick="playTrack(1, this)">
+            <div>
+              <b>🔥 2. 1등 인기 · 제주 감귤 & 청송 가공사과</b>
+              <span>비파괴 고당도 선별 · 가정용 알뜰 대용량</span>
+            </div>
+            <span class="topic-play">▶ 듣기</span>
+          </button>
+          <button class="topic-btn" onclick="playTrack(2, this)">
+            <div>
+              <b>🚀 3. 무재고 위탁판매 · AI 자동화 시스템 소개</b>
+              <span>재고 0원 · 면세 혜택 · 5단계 스마트 유통</span>
+            </div>
+            <span class="topic-play">▶ 듣기</span>
+          </button>
+          <button class="topic-btn" onclick="playTrack(3, this)">
+            <div>
+              <b>✅ 4. 100% 신선 안심보장 & 과일 보관 꿀팁</b>
+              <span>파손·무름 24시간 내 100% 책임 재발송</span>
+            </div>
+            <span class="topic-play">▶ 듣기</span>
+          </button>
+        </div>
+
+        <div class="speech-bubble" id="speechBubble">
+          ✨ <b>안녕하세요! 달콤산지 AI 매니저 수아입니다.</b> 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 성우급 음성으로 산지직송 특가와 안심보장을 직접 안내해 드립니다!
+        </div>
+
+        <div class="quick-actions">
+          <a href="#products" class="act-btn act-orange">🛒 오늘의 산지직송 특가 보기</a>
+          <a href="./admin.html" class="act-btn act-dark">⚙️ 5단계 위탁 자동화 컨트롤센터</a>
+          <a href="javascript:shareSite()" class="act-btn act-green">💬 카톡으로 사이트 공유하기</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. 오늘의 산지직송 특가 -->
+  <h2 class="sec-title" id="products">🔥 오늘의 <span>산지직송 베스트</span> (당일 새벽 수확)</h2>
+  <div class="prod-grid">
+    <div class="prod-card">
+      <div>
+        <span class="prod-tag">면세특가 · 1등 인기</span>
+        <h3>제주 서귀포 노지 꼬마감귤 5kg</h3>
+        <p>강제착색·왁스 ZERO! 비파괴 12~14 Brix 고당도 선별 가정용 알뜰팩</p>
+      </div>
+      <div>
+        <div class="price-row"><span class="price">12,900원</span><span class="origin">제주 서귀포 직배송</span></div>
+        <a href="https://www.coupang.com/np/search?q=%EA%BC%AC%EB%A7%88%EA%B0%90%EA%B7%A4+5kg" target="_blank" class="act-btn act-orange">쿠팡 최저가 시세 확인 ↗</a>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div>
+        <span class="prod-tag">블루오션 · 대용량</span>
+        <h3>청송 꿀 가공사과 (주스·가정용) 10kg</h3>
+        <p>겉면 약간의 흠집만 있을 뿐 속은 꿀이 꽉 찬 아삭한 청송 산지직송 부사</p>
+      </div>
+      <div>
+        <div class="price-row"><span class="price">24,900원</span><span class="origin">경북 청송 직배송</span></div>
+        <a href="https://www.coupang.com/np/search?q=%EA%B0%80%EA%B3%B5%EC%82%AC%EA%B3%BC+10kg" target="_blank" class="act-btn act-orange">쿠팡 최저가 시세 확인 ↗</a>
+      </div>
+    </div>
+
+    <div class="prod-card">
+      <div>
+        <span class="prod-tag">가성비 · 재구매 1위</span>
+        <h3>청도 단감 가정용 실속 흠과 5kg</h3>
+        <p>아삭하고 달콤한 제철 청도 단감! 받으셔서 서늘하게 두시면 더 달아집니다</p>
+      </div>
+      <div>
+        <div class="price-row"><span class="price">15,900원</span><span class="origin">경북 청도 직배송</span></div>
+        <a href="https://www.coupang.com/np/search?q=%EC%B2%AD%EB%8F%84+%EB%8B%A8%EA%B0%90+5kg" target="_blank" class="act-btn act-orange">쿠팡 최저가 시세 확인 ↗</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 하단 1초 PWA 설치 배너 -->
+<div class="pwa-banner" id="pwaBanner">
+  <div>
+    <b>📲 달콤산지 홈화면 1초 앱설치</b>
+    <span>앱처럼 바탕화면에 꺼내두고 산지직송 특가 & 자동화 본부 바로 열기</span>
+  </div>
+  <button class="pwa-btn" onclick="installApp()">1초 설치</button>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const TRACKS = [
+  {
+    src: './audio/track1_intro.mp3',
+    bubble: '🍊 <b>당일 새벽 수확 · 산지직송!</b> 마트보다 3배 신선한 프리미엄 과일을 중간 유통 거품 없이 농장에서 바로 보내드립니다.',
+    captions: [
+      [0.0, '🍊 안녕하세요! 달콤산지 AI 과일 매니저 수아입니다!'],
+      [0.26, '마트보다 3배 신선한 당일 새벽 수확 과일을'],
+      [0.52, '중간 유통 거품 싹 빼고 농장에서 바로 보내드립니다!'],
+      [0.76, '아래 오늘의 산지직송 특가와 안심보장을 확인해 보세요! ✨']
+    ]
+  },
+  {
+    src: './audio/track2_best.mp3',
+    bubble: '🔥 <b>지금 주문 폭주 1등 상품!</b> 제주 서귀포 꼬마감귤 5kg & 청송 꿀 가공사과 10kg! 비파괴 당도 선별로 실패 없는 달콤함을 약속합니다.',
+    captions: [
+      [0.0, '🔥 지금 가장 주문이 폭주하는 1등 인기 상품!'],
+      [0.25, '제주 서귀포 노지 꼬마감귤 5kg과'],
+      [0.50, '주스용·가정용 대박 난 청송 꿀 가공사과 10kg입니다!'],
+      [0.75, '비파괴 당도 선별 & 무왁스 재배로 달콤함이 살아있어요! 🍊']
+    ]
+  },
+  {
+    src: './audio/track3_biz.mp3',
+    bubble: '🚀 <b>무재고 위탁판매 AI 자동화 본부!</b> 상단 [사장님 5단계 자동화본부]에서 키워드 발굴·마진 계산·상세페이지·쿠팡 CSV까지 원클릭으로 사용하세요.',
+    captions: [
+      [0.0, '🚀 달콤산지는 전국 농장 직연결 AI 위탁판매 시스템도 운영합니다!'],
+      [0.32, '재고 0원! 신선농산물 부가세 면세 혜택!'],
+      [0.64, '상세페이지부터 쿠팡 등록·발주까지 원클릭 자동화! ⚡']
+    ]
+  },
+  {
+    src: './audio/track4_care.mp3',
+    bubble: '✅ <b>100% 신선 안심보장!</b> 배송 중 과일이 무르거나 파손되어도 24시간 내 사진만 보내주시면 100% 책임 재발송 또는 환불해 드립니다.',
+    captions: [
+      [0.0, '✅ 혹시 배송 중 과일이 무르거나 파손되어도 걱정 마세요!'],
+      [0.32, '수령 후 24시간 안에 사진만 보내주시면'],
+      [0.62, '달콤산지가 100% 책임 재발송 또는 환불해 드립니다!'],
+      [0.84, '받으시면 즉시 박스를 열어 서늘한 곳에 보관해 주세요! 🍀']
+    ]
+  }
+];
+
+let audio = new Audio();
+let audioCtx = null, analyser = null, srcNode = null, rafId = null;
+let currentIdx = 0;
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2500);
+}
+
+function setupAudioAnalyser() {
+  if (audioCtx) return;
+  try {
+    audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    analyser = audioCtx.createAnalyser();
+    analyser.fftSize = 128;
+    srcNode = audioCtx.createMediaElementSource(audio);
+    srcNode.connect(analyser);
+    analyser.connect(audioCtx.destination);
+  } catch (e) {}
+}
+
+function renderLipSync() {
+  if (audio.paused || audio.ended) {
+    document.getElementById('avatarTalk').style.opacity = 0;
+    document.getElementById('waveBar').classList.remove('on');
+    document.getElementById('livePill').classList.remove('speaking');
+    document.getElementById('liveTxt').textContent = 'AI 매니저 대기중';
+    return;
+  }
+  let level = 0;
+  if (analyser) {
+    const data = new Uint8Array(analyser.frequencyBinCount);
+    analyser.getByteFrequencyData(data);
+    let sum = 0;
+    for (let i = 2; i < 28; i++) sum += data[i];
+    level = sum / 26 / 255;
+  } else {
+    level = (Math.sin(Date.now() / 75) + 1) * 0.4;
+  }
+  const openVal = level > 0.08 ? Math.min(1, level * 2.4) : 0;
+  document.getElementById('avatarTalk').style.opacity = openVal.toFixed(2);
+
+  // 파형 바 애니메이션
+  const bars = document.querySelectorAll('#waveBar i');
+  bars.forEach((b, idx) => {
+    const h = Math.max(5, Math.min(24, (level * 36) * (0.6 + Math.abs(Math.sin(Date.now() / 110 + idx)))));
+    b.style.height = h + 'px';
+  });
+
+  // 실시간 자막 동기화
+  if (audio.duration > 0) {
+    const ratio = audio.currentTime / audio.duration;
+    const caps = TRACKS[currentIdx].captions;
+    let txt = caps[0][1];
+    for (const [t, c] of caps) { if (ratio >= t) txt = c; }
+    document.getElementById('captionBox').textContent = txt;
+  }
+  rafId = requestAnimationFrame(renderLipSync);
+}
+
+function playTrack(idx, btn) {
+  currentIdx = idx;
+  document.querySelectorAll('.topic-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  else document.querySelectorAll('.topic-btn')[idx].classList.add('active');
+
+  document.getElementById('speechBubble').innerHTML = TRACKS[idx].bubble;
+  document.getElementById('tapOverlay').classList.add('hidden');
+  setupAudioAnalyser();
+  if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+
+  audio.src = TRACKS[idx].src;
+  audio.play().then(() => {
+    document.getElementById('waveBar').classList.add('on');
+    document.getElementById('livePill').classList.add('speaking');
+    document.getElementById('liveTxt').textContent = '수아가 안내 중';
+    cancelAnimationFrame(rafId);
+    renderLipSync();
+  }).catch(() => {
+    showToast('🔊 화면을 한 번 더 터치하시면 음성이 재생됩니다.');
+  });
+}
+
+function togglePlayCurrent() {
+  if (!audio.paused && !audio.ended) {
+    stopAudio();
+  } else {
+    playTrack(currentIdx);
+  }
+}
+function stopAudio() {
+  audio.pause();
+  audio.currentTime = 0;
+  document.getElementById('avatarTalk').style.opacity = 0;
+  document.getElementById('waveBar').classList.remove('on');
+  document.getElementById('livePill').classList.remove('speaking');
+  document.getElementById('liveTxt').textContent = 'AI 매니저 대기중';
+  document.getElementById('tapOverlay').classList.remove('hidden');
+}
+audio.addEventListener('ended', () => {
+  document.getElementById('avatarTalk').style.opacity = 0;
+  document.getElementById('waveBar').classList.remove('on');
+  document.getElementById('livePill').classList.remove('speaking');
+  document.getElementById('liveTxt').textContent = '안내 완료 · 다른 주제 선택';
+});
+
+// PWA 1초 설치 & Service Worker 등록
+let deferredPrompt = null;
+if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
+}
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+});
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => { deferredPrompt = null; });
+  } else {
+    showToast('📲 스마트폰 크롬/사파리 메뉴에서 [홈 화면에 추가]를 누르시면 1초 앱설치 완료!');
+  }
+}
+function shareSite() {
+  const url = location.href;
+  const text = '🍊 [달콤산지] AI 과일 매니저 수아가 안내하는 산지직송 특가!\n👉 ' + url;
+  if (navigator.share) {
+    navigator.share({ title: '달콤산지 - 산지직송 과일마켓', text, url }).catch(() => {});
+  } else {
+    navigator.clipboard.writeText(text).then(() => showToast('💬 카톡 공유 문구가 복사되었습니다!'));
+  }
+}
+</script>
+</body>
+</html>
