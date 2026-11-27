@@ -3,13 +3,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>달콤산지 (DALKOM SANJI) — AI 과일 위탁판매 자동화 컨트롤센터</title>
+<title>달콤산지 (DALKOM SANJI) v2.0 — AI 과일 위탁판매 풀자동화 컨트롤센터</title>
 <style>
   :root {
     --orange: #FF6B00;
     --orange-dark: #EA580C;
     --green: #15803D;
-    --green-light: #DCFCE7;
     --bg: #FFFBF5;
     --card: #FFFFFF;
     --border: #FDE6D2;
@@ -17,193 +16,100 @@
     --muted: #6B7280;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
-  body {
-    font-family: 'Malgun Gothic', 'Pretendard', -apple-system, sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    line-height: 1.55;
-  }
+  body { font-family: 'Malgun Gothic', 'Pretendard', -apple-system, sans-serif; background: var(--bg); color: var(--text); line-height: 1.55; }
   header {
-    background: linear-gradient(135deg, #1C1917 0%, #292524 60%, #7C2D12 100%);
-    color: #fff;
-    padding: 18px 28px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    flex-wrap: wrap;
-    gap: 14px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.16);
+    background: linear-gradient(135deg, #1C1917 0%, #292524 58%, #7C2D12 100%);
+    color: #fff; padding: 16px 26px; display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 12px; box-shadow: 0 4px 18px rgba(0,0,0,0.16);
   }
-  .brand {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-  .brand img {
-    width: 54px;
-    height: 54px;
-    border-radius: 14px;
-    background: #fff;
-    padding: 2px;
-  }
-  .brand h1 { font-size: 22px; font-weight: 900; letter-spacing: 0.5px; }
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .brand img { width: 52px; height: 52px; border-radius: 14px; background: #fff; padding: 2px; }
+  .brand h1 { font-size: 21px; font-weight: 900; }
   .brand p { font-size: 12px; color: #FDBA74; }
-  .badges { display: flex; gap: 8px; flex-wrap: wrap; }
-  .badge {
-    background: rgba(255,255,255,0.12);
-    border: 1px solid rgba(255,255,255,0.22);
-    padding: 6px 12px;
-    border-radius: 999px;
-    font-size: 12px;
-    font-weight: 700;
-  }
+  .badges { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+  .badge { background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.24); padding: 6px 12px; border-radius: 999px; font-size: 12px; font-weight: 700; color: #fff; text-decoration: none; }
   .badge.green { background: rgba(22,163,74,0.28); border-color: #4ADE80; color: #DCFCE7; }
 
   nav.tabs {
-    display: flex;
-    gap: 8px;
-    padding: 14px 24px 0;
-    background: #FFF7ED;
-    border-bottom: 2px solid var(--border);
-    overflow-x: auto;
+    display: flex; gap: 6px; padding: 14px 22px 0; background: #FFF7ED;
+    border-bottom: 2px solid var(--border); overflow-x: auto;
   }
   nav.tabs button {
-    border: none;
-    background: transparent;
-    padding: 12px 18px;
-    font-size: 14px;
-    font-weight: 800;
-    color: #78716C;
-    cursor: pointer;
-    border-bottom: 3px solid transparent;
-    white-space: nowrap;
-    transition: all 0.15s;
+    border: none; background: transparent; padding: 12px 16px; font-size: 13.5px; font-weight: 800;
+    color: #78716C; cursor: pointer; border-bottom: 3px solid transparent; white-space: nowrap;
   }
-  nav.tabs button.active {
-    color: var(--orange-dark);
-    border-bottom-color: var(--orange);
-    background: #fff;
-    border-radius: 12px 12px 0 0;
-  }
+  nav.tabs button.active { color: var(--orange-dark); border-bottom-color: var(--orange); background: #fff; border-radius: 12px 12px 0 0; }
 
-  main { max-width: 1240px; margin: 22px auto 60px; padding: 0 20px; }
+  main { max-width: 1280px; margin: 20px auto 60px; padding: 0 18px; }
   .panel { display: none; }
   .panel.active { display: block; }
-
   .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+
   .card {
-    background: var(--card);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 20px;
-    box-shadow: 0 4px 14px rgba(234,88,12,0.06);
-    margin-bottom: 18px;
+    background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+    padding: 20px; box-shadow: 0 4px 14px rgba(234,88,12,0.06); margin-bottom: 18px;
   }
-  .card h2 {
-    font-size: 17px;
-    font-weight: 900;
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    color: #1C1917;
-  }
+  .card h2 { font-size: 17px; font-weight: 900; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
   .hint { font-size: 12.5px; color: var(--muted); margin-bottom: 14px; }
 
   label { display: block; font-size: 12.5px; font-weight: 700; margin: 10px 0 4px; color: #44403C; }
   input, select, textarea {
-    width: 100%;
-    padding: 10px 12px;
-    border: 1.5px solid #E7E5E4;
-    border-radius: 10px;
-    font-size: 14px;
-    font-family: inherit;
-    background: #FAFAF9;
+    width: 100%; padding: 9px 12px; border: 1.5px solid #E7E5E4; border-radius: 10px;
+    font-size: 13.5px; font-family: inherit; background: #FAFAF9;
   }
   input:focus, select:focus, textarea:focus { outline: none; border-color: var(--orange); background: #fff; }
-  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 10px; }
 
   .btn {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    padding: 10px 16px;
-    border: none;
-    border-radius: 10px;
-    font-size: 13.5px;
-    font-weight: 800;
-    cursor: pointer;
-    background: var(--orange);
-    color: #fff;
-    transition: transform 0.1s, opacity 0.15s;
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    padding: 9px 15px; border: none; border-radius: 10px; font-size: 13px; font-weight: 800;
+    cursor: pointer; background: var(--orange); color: #fff; transition: opacity 0.15s;
   }
   .btn:hover { opacity: 0.92; }
-  .btn:active { transform: scale(0.98); }
   .btn.green { background: var(--green); }
   .btn.dark { background: #292524; }
   .btn.outline { background: #fff; color: var(--orange-dark); border: 1.5px solid var(--orange); }
-  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+  .btn.sm { padding: 5px 10px; font-size: 12px; }
+  .btn-group { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
 
   table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
-  th, td { padding: 10px 8px; border-bottom: 1px solid #F3F4F6; text-align: left; }
+  th, td { padding: 9px 8px; border-bottom: 1px solid #F3F4F6; text-align: left; vertical-align: middle; }
   th { background: #FFF7ED; color: #9A3412; font-weight: 800; }
   .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
   .pill.best { background: #DCFCE7; color: #166534; }
   .pill.mid { background: #FEF3C7; color: #92400E; }
   .pill.bad { background: #FEE2E2; color: #991B1B; }
 
-  .kpi-box {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-    gap: 10px;
-    margin-top: 12px;
-  }
-  .kpi {
-    background: #FFF7ED;
-    border: 1px solid #FED7AA;
-    border-radius: 12px;
-    padding: 12px;
-    text-align: center;
-  }
-  .kpi .v { font-size: 20px; font-weight: 900; color: var(--orange-dark); }
+  .kpi-box { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 10px; margin-top: 12px; }
+  .kpi { background: #FFF7ED; border: 1px solid #FED7AA; border-radius: 12px; padding: 12px; text-align: center; }
+  .kpi .v { font-size: 19px; font-weight: 900; color: var(--orange-dark); }
   .kpi .k { font-size: 11.5px; color: #78716C; margin-top: 2px; }
   .kpi.profit { background: #F0FDF4; border-color: #BBF7D0; }
   .kpi.profit .v { color: var(--green); }
 
-  .preview-frame {
-    border: 2px dashed #FED7AA;
-    border-radius: 14px;
-    padding: 16px;
-    background: #fff;
-    max-height: 620px;
-    overflow-y: auto;
+  .drop-zone {
+    border: 2px dashed #FB923C; border-radius: 14px; padding: 18px; text-align: center;
+    background: #FFF7ED; cursor: pointer; margin-bottom: 12px;
   }
+  .drop-zone b { color: var(--orange-dark); font-size: 14px; }
+  .drop-zone p { font-size: 12px; color: #78716C; margin-top: 4px; }
+
+  .photo-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 6px; }
+  .photo-chip {
+    padding: 5px 10px; border-radius: 999px; border: 1px solid #FED7AA; background: #FFF7ED;
+    font-size: 12px; font-weight: 700; cursor: pointer; color: #9A3412;
+  }
+  .photo-chip:hover { background: var(--orange); color: #fff; }
+
+  .preview-frame { border: 2px dashed #FED7AA; border-radius: 14px; padding: 14px; background: #fff; max-height: 680px; overflow-y: auto; }
   .code-box {
-    background: #1C1917;
-    color: #FDE68A;
-    padding: 12px;
-    border-radius: 10px;
-    font-family: Consolas, monospace;
-    font-size: 12px;
-    max-height: 220px;
-    overflow: auto;
-    white-space: pre-wrap;
-    margin-top: 10px;
+    background: #1C1917; color: #FDE68A; padding: 12px; border-radius: 10px;
+    font-family: Consolas, monospace; font-size: 11.5px; max-height: 200px; overflow: auto; white-space: pre-wrap; margin-top: 10px;
   }
   .toast {
-    position: fixed;
-    bottom: 24px;
-    right: 24px;
-    background: #1C1917;
-    color: #fff;
-    padding: 12px 18px;
-    border-radius: 12px;
-    font-size: 13.5px;
-    font-weight: 700;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    display: none;
-    z-index: 9999;
+    position: fixed; bottom: 24px; right: 24px; background: #1C1917; color: #fff;
+    padding: 12px 18px; border-radius: 12px; font-size: 13.5px; font-weight: 700;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.25); display: none; z-index: 9999;
   }
 </style>
 </head>
@@ -211,36 +117,36 @@
 
 <header>
   <div class="brand">
-    <img src="./icon-192.png" alt="달콤산지 로고" onerror="this.style.display='none'">
+    <img src="./icon-192.png" alt="달콤산지 로고" onerror="this.src='./icon-192.png'">
     <div>
-      <h1>달콤산지 (DALKOM SANJI)</h1>
-      <p>캡틴 전용 · 농산물·과일 무재고 위탁판매 5단계 AI 자동화 컨트롤센터</p>
+      <h1>달콤산지 (DALKOM SANJI) v2.0</h1>
+      <p>전국 농장 최저가 자동필터 · 실사사진 AI 상세페이지 · 쿠팡 API 24시간 봇</p>
     </div>
   </div>
   <div class="badges">
-    <span class="badge green">부가세 면세 (신선농산물)</span>
-    <span class="badge">유지비 0원 자체 시스템</span>
+    <span class="badge green">신선농산물 부가세 면세</span>
+    <span class="badge">유지비 0원 풀자동화</span>
     <a href="./" class="badge" style="color:#FEF08A;text-decoration:none;border-color:#FEF08A">🍊 AI 매니저 수아 영상 홈으로 ↗</a>
   </div>
 </header>
 
 <nav class="tabs">
-  <button class="active" onclick="openTab('t1', this)">1단계 · 틈새 키워드 발굴</button>
-  <button onclick="openTab('t2', this)">2단계 · 농장 최저가·마진 계산</button>
-  <button onclick="openTab('t3', this)">3단계 · AI 상세페이지 1분 생성</button>
-  <button onclick="openTab('t4', this)">4단계 · 쿠팡 SEO 상품명·CSV 등록</button>
-  <button onclick="openTab('t5', this)">5단계 · 발주서 분할 & AI CS 비서</button>
+  <button class="active" onclick="openTab('t1', this)">1단계 · 틈새 키워드</button>
+  <button onclick="openTab('t2', this)">2단계 · 농장 최저가 자동필터 (UP)</button>
+  <button onclick="openTab('t3', this)">3단계 · 실사사진 AI 상세페이지 (UP)</button>
+  <button onclick="openTab('t4', this)">4단계 · 쿠팡 SEO·CSV 등록</button>
+  <button onclick="openTab('t5', this)">5단계 · 발주·송장·AI CS 봇</button>
 </nav>
 
 <main>
   <!-- 1단계 -->
   <section id="t1" class="panel active">
     <div class="card">
-      <h2>🔍 1단계: 저경쟁 틈새 과일 키워드 발굴기 (가공사과 전략 적용)</h2>
-      <p class="hint">영상 핵심: 경쟁률 2,400:1인 「사과」 대신 <b>「가공사과」「흠과」「꼬마감귤 10kg」</b>처럼 경쟁강도 1.0 이하 틈새 키워드를 조합해 바로 쿠팡/네이버 시세를 확인합니다.</p>
+      <h2>🔍 1단계: 저경쟁 틈새 과일 키워드 발굴기 (가공사과 블루오션 전략)</h2>
+      <p class="hint">경쟁률 2,400:1인 「사과」 대신 <b>「가공사과」「흠과」「꼬마감귤 10kg」</b> 같은 저경쟁 틈새 키워드 12종을 추출해 즉시 시장 시세를 확인합니다.</p>
       <div class="row">
         <div>
-          <label>과일 품목 선택</label>
+          <label>과일 품목</label>
           <select id="kwFruit">
             <option value="감귤">제주 감귤 (겨울 최강)</option>
             <option value="사과">사과 / 부사 (사계절)</option>
@@ -252,15 +158,12 @@
             <option value="샤인머스켓">김천 샤인머스켓</option>
           </select>
         </div>
+        <div><label>직접 과일명 입력</label><input id="kwCustom" placeholder="예: 천혜향, 황금향, 참외"></div>
         <div>
-          <label>직접 과일명 입력 (선택)</label>
-          <input id="kwCustom" placeholder="예: 천혜향, 황금향, 참외">
-        </div>
-        <div>
-          <label>주력 중량 (kg)</label>
+          <label>주력 중량</label>
           <select id="kwWeight">
-            <option value="5kg">5kg (가장 대중적)</option>
-            <option value="10kg">10kg (가정용 대용량 인기)</option>
+            <option value="5kg">5kg (대중적)</option>
+            <option value="10kg">10kg (대용량 인기)</option>
             <option value="3kg">3kg (1~2인 가구)</option>
             <option value="2kg">2kg (선물/프리미엄)</option>
           </select>
@@ -270,29 +173,69 @@
         <button class="btn" onclick="generateKeywords()">⚡ 황금 틈새 키워드 12개 자동 추출</button>
       </div>
       <table id="kwTable">
-        <thead>
-          <tr><th>추천 틈새 키워드</th><th>공략 포인트</th><th>예상 경쟁강도</th><th>실시간 시장 확인</th></tr>
-        </thead>
+        <thead><tr><th>추천 틈새 키워드</th><th>공략 포인트</th><th>예상 경쟁강도</th><th>실시간 시장 확인</th></tr></thead>
         <tbody></tbody>
       </table>
     </div>
   </section>
 
-  <!-- 2단계 -->
+  <!-- 2단계 (UPGRADED) -->
   <section id="t2" class="panel">
+    <div class="card">
+      <h2>🚜 2단계: 전국 농장 도매처 CSV 자동 비교 · 최저가 & 고마진(20%+) 자동 필터</h2>
+      <p class="hint">팜모닝·행운프레시·에코앤팜에서 받은 도매 상품 CSV를 올리면 <b>kg별 최저가 자동 정렬 + 면세 순수익 계산 + 20% 이상 고마진 상품 자동 추출</b> 후 버튼 하나로 3·4단계에 바로 넘깁니다!</p>
+
+      <div class="drop-zone" onclick="document.getElementById('csvFileInput').click()">
+        <b>📂 농장 도매처 CSV 파일 업로드 (클릭하여 파일 선택)</b>
+        <p>형식: 과일명, 규격중량, 농장도매처, 도매가, 택배비, 쿠팡추천판매가, 사진URL (폴더 내 <code>auto_engine/sample_farm_wholesale.csv</code> 테스트 가능)</p>
+        <input type="file" id="csvFileInput" accept=".csv" style="display:none" onchange="handleWholesaleCSV(event)">
+      </div>
+
+      <div class="row" style="align-items:end">
+        <div><label>과일 검색 필터</label><input id="fSearch" placeholder="예: 감귤, 사과, 단감..." oninput="renderWholesale()"></div>
+        <div>
+          <label>정렬 기준</label>
+          <select id="fSort" onchange="renderWholesale()">
+            <option value="rate_desc">순마진율 높은 순 (황금상품 우선)</option>
+            <option value="cost_asc">도매+택배 최저가 순</option>
+            <option value="profit_desc">1박스 순수익 높은 순</option>
+          </select>
+        </div>
+        <div>
+          <label>고마진 필터</label>
+          <select id="fMinMargin" onchange="renderWholesale()">
+            <option value="0">전체 보기</option>
+            <option value="15">순마진 15% 이상만</option>
+            <option value="20" selected>🔥 순마진 20% 이상 황금상품만</option>
+            <option value="25">💎 순마진 25% 이상 초고마진만</option>
+          </select>
+        </div>
+        <div style="display:flex;gap:6px">
+          <button class="btn outline" onclick="resetSampleDB()">🔄 전국 12종 샘플DB 복원</button>
+        </div>
+      </div>
+
+      <table id="wholesaleTable">
+        <thead>
+          <tr><th>과일명 / 규격</th><th>농장·도매처</th><th>도매+택배</th><th>추천판매가</th><th>1박스 순수익</th><th>마진율</th><th>원클릭 파이프라인</th></tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+
     <div class="grid-2">
       <div class="card">
-        <h2>💰 2단계: 과일 면세 마진 & 순수익 자동 계산기</h2>
-        <p class="hint">신선 과일은 <b>부가세 면세</b>이지만, 쿠팡 판매수수료(약 10.6%)에는 부가세(10%)가 붙습니다. 이를 정확히 반영해 진짜 순수익을 계산합니다.</p>
+        <h2>💰 개별 상품 면세 마진 정밀 계산기</h2>
         <div class="row">
-          <div><label>상품명 / 중량</label><input id="mName" value="제주 노지 감귤 5kg 가정용"></div>
-          <div><label>도매처 / 농장명</label><input id="mFarm" value="팜모닝 제주농장"></div>
+          <div><label>과일명</label><input id="mName" value="제주 노지 꼬마감귤"></div>
+          <div><label>중량</label><input id="mWeight" value="5kg"></div>
+          <div><label>농장/도매처</label><input id="mFarm" value="팜모닝 제주농장"></div>
         </div>
         <div class="row">
-          <div><label>농장 도매가 (원)</label><input id="mCost" type="number" value="5200" oninput="calcMargin()"></div>
-          <div><label>산지 택배비 (원)</label><input id="mShip" type="number" value="3000" oninput="calcMargin()"></div>
-          <div><label>쿠팡 판매가 (원)</label><input id="mPrice" type="number" value="12900" oninput="calcMargin()"></div>
-          <div><label>플랫폼 수수료 (%)</label><input id="mFee" type="number" step="0.1" value="10.6" oninput="calcMargin()"></div>
+          <div><label>도매가(원)</label><input id="mCost" type="number" value="5200" oninput="calcMargin()"></div>
+          <div><label>택배비(원)</label><input id="mShip" type="number" value="3000" oninput="calcMargin()"></div>
+          <div><label>판매가(원)</label><input id="mPrice" type="number" value="12900" oninput="calcMargin()"></div>
+          <div><label>수수료(%)</label><input id="mFee" type="number" step="0.1" value="10.6" oninput="calcMargin()"></div>
         </div>
         <div class="kpi-box">
           <div class="kpi"><div class="v" id="kFee">0원</div><div class="k">수수료(부가세포함)</div></div>
@@ -301,64 +244,74 @@
           <div class="kpi"><div class="v" id="kMonth">0만원</div><div class="k">일 30박스 월 순수익</div></div>
         </div>
         <div class="btn-group">
-          <button class="btn green" onclick="saveSourcing()">💾 내 소싱처 최저가 DB에 저장</button>
+          <button class="btn green" onclick="addSingleToDB()">➕ 위 최저가 비교표에 추가</button>
         </div>
       </div>
 
       <div class="card">
-        <h2>🚜 국내 대표 농산물 위탁 B2B 소싱처 바로가기</h2>
-        <p class="hint">사업자등록증으로 가입 후 kg별 도매가를 비교해 왼쪽 계산기에 저장하세요.</p>
+        <h2>🌐 국내 주요 농산물 위탁 B2B 도매처</h2>
         <table>
-          <thead><tr><th>소싱처</th><th>특징</th><th>바로가기</th></tr></thead>
+          <thead><tr><th>소싱처</th><th>핵심 강점</th><th>접속</th></tr></thead>
           <tbody>
-            <tr><td><b>팜모닝 도매몰</b></td><td>국내 최대 농산물 B2B · 산지직송 위탁</td><td><a href="https://farmmorning.com" target="_blank">열기 ↗</a></td></tr>
+            <tr><td><b>팜모닝 도매몰</b></td><td>국내 최대 산지직송 B2B · 엑셀 대량발주</td><td><a href="https://farmmorning.com" target="_blank">열기 ↗</a></td></tr>
             <tr><td><b>행운프레시</b></td><td>과일 전문 위탁 · 빠른 CS · 실시간 재고</td><td><a href="https://luckyfresh.co.kr" target="_blank">열기 ↗</a></td></tr>
             <tr><td><b>에코앤팜</b></td><td>친환경·제철 산지직송 과일 위탁</td><td><a href="https://econfarm.co.kr" target="_blank">열기 ↗</a></td></tr>
-            <tr><td><b>온채널 / 도매매</b></td><td>대량등록 엑셀·API 연동 지원</td><td><a href="https://www.onch3.co.kr" target="_blank">열기 ↗</a></td></tr>
+            <tr><td><b>온채널 / 도매매</b></td><td>대량등록 CSV · API 연동 지원</td><td><a href="https://www.onch3.co.kr" target="_blank">열기 ↗</a></td></tr>
           </tbody>
         </table>
       </div>
     </div>
-
-    <div class="card">
-      <h2>📋 내 농장 최저가 소싱 DB (브라우저 자동 저장)</h2>
-      <table id="sourcingTable">
-        <thead><tr><th>상품명</th><th>농장/도매처</th><th>도매+택배</th><th>판매가</th><th>순수익</th><th>마진율</th><th>관리</th></tr></thead>
-        <tbody></tbody>
-      </table>
-    </div>
   </section>
 
-  <!-- 3단계 -->
+  <!-- 3단계 (UPGRADED: 실사 과일 사진 자동 삽입!) -->
   <section id="t3" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h2>🎨 3단계: AI 상세페이지 1분 자동 생성기</h2>
-        <p class="hint">과일 정보만 입력(또는 AI 자동 채우기 클릭)하면 쿠팡·스마트스토어에 바로 붙여넣는 고전환 HTML 상세페이지가 완성됩니다.</p>
+        <h2>🎨 3단계: 실사 과일 사진 포함 AI 상세페이지 1초 자동 생성기</h2>
+        <p class="hint">고화질 과일 실사 사진 프리셋을 클릭하거나, <b>농장 사진 파일을 직접 첨부</b>하면 이미지가 완벽하게 배치된 고전환 상세페이지 HTML이 1초 만에 완성됩니다!</p>
+
+        <label>📷 과일 실사 사진 원클릭 선택 (또는 아래 파일 첨부/URL 입력)</label>
+        <div class="photo-presets">
+          <span class="photo-chip" onclick="setFruitPhoto('감귤')">🍊 제주 감귤</span>
+          <span class="photo-chip" onclick="setFruitPhoto('사과')">🍎 청송 사과</span>
+          <span class="photo-chip" onclick="setFruitPhoto('단감')">🍑 청도 단감</span>
+          <span class="photo-chip" onclick="setFruitPhoto('한라봉')">🍋 한라봉·레드향</span>
+          <span class="photo-chip" onclick="setFruitPhoto('딸기')">🍓 논산 딸기</span>
+          <span class="photo-chip" onclick="setFruitPhoto('배')">🍐 나주 배</span>
+          <span class="photo-chip" onclick="setFruitPhoto('포도')">🍇 샤인머스켓</span>
+          <span class="photo-chip" onclick="setFruitPhoto('고구마')">🍠 꿀고구마</span>
+        </div>
+
         <div class="row">
-          <div><label>과일명</label><input id="dpFruit" value="제주 서귀포 조생 노지 감귤"></div>
-          <div><label>중량/옵션</label><input id="dpWeight" value="5kg / 10kg (꼬마~로얄과)"></div>
+          <div><label>메인 대표 사진 URL</label><input id="dpImgUrl" value="https://images.unsplash.com/photo-1547514701-42782101795e?w=900&q=80" oninput="buildDetailPage()"></div>
+          <div><label>내 PC 농장 사진 직접 첨부</label><input type="file" accept="image/*" onchange="uploadLocalPhoto(event)"></div>
+        </div>
+
+        <div class="row">
+          <div><label>과일명</label><input id="dpFruit" value="제주 서귀포 노지 꼬마감귤"></div>
+          <div><label>중량/옵션</label><input id="dpWeight" value="5kg / 10kg 가정용 실속"></div>
         </div>
         <div class="row">
           <div><label>산지</label><input id="dpOrigin" value="제주특별자치도 서귀포시"></div>
-          <div><label>평균 당도</label><input id="dpBrix" value="12~14 Brix 고당도"></div>
+          <div><label>평균 당도</label><input id="dpBrix" value="12~14 Brix 비파괴 선별"></div>
         </div>
         <label>핵심 판매 포인트 (3줄)</label>
         <textarea id="dpPoints" rows="3">당일 새벽 수확 후 산지 직배송으로 마트보다 3배 신선합니다.
-강제 착색·왁스 코팅 없이 자연 그대로 키워 껍질까지 안심!
+강제 착색·왁스 코팅 ZERO! 자연 그대로 키워 껍질까지 안심!
 비파괴 당도 선별기로 깐깐하게 골라 새콤달콤 실패 없는 맛</textarea>
-        <label>보관법 및 안심 보장 안내</label>
-        <input id="dpCare" value="수령 즉시 박스를 열어 서늘한 곳에 보관하세요. 파손·무름 발생 시 24시간 내 사진 보내주시면 100% 책임 보상합니다.">
+        <label>보관법 및 100% 신선 안심 보장</label>
+        <input id="dpCare" value="수령 즉시 박스를 열어 서늘한 곳에 보관하세요. 파손·무름 발생 시 24시간 내 사진 보내주시면 100% 책임 재발송 또는 환불해 드립니다.">
+
         <div class="btn-group">
-          <button class="btn outline" onclick="autoFillDetail()">✨ AI 특징 자동 채우기</button>
-          <button class="btn" onclick="buildDetailPage()">🚀 상세페이지 1초 생성</button>
+          <button class="btn outline" onclick="autoFillDetail()">✨ AI 카피 자동 작성</button>
+          <button class="btn" onclick="buildDetailPage()">🚀 사진+상세페이지 1초 생성</button>
           <button class="btn green" onclick="copyDetailHtml()">📋 HTML 코드 복사 (쿠팡/스토어 붙여넣기)</button>
         </div>
         <div class="code-box" id="dpCode"></div>
       </div>
 
       <div class="card">
-        <h2>📱 실시간 상세페이지 미리보기</h2>
+        <h2>📱 실사 사진 포함 상세페이지 실시간 미리보기</h2>
         <div class="preview-frame" id="dpPreview"></div>
       </div>
     </div>
@@ -367,8 +320,7 @@
   <!-- 4단계 -->
   <section id="t4" class="panel">
     <div class="card">
-      <h2>🚀 4단계: 쿠팡 윙 SEO 상품명 · 연관검색어 · 대량등록 CSV 생성기</h2>
-      <p class="hint">쿠팡 알고리즘이 선호하는 상품명 구조(<b>[브랜드] + 산지 + 핵심틈새키워드 + 중량 + 한정혜택</b>)와 연관검색어 20개를 자동 생성합니다.</p>
+      <h2>🚀 4단계: 쿠팡 윙 SEO 상품명 · 태그 20개 · 대량등록 CSV 생성기</h2>
       <div class="row">
         <div><label>핵심 과일</label><input id="seoFruit" value="제주 노지 감귤"></div>
         <div><label>틈새 수식어</label><input id="seoNiche" value="가정용 꼬마 알뜰"></div>
@@ -379,12 +331,12 @@
         <button class="btn" onclick="generateSEO()">⚡ 쿠팡 SEO 상품명 & 태그 20개 생성</button>
         <button class="btn green" onclick="downloadCoupangCSV()">📥 쿠팡 윙 등록용 CSV 다운로드</button>
       </div>
-      <label style="margin-top:16px">추천 쿠팡 최적화 상품명 (클릭 시 복사)</label>
+      <label style="margin-top:14px">추천 쿠팡 알고리즘 최적화 상품명 (클릭 시 복사)</label>
       <div id="seoTitles" style="display:grid;gap:8px;margin-top:6px;"></div>
-      <label style="margin-top:16px">쿠팡 연관검색어 / 태그 20개 (그대로 복사해 붙여넣기)</label>
+      <label style="margin-top:14px">쿠팡 연관검색어 / 태그 20개</label>
       <textarea id="seoTags" rows="3" readonly></textarea>
       <div class="btn-group">
-        <button class="btn dark" onclick="copyText(document.getElementById('seoTags').value)">📋 태그 20개 원클릭 복사</button>
+        <button class="btn dark" onclick="copyText(document.getElementById('seoTags').value)">📋 태그 20개 복사</button>
       </div>
     </div>
   </section>
@@ -393,10 +345,15 @@
   <section id="t5" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h2>📦 5-1. 주문 → 농장 발주서 자동 변환기</h2>
-        <p class="hint">쿠팡 주문 내역(이름, 연락처, 주소, 상품명, 수량)을 붙여넣으면 농장 전송용 발주서 CSV로 즉시 변환합니다. (대량 파일은 폴더 내 <code>auto_engine/order_to_farm.py</code> 실행)</p>
-        <label>주문 붙여넣기 (탭 또는 쉼표 구분: 수취인, 연락처, 주소, 상품명, 수량)</label>
-        <textarea id="ordInput" rows="6">홍길동, 010-1234-5678, 충남 천안시 서북구 성정동 123, 달콤산지 제주 감귤 5kg, 1
+        <h2>🤖 5-1. 24시간 쿠팡 API 자동 발주·송장·AI CS 봇 안내</h2>
+        <p class="hint">바탕화면 폴더의 <b><code>⚙️_쿠팡API키_설정하기.bat</code></b>에 쿠팡 윙 무료 API 키를 입력한 뒤 <b><code>🤖_쿠팡_자동발주_송장_봇실행.bat</code></b>을 켜두시면 5분마다 무인 가동됩니다.</p>
+        <ul style="font-size:13.5px;padding-left:18px;line-height:1.85;color:#44403C;">
+          <li><b>주문 자동 수집</b> → 상품명 키워드 인식 → <code>auto_engine/farm_orders/</code>에 농장별 발주서 CSV 자동 분할</li>
+          <li><b>송장 자동 업로드</b> → 농장이 회신한 CSV를 <code>auto_engine/farm_invoices/</code>에 넣으면 쿠팡에 자동 기입</li>
+          <li><b>AI CS 자동 초안</b> → 미답변 고객 문의를 PC 로컬 무료 AI(Ollama)가 정중 답변 초안 작성 (<code>cs_drafts/</code>)</li>
+        </ul>
+        <label style="margin-top:12px">빠른 수동 주문 → 농장 발주서 CSV 변환</label>
+        <textarea id="ordInput" rows="4">홍길동, 010-1234-5678, 충남 천안시 서북구 성정동 123, 달콤산지 제주 감귤 5kg, 1
 김철수, 010-9876-5432, 서울시 강남구 테헤란로 45, 달콤산지 청송 가공사과 10kg, 2</textarea>
         <div class="btn-group">
           <button class="btn green" onclick="exportFarmOrder()">📥 농장 발주서 CSV 즉시 다운로드</button>
@@ -404,8 +361,7 @@
       </div>
 
       <div class="card">
-        <h2>💬 5-2. 과일 전용 AI CS 응대 비서 (원클릭 복사)</h2>
-        <p class="hint">과일 위탁판매에서 가장 자주 오는 5대 CS 문의에 대한 정중하고 평점 방어율 높은 자동 답변입니다.</p>
+        <h2>💬 5-2. 과일 5대 CS 원클릭 답변 비서</h2>
         <label>CS 유형 선택</label>
         <select id="csType" onchange="updateCS()">
           <option value="bruise">1. 배송 중 무름 / 터짐 / 파손 문의</option>
@@ -414,8 +370,8 @@
           <option value="storage">4. 보관 방법 문의</option>
           <option value="review">5. 좋은 후기 감사 답변</option>
         </select>
-        <label>AI 추천 답변 (필요 시 수정 후 원클릭 복사)</label>
-        <textarea id="csReply" rows="7"></textarea>
+        <label>AI 추천 답변 (원클릭 복사)</label>
+        <textarea id="csReply" rows="8"></textarea>
         <div class="btn-group">
           <button class="btn" onclick="copyText(document.getElementById('csReply').value)">📋 CS 답변 원클릭 복사</button>
         </div>
@@ -424,14 +380,41 @@
   </section>
 </main>
 
-<div class="toast" id="toast">복사되었습니다!</div>
+<div class="toast" id="toast"></div>
 
 <script>
+const PHOTO_PRESETS = {
+  '감귤': 'https://images.unsplash.com/photo-1547514701-42782101795e?w=900&q=80',
+  '사과': 'https://images.unsplash.com/photo-1560806887-1e4cd0b6cbd6?w=900&q=80',
+  '단감': 'https://images.unsplash.com/photo-1604977042946-1eecc30f269e?w=900&q=80',
+  '한라봉': 'https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?w=900&q=80',
+  '딸기': 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=900&q=80',
+  '배': 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?w=900&q=80',
+  '포도': 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=900&q=80',
+  '고구마': 'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=900&q=80'
+};
+
+const DEFAULT_WHOLESALE = [
+  { name: '제주 노지 꼬마감귤', weight: '5kg', farm: '팜모닝 제주농장', cost: 5200, ship: 3000, price: 12900, img: PHOTO_PRESETS['감귤'] },
+  { name: '제주 노지 꼬마감귤', weight: '5kg', farm: '행운프레시 서귀포', cost: 5800, ship: 3000, price: 12900, img: PHOTO_PRESETS['감귤'] },
+  { name: '제주 노지 가정용 감귤', weight: '10kg', farm: '팜모닝 제주농장', cost: 9400, ship: 3500, price: 19900, img: PHOTO_PRESETS['감귤'] },
+  { name: '청송 꿀 가공사과 (주스용)', weight: '10kg', farm: '행운프레시 청송', cost: 13500, ship: 3500, price: 25900, img: PHOTO_PRESETS['사과'] },
+  { name: '청송 꿀 가공사과 (주스용)', weight: '5kg', farm: '에코앤팜 안동', cost: 7800, ship: 3000, price: 16900, img: PHOTO_PRESETS['사과'] },
+  { name: '청도 단감 흠과 알뜰', weight: '5kg', farm: '에코앤팜 청도', cost: 7200, ship: 3000, price: 15900, img: PHOTO_PRESETS['단감'] },
+  { name: '제주 한라봉 못난이 가정용', weight: '3kg', farm: '팜모닝 서귀포', cost: 9800, ship: 3000, price: 19800, img: PHOTO_PRESETS['한라봉'] },
+  { name: '제주 레드향 고당도 꼬마과', weight: '3kg', farm: '행운프레시 제주', cost: 11500, ship: 3000, price: 22900, img: PHOTO_PRESETS['한라봉'] },
+  { name: '나주 신고배 가정용 흠과', weight: '5kg', farm: '온채널 나주농원', cost: 11000, ship: 3500, price: 22500, img: PHOTO_PRESETS['배'] },
+  { name: '해남 꿀고구마 한입 꼬마', weight: '5kg', farm: '팜모닝 해남', cost: 8900, ship: 3000, price: 17900, img: PHOTO_PRESETS['고구마'] },
+  { name: '논산 설향 딸기', weight: '1kg', farm: '행운프레시 논산', cost: 11800, ship: 3500, price: 22900, img: PHOTO_PRESETS['딸기'] },
+  { name: '김천 샤인머스켓 실속', weight: '2kg', farm: '에코앤팜 김천', cost: 9900, ship: 3000, price: 19900, img: PHOTO_PRESETS['포도'] }
+];
+
+let wholesaleDB = JSON.parse(localStorage.getItem('dalkom_wholesale_v2') || 'null') || [...DEFAULT_WHOLESALE];
+
 function showToast(msg) {
   const t = document.getElementById('toast');
-  t.textContent = msg;
-  t.style.display = 'block';
-  setTimeout(() => t.style.display = 'none', 2200);
+  t.textContent = msg; t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 2400);
 }
 function copyText(txt) {
   navigator.clipboard.writeText(txt).then(() => showToast('✅ 클립보드에 복사되었습니다!'));
@@ -440,12 +423,12 @@ function openTab(id, btn) {
   document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
   document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
   document.getElementById(id).classList.add('active');
-  btn.classList.add('active');
+  if (btn) btn.classList.add('active');
 }
 
 // 1단계: 틈새 키워드
 const NICHE_PATTERNS = [
-  { p: "가공용", desc: "주스·잼·베이킹 대량 구매층 (영상 핵심 0.1:1 블루오션)", level: "best", label: "매우 좋음 (블루오션)" },
+  { p: "가공용", desc: "주스·잼·베이킹 대량 구매층 (0.1:1 블루오션)", level: "best", label: "매우 좋음" },
   { p: "못난이 흠과", desc: "외관보다 가성비·당도 중시 가정용 실수요", level: "best", label: "매우 좋음" },
   { p: "가정용 알뜰", desc: "재구매율 1위 생활 소비 키워드", level: "best", label: "좋음" },
   { p: "꼬마 소과", desc: "아이 간식·1인 가구 한입 크기 선호", level: "best", label: "매우 좋음" },
@@ -465,81 +448,139 @@ function generateKeywords() {
   tbody.innerHTML = '';
   NICHE_PATTERNS.forEach(item => {
     const kw = `${item.p} ${fruit} ${weight}`;
-    const cUrl = `https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}`;
-    const nUrl = `https://search.shopping.naver.com/search/all?query=${encodeURIComponent(kw)}`;
     tbody.innerHTML += `<tr>
-      <td><b>${kw}</b></td>
-      <td>${item.desc}</td>
+      <td><b>${kw}</b></td><td>${item.desc}</td>
       <td><span class="pill ${item.level}">${item.label}</span></td>
       <td>
-        <a href="${cUrl}" target="_blank">쿠팡검색 ↗</a> &nbsp;|&nbsp;
-        <a href="${nUrl}" target="_blank">네이버쇼핑 ↗</a>
-      </td>
-    </tr>`;
+        <a href="https://www.coupang.com/np/search?q=${encodeURIComponent(kw)}" target="_blank">쿠팡 ↗</a> |
+        <a href="https://search.shopping.naver.com/search/all?query=${encodeURIComponent(kw)}" target="_blank">네이버 ↗</a>
+      </td></tr>`;
   });
 }
 
-// 2단계: 마진 계산기 & 로컬 DB
-let sourcingDB = JSON.parse(localStorage.getItem('dalkom_sourcing_db') || '[]');
-if (sourcingDB.length === 0) {
-  sourcingDB = [
-    { name: "제주 노지 감귤 5kg 가정용", farm: "팜모닝 제주농장", cost: 5200, ship: 3000, price: 12900, fee: 10.6 },
-    { name: "청송 가공사과 주스용 10kg", farm: "행운프레시 청송", cost: 13500, ship: 3500, price: 24900, fee: 10.6 },
-    { name: "청도 단감 흠과 5kg", farm: "에코앤팜 청도", cost: 7500, ship: 3000, price: 15900, fee: 10.6 }
-  ];
+// 2단계: 도매처 CSV 업로드 + 최저가/고마진 자동 필터 + 원클릭 3·4단계 전송
+function calcProfitObj(item) {
+  const feeAmt = Math.round(item.price * 0.106 * 1.1);
+  const profit = item.price - item.cost - item.ship - feeAmt;
+  const rate = item.price > 0 ? (profit / item.price) * 100 : 0;
+  return { feeAmt, profit, rate };
+}
+function handleWholesaleCSV(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const lines = e.target.result.split(/\r?\n/).filter(Boolean);
+    const parsed = [];
+    for (let i = 1; i < lines.length; i++) {
+      const c = lines[i].split(',').map(s => s.replace(/^"|"$/g, '').trim());
+      if (c.length < 5) continue;
+      parsed.push({
+        name: c[0], weight: c[1] || '5kg', farm: c[2] || '도매처',
+        cost: Number(c[3]) || 0, ship: Number(c[4]) || 3000,
+        price: Number(c[5]) || Math.round((Number(c[3]) + Number(c[4] || 3000)) * 1.55 / 100) * 100,
+        img: c[6] || PHOTO_PRESETS['감귤']
+      });
+    }
+    if (parsed.length > 0) {
+      wholesaleDB = parsed;
+      localStorage.setItem('dalkom_wholesale_v2', JSON.stringify(wholesaleDB));
+      renderWholesale();
+      showToast(`📂 농장 도매처 ${parsed.length}개 상품 자동 분석 완료!`);
+    }
+  };
+  reader.readAsText(file, 'utf-8');
+}
+function resetSampleDB() {
+  wholesaleDB = [...DEFAULT_WHOLESALE];
+  localStorage.setItem('dalkom_wholesale_v2', JSON.stringify(wholesaleDB));
+  renderWholesale();
+  showToast('🔄 전국 농장 12종 샘플 DB를 불러왔습니다!');
+}
+function renderWholesale() {
+  const q = document.getElementById('fSearch').value.trim();
+  const sortBy = document.getElementById('fSort').value;
+  const minMargin = Number(document.getElementById('fMinMargin').value) || 0;
+  let list = wholesaleDB.map((it, idx) => ({ ...it, idx, ...calcProfitObj(it) }));
+  if (q) list = list.filter(x => (x.name + x.farm + x.weight).includes(q));
+  list = list.filter(x => x.rate >= minMargin);
+  if (sortBy === 'rate_desc') list.sort((a, b) => b.rate - a.rate);
+  else if (sortBy === 'cost_asc') list.sort((a, b) => (a.cost + a.ship) - (b.cost + b.ship));
+  else if (sortBy === 'profit_desc') list.sort((a, b) => b.profit - a.profit);
+
+  const tbody = document.querySelector('#wholesaleTable tbody');
+  tbody.innerHTML = '';
+  list.forEach(r => {
+    tbody.innerHTML += `<tr>
+      <td><b>${r.name}</b> <span class="pill mid">${r.weight}</span></td>
+      <td>${r.farm}</td>
+      <td>${(r.cost + r.ship).toLocaleString()}원</td>
+      <td>${r.price.toLocaleString()}원</td>
+      <td style="color:#15803D;font-weight:900">${r.profit.toLocaleString()}원</td>
+      <td><span class="pill ${r.rate >= 20 ? 'best' : r.rate >= 14 ? 'mid' : 'bad'}">${r.rate.toFixed(1)}%</span></td>
+      <td><button class="btn sm" onclick="sendToPipeline(${r.idx})">⚡ 상세·등록 바로가기</button></td>
+    </tr>`;
+  });
+}
+function sendToPipeline(idx) {
+  const r = wholesaleDB[idx];
+  document.getElementById('dpFruit').value = r.name;
+  document.getElementById('dpWeight').value = r.weight + ' 산지직송';
+  document.getElementById('dpOrigin').value = r.farm + ' 직배송';
+  document.getElementById('dpImgUrl').value = r.img || PHOTO_PRESETS['감귤'];
+  document.getElementById('seoFruit').value = r.name;
+  document.getElementById('seoWeight').value = r.weight;
+  document.getElementById('seoPrice').value = r.price;
+  buildDetailPage();
+  generateSEO();
+  openTab('t3', document.querySelectorAll('nav.tabs button')[2]);
+  showToast(`🚀 [${r.name} ${r.weight}] 실사 상세페이지 & 쿠팡 SEO 자동 세팅 완료!`);
 }
 function calcMargin() {
   const cost = Number(document.getElementById('mCost').value) || 0;
   const ship = Number(document.getElementById('mShip').value) || 0;
   const price = Number(document.getElementById('mPrice').value) || 0;
   const feePct = Number(document.getElementById('mFee').value) || 0;
-  const feeAmt = Math.round(price * (feePct / 100) * 1.1); // 수수료 + 수수료 부가세 10%
+  const feeAmt = Math.round(price * (feePct / 100) * 1.1);
   const profit = price - cost - ship - feeAmt;
   const rate = price > 0 ? ((profit / price) * 100).toFixed(1) : 0;
-  const month = Math.round((profit * 30 * 30) / 10000);
   document.getElementById('kFee').textContent = feeAmt.toLocaleString() + '원';
   document.getElementById('kProfit').textContent = profit.toLocaleString() + '원';
   document.getElementById('kRate').textContent = rate + '%';
-  document.getElementById('kMonth').textContent = month.toLocaleString() + '만원';
+  document.getElementById('kMonth').textContent = Math.round((profit * 30 * 30) / 10000).toLocaleString() + '만원';
 }
-function renderSourcing() {
-  const tbody = document.querySelector('#sourcingTable tbody');
-  tbody.innerHTML = '';
-  sourcingDB.forEach((r, idx) => {
-    const feeAmt = Math.round(r.price * (r.fee / 100) * 1.1);
-    const profit = r.price - r.cost - r.ship - feeAmt;
-    const rate = r.price > 0 ? ((profit / r.price) * 100).toFixed(1) : 0;
-    tbody.innerHTML += `<tr>
-      <td><b>${r.name}</b></td>
-      <td>${r.farm}</td>
-      <td>${(r.cost + r.ship).toLocaleString()}원</td>
-      <td>${r.price.toLocaleString()}원</td>
-      <td style="color:#15803D;font-weight:800">${profit.toLocaleString()}원</td>
-      <td><span class="pill ${rate >= 20 ? 'best' : rate >= 12 ? 'mid' : 'bad'}">${rate}%</span></td>
-      <td><button class="btn outline" style="padding:4px 10px;font-size:12px" onclick="delSourcing(${idx})">삭제</button></td>
-    </tr>`;
-  });
-}
-function saveSourcing() {
-  sourcingDB.unshift({
+function addSingleToDB() {
+  wholesaleDB.unshift({
     name: document.getElementById('mName').value,
+    weight: document.getElementById('mWeight').value,
     farm: document.getElementById('mFarm').value,
     cost: Number(document.getElementById('mCost').value),
     ship: Number(document.getElementById('mShip').value),
     price: Number(document.getElementById('mPrice').value),
-    fee: Number(document.getElementById('mFee').value)
+    img: PHOTO_PRESETS['감귤']
   });
-  localStorage.setItem('dalkom_sourcing_db', JSON.stringify(sourcingDB));
-  renderSourcing();
-  showToast('💾 농장 소싱 DB에 저장되었습니다!');
-}
-function delSourcing(idx) {
-  sourcingDB.splice(idx, 1);
-  localStorage.setItem('dalkom_sourcing_db', JSON.stringify(sourcingDB));
-  renderSourcing();
+  localStorage.setItem('dalkom_wholesale_v2', JSON.stringify(wholesaleDB));
+  renderWholesale();
+  showToast('➕ 최저가 비교표에 추가되었습니다!');
 }
 
-// 3단계: AI 상세페이지 생성기
+// 3단계: 실사 과일 사진 자동 삽입 상세페이지
+function setFruitPhoto(key) {
+  document.getElementById('dpImgUrl').value = PHOTO_PRESETS[key];
+  buildDetailPage();
+  showToast(`📷 ${key} 고화질 실사 사진이 자동 배치되었습니다!`);
+}
+function uploadLocalPhoto(ev) {
+  const file = ev.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    document.getElementById('dpImgUrl').value = e.target.result;
+    buildDetailPage();
+    showToast('📷 내 PC 농장 사진이 상세페이지에 삽입되었습니다!');
+  };
+  reader.readAsDataURL(file);
+}
 function autoFillDetail() {
   const f = document.getElementById('dpFruit').value || '제철 과일';
   document.getElementById('dpPoints').value =
@@ -547,49 +588,52 @@ function autoFillDetail() {
     `인위적인 후숙·왁스 코팅 없이 자연 햇살 그대로 키워 껍질째 안심하고 드실 수 있습니다.\n` +
     `엄격한 당도·중량 선별을 거쳐 한 입 베어 물면 입안 가득 진한 과즙이 퍼집니다.`;
   buildDetailPage();
-  showToast('✨ AI 특징 채우기 & 상세페이지 생성 완료!');
+  showToast('✨ AI 카피 & 실사 상세페이지 1초 생성 완료!');
 }
 function buildDetailPage() {
   const fruit = document.getElementById('dpFruit').value;
   const weight = document.getElementById('dpWeight').value;
   const origin = document.getElementById('dpOrigin').value;
   const brix = document.getElementById('dpBrix').value;
+  const imgUrl = document.getElementById('dpImgUrl').value.trim();
   const points = document.getElementById('dpPoints').value.split('\n').filter(Boolean);
   const care = document.getElementById('dpCare').value;
 
   const html = `<div style="max-width:860px;margin:0 auto;font-family:'Malgun Gothic',sans-serif;color:#1C1917;line-height:1.7;border:1px solid #FED7AA;border-radius:16px;overflow:hidden;background:#fff;">
-  <div style="background:linear-gradient(135deg,#FF6B00,#EA580C);color:#fff;padding:44px 28px;text-align:center;">
-    <div style="display:inline-block;background:rgba(255,255,255,0.2);padding:6px 16px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:12px;">🍊 달콤산지 DALKOM SANJI · 산지직송</div>
-    <h1 style="font-size:32px;font-weight:900;margin:0 0 10px;">${fruit}</h1>
-    <p style="font-size:17px;margin:0;opacity:0.95;">${origin} 직배송 · ${brix} · ${weight}</p>
+  <div style="background:linear-gradient(135deg,#FF6B00,#EA580C);color:#fff;padding:36px 26px;text-align:center;">
+    <div style="display:inline-block;background:rgba(255,255,255,0.22);padding:5px 15px;border-radius:999px;font-size:13px;font-weight:700;margin-bottom:10px;">🍊 달콤산지 DALKOM SANJI · 산지직송</div>
+    <h1 style="font-size:30px;font-weight:900;margin:0 0 8px;">${fruit}</h1>
+    <p style="font-size:16px;margin:0;opacity:0.95;">${origin} · ${brix} · ${weight}</p>
   </div>
-  <div style="padding:32px 26px;background:#FFFBF5;">
-    <h2 style="font-size:22px;font-weight:900;color:#EA580C;text-align:center;margin:0 0 20px;">왜 달콤산지 ${fruit}일까요?</h2>
-    ${points.map((pt, i) => `<div style="background:#fff;border:1px solid #FED7AA;border-radius:12px;padding:16px 18px;margin-bottom:12px;display:flex;gap:12px;align-items:flex-start;">
+  ${imgUrl ? `<div style="position:relative;background:#1C1917;">
+    <img src="${imgUrl}" alt="${fruit}" style="width:100%;max-height:460px;object-fit:cover;display:block;">
+    <div style="background:#15803D;color:#fff;text-align:center;padding:10px;font-size:14px;font-weight:800;">✨ 마트 창고 NO! 농장 당일 새벽 수확 직배송 실사 ✨</div>
+  </div>` : ''}
+  <div style="padding:30px 24px;background:#FFFBF5;">
+    <h2 style="font-size:21px;font-weight:900;color:#EA580C;text-align:center;margin:0 0 18px;">왜 달콤산지 ${fruit}일까요?</h2>
+    ${points.map((pt, i) => `<div style="background:#fff;border:1px solid #FED7AA;border-radius:12px;padding:15px 18px;margin-bottom:11px;display:flex;gap:12px;align-items:flex-start;">
       <span style="background:#15803D;color:#fff;font-weight:900;border-radius:50%;min-width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;">${i+1}</span>
-      <div style="font-size:15.5px;font-weight:700;">${pt}</div>
+      <div style="font-size:15px;font-weight:700;">${pt}</div>
     </div>`).join('')}
   </div>
-  <div style="padding:28px 26px;background:#fff;border-top:1px solid #F3F4F6;">
-    <h3 style="font-size:18px;font-weight:900;margin:0 0 12px;">📋 상품 핵심 정보 (신선 농산물 면세 상품)</h3>
+  <div style="padding:26px 24px;background:#fff;border-top:1px solid #F3F4F6;">
+    <h3 style="font-size:17px;font-weight:900;margin:0 0 12px;">📋 상품 핵심 정보 (신선 농산물 면세)</h3>
     <table style="width:100%;border-collapse:collapse;font-size:14px;">
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;width:30%;border:1px solid #FED7AA;">원산지</td><td style="padding:10px;border:1px solid #FED7AA;">${origin} (국내산 100%)</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">규격 / 중량</td><td style="padding:10px;border:1px solid #FED7AA;">${weight}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">당도 기준</td><td style="padding:10px;border:1px solid #FED7AA;">${brix}</td></tr>
-      <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">배송 안내</td><td style="padding:10px;border:1px solid #FED7AA;">평일 오전 10시 이전 주문 시 당일 산지 직출고</td></tr>
+      <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">출고 안내</td><td style="padding:10px;border:1px solid #FED7AA;">평일 오전 10시 이전 주문 시 당일 산지 직출고</td></tr>
     </table>
   </div>
-  <div style="background:#F0FDF4;padding:24px 26px;border-top:2px solid #86EFAC;">
-    <h3 style="font-size:17px;font-weight:900;color:#15803D;margin:0 0 8px;">✅ 달콤산지 100% 신선 안심 보장</h3>
-    <p style="font-size:14.5px;margin:0;color:#166534;">${care}</p>
+  <div style="background:#F0FDF4;padding:22px 24px;border-top:2px solid #86EFAC;">
+    <h3 style="font-size:16.5px;font-weight:900;color:#15803D;margin:0 0 6px;">✅ 달콤산지 100% 신선 안심 보장</h3>
+    <p style="font-size:14px;margin:0;color:#166534;">${care}</p>
   </div>
 </div>`;
   document.getElementById('dpPreview').innerHTML = html;
   document.getElementById('dpCode').textContent = html;
 }
-function copyDetailHtml() {
-  copyText(document.getElementById('dpCode').textContent);
-}
+function copyDetailHtml() { copyText(document.getElementById('dpCode').textContent); }
 
 // 4단계: 쿠팡 SEO & CSV
 function generateSEO() {
@@ -601,18 +645,14 @@ function generateSEO() {
     `달콤산지 ${n} ${f} ${w} 고당도 비파괴선별 껍질째 안심 농장직배송`,
     `[산지직송] ${f} ${w} ${n} 실속팩 마트보다 신선한 새벽수확 과일`
   ];
-  const box = document.getElementById('seoTitles');
-  box.innerHTML = titles.map(t =>
+  document.getElementById('seoTitles').innerHTML = titles.map(t =>
     `<div onclick="copyText('${t}')" style="cursor:pointer;padding:11px 14px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;font-weight:800;font-size:14px;">✨ ${t} <span style="float:right;color:#EA580C;font-size:12px">클릭 복사</span></div>`
   ).join('');
-
-  const tags = [
-    f, `${f} ${w}`, `${n} ${f}`, `산지직송 ${f}`, `당일수확 ${f}`,
-    `고당도 ${f}`, `가정용 ${f}`, `알뜰 ${f}`, `못난이 ${f}`, `흠과 ${f}`,
-    `가공용 ${f}`, `주스용 ${f}`, `꼬마 ${f}`, `소과 ${f}`, `제철과일`,
-    `농장직송 과일`, `달콤산지`, `실속과일 ${w}`, `아이간식 과일`, `신선과일`
-  ];
-  document.getElementById('seoTags').value = tags.join(', ');
+  document.getElementById('seoTags').value = [
+    f, `${f} ${w}`, `${n} ${f}`, `산지직송 ${f}`, `당일수확 ${f}`, `고당도 ${f}`,
+    `가정용 ${f}`, `알뜰 ${f}`, `못난이 ${f}`, `흠과 ${f}`, `가공용 ${f}`, `주스용 ${f}`,
+    `꼬마 ${f}`, `소과 ${f}`, `제철과일`, `농장직송 과일`, `달콤산지`, `실속과일 ${w}`, `아이간식 과일`, `신선과일`
+  ].join(', ');
 }
 function downloadCoupangCSV() {
   const f = document.getElementById('seoFruit').value.trim();
@@ -623,10 +663,10 @@ function downloadCoupangCSV() {
   const csv = "\uFEFF노출상품명,판매가,면세여부,브랜드,옵션중량,연관검색어,배송유형\n" +
     `"[달콤산지] ${f} ${n} ${w} 산지직송 당일수확",${p},면세,달콤산지,${w},"${tags}",판매자직접배송\n`;
   downloadBlob(csv, `달콤산지_쿠팡등록_${f}_${w}.csv`);
-  showToast('📥 쿠팡 윙 등록용 CSV 파일이 다운로드되었습니다!');
+  showToast('📥 쿠팡 윙 등록용 CSV 다운로드 완료!');
 }
 
-// 5단계: 발주서 변환 & CS
+// 5단계: 발주 & CS
 function exportFarmOrder() {
   const lines = document.getElementById('ordInput').value.trim().split('\n').filter(Boolean);
   let csv = "\uFEFF수취인명,연락처,주소,상품명,수량,송장번호(농장기입)\n";
@@ -644,25 +684,13 @@ const CS_TEMPLATES = {
   storage: `안녕하세요, 달콤산지입니다.\n과일을 받으시면 즉시 박스를 열어 습기를 빼주시고, 무른 과일이 있다면 먼저 골라내 주세요.\n직사광선을 피해 서늘한 베란다 또는 신문지/키친타월에 싸서 냉장 보관하시면 마지막 한 알까지 싱싱하게 드실 수 있습니다.`,
   review: `소중한 후기와 별점 진심으로 감사드립니다! 🍊\n산지 농장에서 새벽마다 정성껏 선별해 보내드린 보람을 느낍니다. 앞으로도 마트보다 신선하고 달콤한 제철 과일만 엄선해 보내드리는 달콤산지가 되겠습니다. 건강하고 행복한 하루 보내세요!`
 };
-function updateCS() {
-  document.getElementById('csReply').value = CS_TEMPLATES[document.getElementById('csType').value];
-}
-
+function updateCS() { document.getElementById('csReply').value = CS_TEMPLATES[document.getElementById('csType').value]; }
 function downloadBlob(content, filename) {
   const blob = new Blob([content], { type: 'text/csv;charset=utf-8;' });
-  const a = document.createElement('a');
-  a.href = URL.createObjectURL(blob);
-  a.download = filename;
-  a.click();
+  const a = document.createElement('a'); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
 }
 
-// 초기 실행
-generateKeywords();
-calcMargin();
-renderSourcing();
-buildDetailPage();
-generateSEO();
-updateCS();
+generateKeywords(); renderWholesale(); calcMargin(); buildDetailPage(); generateSEO(); updateCS();
 </script>
 </body>
 </html>
