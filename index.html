@@ -3,10 +3,12 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
-  <title>🍊 달콤산지 (DALKOM SANJI) | AI 과일 매니저 수아 · 산지직송 특가</title>
+  <title>🍊 달콤산지 (DALKOM SANJI) | AI 가상 캐릭터 수아 · 산지직송 상품 안내</title>
+  <meta name="description" content="제주 감귤·청송 가공사과·청도 단감 등 산지직송 신선농산물을 소개하는 페이지입니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격·배송·교환·환불은 판매처(쿠팡) 정책을 따릅니다.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="🍊 달콤산지 (DALKOM SANJI) | AI 매니저 수아 산지직송 특가">
-  <meta property="og:description" content="당일 새벽 수확 제주 감귤·청송 가공사과·청도 단감! AI 과일 매니저 수아가 직접 얼굴을 보고 산지직송 특가를 안내해 드립니다.">
+  <meta property="og:site_name" content="달콤산지">
+  <meta property="og:title" content="🍊 달콤산지 (DALKOM SANJI) | AI 가상 캐릭터 수아 산지직송 상품 안내">
+  <meta property="og:description" content="제주 감귤·청송 가공사과·청도 단감 등 산지직송 신선농산물 소개. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격과 배송은 판매처(쿠팡) 정보를 확인해 주세요.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -142,6 +144,22 @@
     .mgr-tag b { display: block; font-size: 0.78rem; color: #fff; }
     .mgr-tag span { font-size: 0.65rem; color: #86EFAC; font-weight: 700; }
 
+    /* AI 가상인물 안내 */
+    .ai-note {
+      margin-top: 8px; font-size: 0.72rem; line-height: 1.55; color: #FDBA74;
+      background: rgba(255, 176, 103, 0.10); border: 1px solid rgba(255, 176, 103, 0.28);
+      border-radius: 10px; padding: 8px 10px; text-align: center;
+    }
+    .ai-note b { color: #FEF08A; }
+
+    /* 쿠팡 파트너스 대가성 고지 바 (coupa.ng 링크가 들어오면 자동 표시) */
+    .aff-bar {
+      background: #7C2D12; color: #FFF7ED; text-align: center;
+      padding: 10px 14px; font-size: 0.86rem; font-weight: 900; line-height: 1.45;
+      border-bottom: 2px solid #FEF08A;
+    }
+    .aff-bar[hidden], .js-affiliate-notice[hidden] { display: none; }
+
     .wave-bar {
       position: absolute; bottom: 72px; left: 50%; transform: translateX(-50%);
       display: flex; align-items: flex-end; gap: 4px; height: 24px; z-index: 6; opacity: 0; transition: opacity 0.2s;
@@ -163,7 +181,7 @@
     .tap-overlay {
       position: absolute; inset: 0; z-index: 8;
       display: flex; flex-direction: column; align-items: center; justify-content: flex-end;
-      padding: 20px 14px 24px;
+      padding: 20px 14px 78px;
       background: linear-gradient(180deg, transparent 42%, rgba(20,12,7,0.92) 100%);
       transition: opacity 0.25s;
     }
@@ -254,7 +272,13 @@
 </head>
 <body>
 
-<div class="top-bar">🍊 당일 새벽 수확 · 산지직송 신선농산물 <span>부가세 면세 특가</span> · 100% 신선 안심보장!</div>
+<!-- [광고 고지] 쿠팡 파트너스(coupa.ng) 링크를 넣으면 이 바가 자동으로 나타납니다.
+     지금은 파트너스 링크가 없어 숨겨 둡니다(수수료를 받지 않는데 받는다고 표시하지 않기 위해). -->
+<div id="affiliateNotice" class="aff-bar" hidden>
+  [광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
+</div>
+
+<div class="top-bar">🍊 산지직송 신선농산물 <span>부가세 면세 특가</span> · 교환·환불은 판매처 정책에 따름</div>
 
 <header>
   <a href="./" class="brand">
@@ -262,7 +286,7 @@
     <div>
       <div class="brand-eng">DALKOM SANJI</div>
       <div class="brand-name">달콤산지</div>
-      <div class="brand-sub">산지직송 AI 스마트 과일마켓</div>
+      <div class="brand-sub">산지직송 · AI 가상 캐릭터 안내</div>
     </div>
   </a>
   <div class="hdr-btns">
@@ -277,34 +301,40 @@
     <div class="studio-head">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
         <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveTxt">AI 매니저 대기중</span></span>
-        <div class="studio-title">달콤산지 <span>AI 과일 매니저 수아</span> 실시간 영상 안내</div>
+        <div class="studio-title">달콤산지 <span>AI 가상 캐릭터 수아</span> 음성 안내</div>
       </div>
-      <span style="font-size:0.74rem;color:#86EFAC;font-weight:800">🔊 터치하면 성우급 음성으로 직접 안내합니다</span>
+      <span style="font-size:0.74rem;color:#86EFAC;font-weight:800">🔊 터치하면 AI 음성 안내가 재생됩니다</span>
     </div>
 
     <div class="studio-grid">
       <!-- 왼쪽 아바타 무대 -->
+      <div>
       <div class="stage" onclick="togglePlayCurrent()">
         <div class="motion-box" id="motionBox">
-          <img src="./avatar_idle.png" class="avatar-img" id="avatarIdle" alt="달콤산지 AI 매니저 수아">
-          <img src="./avatar_talk.png" class="avatar-img" id="avatarTalk" alt="달콤산지 AI 매니저 수아 말하는 모습">
+          <img src="./avatar_idle.png" class="avatar-img" id="avatarIdle" alt="달콤산지 AI 가상 캐릭터 수아">
+          <img src="./avatar_talk.png" class="avatar-img" id="avatarTalk" alt="달콤산지 AI 가상 캐릭터 수아가 말하는 모습">
         </div>
         <div class="vignette"></div>
         <div class="stage-top">
-          <div class="mgr-tag">
-            <b>AI 매니저 수아</b>
-            <span>달콤산지 산지직송 전담</span>
+          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+            <div class="mgr-tag">
+              <b>AI 매니저 수아</b>
+              <span>AI 가상 캐릭터 · 산지직송 안내</span>
+            </div>
+            <span style="background:#FEF08A;color:#7C2D12;font-size:0.66rem;font-weight:900;padding:4px 8px;border-radius:6px;border:1px solid #FDE047;white-space:nowrap">AI 가상인물</span>
           </div>
           <button class="hdr-btn" style="background:rgba(0,0,0,0.7);color:#FEF08A;border:1px solid #FFB067;padding:5px 10px" onclick="event.stopPropagation();stopAudio()">⏹ 정지</button>
         </div>
         <div class="wave-bar" id="waveBar">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
-        <div class="caption-box" id="captionBox">🍊 화면을 터치하시면 수아가 산지직송 특가를 직접 안내해 드립니다!</div>
+        <div class="caption-box" id="captionBox">🍊 화면을 터치하시면 AI 캐릭터 수아가 산지직송 상품을 안내합니다!</div>
         <div class="tap-overlay" id="tapOverlay">
-          <div class="play-cta">▶ 달콤 매니저 수아 영상 듣기</div>
-          <div class="tap-sub">산지직송 특가 · 100% 신선 안심보장 안내</div>
+          <div class="play-cta">▶ 수아 AI 음성 안내 듣기</div>
+          <div class="tap-sub">산지직송 상품 안내 · AI 가상 캐릭터</div>
         </div>
+      </div>
+      <p class="ai-note">ℹ️ 수아는 실제 인물이 아닌 <b>AI 가상 캐릭터</b>입니다. 음성은 AI로 생성되며, 상품 정보·가격은 판매처(쿠팡) 상품 페이지를 확인해 주세요.</p>
       </div>
 
       <!-- 오른쪽 원터치 주제 버튼 -->
@@ -313,13 +343,13 @@
           <button class="topic-btn active" onclick="playTrack(0, this)">
             <div>
               <b>🍊 1. 달콤산지 산지직송 인사 + 오늘의 특가</b>
-              <span>마트보다 3배 신선한 당일 새벽 수확 직배송</span>
+              <span>산지에서 바로 보내는 제철 과일 안내</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
           </button>
           <button class="topic-btn" onclick="playTrack(1, this)">
             <div>
-              <b>🔥 2. 1등 인기 · 제주 감귤 & 청송 가공사과</b>
+              <b>🔥 2. 제철 인기 · 제주 감귤 & 청송 가공사과</b>
               <span>비파괴 고당도 선별 · 가정용 알뜰 대용량</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
@@ -333,15 +363,15 @@
           </button>
           <button class="topic-btn" onclick="playTrack(3, this)">
             <div>
-              <b>✅ 4. 100% 신선 안심보장 & 과일 보관 꿀팁</b>
-              <span>파손·무름 24시간 내 100% 책임 재발송</span>
+              <b>✅ 4. 신선 보관 안내 & 과일 보관 꿀팁</b>
+              <span>파손·무름은 판매처 교환·환불 정책 안내</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
           </button>
         </div>
 
         <div class="speech-bubble" id="speechBubble">
-          ✨ <b>안녕하세요! 달콤산지 AI 매니저 수아입니다.</b> 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 성우급 음성으로 산지직송 특가와 안심보장을 직접 안내해 드립니다!
+          ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다.</b> 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 AI 음성으로 산지직송 상품 정보와 보관 안내를 들려드립니다.
         </div>
 
         <div class="quick-actions">
@@ -354,17 +384,19 @@
   </section>
 
   <!-- 2. 오늘의 산지직송 특가 -->
-  <h2 class="sec-title" id="products">🔥 오늘의 <span>산지직송 베스트</span> (당일 새벽 수확)</h2>
+  <h2 class="sec-title" id="products">🔥 오늘의 <span>산지직송 추천 상품</span></h2>
+  <!-- ▼ 내일 쿠팡 파트너스(coupa.ng) 링크를 넣을 자리: 아래 각 버튼의 href만 상품 링크로 바꾸고 rel="sponsored noopener"를 붙이면,
+       맨 위 대가성 고지 바와 푸터 고지 문구가 자동으로 나타납니다. -->
   <div class="prod-grid">
     <div class="prod-card">
       <div>
-        <span class="prod-tag">면세특가 · 1등 인기</span>
+        <span class="prod-tag">면세특가 · 제철</span>
         <h3>제주 서귀포 노지 꼬마감귤 5kg</h3>
-        <p>강제착색·왁스 ZERO! 비파괴 12~14 Brix 고당도 선별 가정용 알뜰팩</p>
+        <p>가정용 알뜰팩. 규격·당도 등 상품 정보는 판매처 상품 페이지에서 확인해 주세요.</p>
       </div>
       <div>
-        <div class="price-row"><span class="price">12,900원</span><span class="origin">제주 서귀포 직배송</span></div>
-        <a href="https://www.coupang.com/np/search?q=%EA%BC%AC%EB%A7%88%EA%B0%90%EA%B7%A4+5kg" target="_blank" class="act-btn act-orange">쿠팡 최저가 시세 확인 ↗</a>
+        <div class="price-row"><span class="price">12,900원<span style="font-size:0.72rem;font-weight:700;color:var(--muted)"> 참고</span></span><span class="origin">제주 서귀포</span></div>
+        <a href="https://www.coupang.com/np/search?q=%EA%BC%AC%EB%A7%88%EA%B0%90%EA%B7%A4+5kg" target="_blank" rel="noopener" class="act-btn act-orange">쿠팡에서 시세 확인 ↗</a>
       </div>
     </div>
 
@@ -372,27 +404,35 @@
       <div>
         <span class="prod-tag">블루오션 · 대용량</span>
         <h3>청송 꿀 가공사과 (주스·가정용) 10kg</h3>
-        <p>겉면 약간의 흠집만 있을 뿐 속은 꿀이 꽉 찬 아삭한 청송 산지직송 부사</p>
+        <p>겉면에 흠집이 있을 수 있는 가공·주스용 사과입니다. 상품 상태는 판매처 상품 페이지에서 확인해 주세요.</p>
       </div>
       <div>
-        <div class="price-row"><span class="price">24,900원</span><span class="origin">경북 청송 직배송</span></div>
-        <a href="https://www.coupang.com/np/search?q=%EA%B0%80%EA%B3%B5%EC%82%AC%EA%B3%BC+10kg" target="_blank" class="act-btn act-orange">쿠팡 최저가 시세 확인 ↗</a>
+        <div class="price-row"><span class="price">24,900원<span style="font-size:0.72rem;font-weight:700;color:var(--muted)"> 참고</span></span><span class="origin">경북 청송</span></div>
+        <a href="https://www.coupang.com/np/search?q=%EA%B0%80%EA%B3%B5%EC%82%AC%EA%B3%BC+10kg" target="_blank" rel="noopener" class="act-btn act-orange">쿠팡에서 시세 확인 ↗</a>
       </div>
     </div>
 
     <div class="prod-card">
       <div>
-        <span class="prod-tag">가성비 · 재구매 1위</span>
+        <span class="prod-tag">가성비 · 실속</span>
         <h3>청도 단감 가정용 실속 흠과 5kg</h3>
-        <p>아삭하고 달콤한 제철 청도 단감! 받으셔서 서늘하게 두시면 더 달아집니다</p>
+        <p>제철 청도 단감 실속 구성. 수령 후 서늘한 곳에 두시면 더 좋습니다. 상태는 판매처 상품 페이지에서 확인해 주세요.</p>
       </div>
       <div>
-        <div class="price-row"><span class="price">15,900원</span><span class="origin">경북 청도 직배송</span></div>
-        <a href="https://www.coupang.com/np/search?q=%EC%B2%AD%EB%8F%84+%EB%8B%A8%EA%B0%90+5kg" target="_blank" class="act-btn act-orange">쿠팡 최저가 시세 확인 ↗</a>
+        <div class="price-row"><span class="price">15,900원<span style="font-size:0.72rem;font-weight:700;color:var(--muted)"> 참고</span></span><span class="origin">경북 청도</span></div>
+        <a href="https://www.coupang.com/np/search?q=%EC%B2%AD%EB%8F%84+%EB%8B%A8%EA%B0%90+5kg" target="_blank" rel="noopener" class="act-btn act-orange">쿠팡에서 시세 확인 ↗</a>
       </div>
     </div>
   </div>
+  <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;line-height:1.65">※ 표시된 가격은 <b>참고 시세</b>이며, 실제 판매가·배송비·재고는 쿠팡 상품 페이지가 기준입니다. 사진은 상품 설명을 돕기 위한 이미지로 실제 상품과 다를 수 있습니다. 결제·배송·교환·환불은 판매처(쿠팡) 정책에 따릅니다.</p>
 </div>
+
+<footer style="max-width:1020px;margin:8px auto 40px;padding:18px 16px;border-top:1px solid rgba(255,160,80,.3);color:#D6C3B3;font-size:0.78rem;line-height:1.85">
+  <b style="color:#FFB067">달콤산지 (DALKOM SANJI)</b> · 운영자 양철배 · 문의 <a href="mailto:a90915719@gmail.com" style="color:#FFB067">a90915719@gmail.com</a><br>
+  이 페이지는 산지직송 신선농산물 정보를 소개하며, 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터입니다.<br>
+  <span class="js-affiliate-notice" hidden>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br></span>
+  상품 결제·배송·교환·환불은 판매처(쿠팡)의 정책에 따릅니다. · <a href="./privacy.html" style="color:#FFB067">개인정보처리방침</a> · <a href="./admin.html" style="color:#FFB067">사업자용 대시보드</a>
+</footer>
 
 <!-- 하단 1초 PWA 설치 배너 -->
 <div class="pwa-banner" id="pwaBanner">
@@ -409,40 +449,40 @@
 const TRACKS = [
   {
     src: './audio/track1_intro.mp3',
-    bubble: '🍊 <b>당일 새벽 수확 · 산지직송!</b> 마트보다 3배 신선한 프리미엄 과일을 중간 유통 거품 없이 농장에서 바로 보내드립니다.',
+    bubble: '🍊 <b>산지직송 신선농산물!</b> 산지에서 바로 보내는 제철 과일을 중간 유통 단계를 줄여 소개해 드립니다. (화면의 수아는 AI 가상 캐릭터입니다.)',
     captions: [
-      [0.0, '🍊 안녕하세요! 달콤산지 AI 과일 매니저 수아입니다!'],
-      [0.26, '마트보다 3배 신선한 당일 새벽 수확 과일을'],
-      [0.52, '중간 유통 거품 싹 빼고 농장에서 바로 보내드립니다!'],
-      [0.76, '아래 오늘의 산지직송 특가와 안심보장을 확인해 보세요! ✨']
+      [0.0, '🍊 안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다!'],
+      [0.26, '산지에서 바로 보내는 제철 과일을'],
+      [0.52, '중간 유통 단계를 줄여 소개해 드립니다!'],
+      [0.76, '아래 오늘의 산지직송 상품과 보관 안내를 확인해 보세요! ✨']
     ]
   },
   {
     src: './audio/track2_best.mp3',
-    bubble: '🔥 <b>지금 주문 폭주 1등 상품!</b> 제주 서귀포 꼬마감귤 5kg & 청송 꿀 가공사과 10kg! 비파괴 당도 선별로 실패 없는 달콤함을 약속합니다.',
+    bubble: '🔥 <b>이번 주 많이 찾는 상품!</b> 제주 서귀포 꼬마감귤 5kg & 청송 꿀 가공사과 10kg. 규격과 당도는 판매처 상품 페이지에서 확인해 주세요.',
     captions: [
-      [0.0, '🔥 지금 가장 주문이 폭주하는 1등 인기 상품!'],
+      [0.0, '🔥 이번 주 가장 많이 찾는 상품!'],
       [0.25, '제주 서귀포 노지 꼬마감귤 5kg과'],
-      [0.50, '주스용·가정용 대박 난 청송 꿀 가공사과 10kg입니다!'],
-      [0.75, '비파괴 당도 선별 & 무왁스 재배로 달콤함이 살아있어요! 🍊']
+      [0.50, '주스용·가정용으로 찾는 청송 꿀 가공사과 10kg입니다!'],
+      [0.75, '규격과 당도는 판매처 상품 페이지에서 확인해 주세요! 🍊']
     ]
   },
   {
     src: './audio/track3_biz.mp3',
-    bubble: '🚀 <b>무재고 위탁판매 AI 자동화 본부!</b> 상단 [사장님 5단계 자동화본부]에서 키워드 발굴·마진 계산·상세페이지·쿠팡 CSV까지 원클릭으로 사용하세요.',
+    bubble: '🚀 <b>위탁판매 준비 도구!</b> 상단 [사장님 5단계 자동화본부]에서 키워드 발굴·마진 계산·상세페이지·정리 CSV를 한 화면에서 준비해 보세요.',
     captions: [
-      [0.0, '🚀 달콤산지는 전국 농장 직연결 AI 위탁판매 시스템도 운영합니다!'],
+      [0.0, '🚀 달콤산지는 농가와 연결하는 위탁판매 도구도 준비하고 있습니다!'],
       [0.32, '재고 0원! 신선농산물 부가세 면세 혜택!'],
-      [0.64, '상세페이지부터 쿠팡 등록·발주까지 원클릭 자동화! ⚡']
+      [0.64, '상세페이지·쿠팡 등록 도구를 한 화면에서 준비할 수 있습니다! ⚡']
     ]
   },
   {
     src: './audio/track4_care.mp3',
-    bubble: '✅ <b>100% 신선 안심보장!</b> 배송 중 과일이 무르거나 파손되어도 24시간 내 사진만 보내주시면 100% 책임 재발송 또는 환불해 드립니다.',
+    bubble: '✅ <b>신선 보관 안내</b> 수령 후 과일 상태를 확인하시고, 파손·무름이 있으면 판매처(쿠팡)의 교환·환불 정책에 따라 신청하실 수 있습니다.',
     captions: [
-      [0.0, '✅ 혹시 배송 중 과일이 무르거나 파손되어도 걱정 마세요!'],
-      [0.32, '수령 후 24시간 안에 사진만 보내주시면'],
-      [0.62, '달콤산지가 100% 책임 재발송 또는 환불해 드립니다!'],
+      [0.0, '✅ 혹시 배송 중 과일이 무르거나 파손되었다면?'],
+      [0.32, '파손·무름이 있으면 판매처 정책에 따라'],
+      [0.62, '교환·환불을 신청하실 수 있습니다!'],
       [0.84, '받으시면 즉시 박스를 열어 서늘한 곳에 보관해 주세요! 🍀']
     ]
   }
@@ -574,13 +614,23 @@ function installApp() {
 }
 function shareSite() {
   const url = location.href;
-  const text = '🍊 [달콤산지] AI 과일 매니저 수아가 안내하는 산지직송 특가!\n👉 ' + url;
+  const text = '🍊 [달콤산지] AI 가상 캐릭터 수아가 안내하는 산지직송 상품 소개!\n👉 ' + url;
   if (navigator.share) {
-    navigator.share({ title: '달콤산지 - 산지직송 과일마켓', text, url }).catch(() => {});
+    navigator.share({ title: '달콤산지 - 산지직송 과일 소개', text, url }).catch(() => {});
   } else {
     navigator.clipboard.writeText(text).then(() => showToast('💬 카톡 공유 문구가 복사되었습니다!'));
   }
 }
+
+// 쿠팡 파트너스 링크(coupa.ng)가 하나라도 들어오면 대가성 고지(상단 바 + 푸터)를 자동으로 켭니다.
+// 링크가 없는 지금은 숨김 상태로 두어, 수수료를 받지 않는데 받는다고 표시하지 않습니다.
+(function showAffiliateNoticeWhenLinked() {
+  const linked = Array.from(document.querySelectorAll('a[href]'))
+    .some(a => /coupa\.ng/i.test(a.getAttribute('href') || ''));
+  if (!linked) return;
+  document.querySelectorAll('#affiliateNotice, .js-affiliate-notice')
+    .forEach(el => { el.hidden = false; });
+})();
 </script>
 </body>
 </html>

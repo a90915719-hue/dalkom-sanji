@@ -43,7 +43,7 @@
   main { max-width: 1280px; margin: 20px auto 60px; padding: 0 18px; }
   .panel { display: none; }
   .panel.active { display: block; }
-  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 18px; }
+  .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(360px, 100%), 1fr)); gap: 18px; }
 
   .card {
     background: var(--card); border: 1px solid var(--border); border-radius: 16px;
@@ -75,6 +75,23 @@
   table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
   th, td { padding: 9px 8px; border-bottom: 1px solid #F3F4F6; text-align: left; vertical-align: middle; }
   th { background: #FFF7ED; color: #9A3412; font-weight: 800; }
+
+  /* 모바일에서 표가 찌그러지지 않고 옆으로 스크롤되도록 감싸는 상자 */
+  .table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-top: 10px; border-radius: 10px; }
+  .table-wrap table { margin-top: 0; min-width: 620px; }
+  .mobile-only { display: none; }
+
+  @media (max-width: 560px) {
+    header { padding: 14px 16px; }
+    main { padding: 0 12px; }
+    .card { padding: 15px 13px; }
+    .grid-2 { gap: 14px; }
+    .table-wrap table { min-width: 540px; font-size: 12px; }
+    .table-wrap th, .table-wrap td { padding: 8px 7px; white-space: nowrap; }
+    .table-wrap td:first-child { white-space: normal; min-width: 120px; }
+    .preview-frame { padding: 8px; }
+    .mobile-only { display: block; }
+  }
   .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; }
   .pill.best { background: #DCFCE7; color: #166534; }
   .pill.mid { background: #FEF3C7; color: #92400E; }
@@ -120,7 +137,7 @@
     <img src="./icon-192.png" alt="달콤산지 로고" onerror="this.src='./icon-192.png'">
     <div>
       <h1>달콤산지 (DALKOM SANJI) v2.0</h1>
-      <p>전국 농장 최저가 자동필터 · 실사사진 AI 상세페이지 · 쿠팡 API 24시간 봇</p>
+      <p>전국 농장 도매가 비교 · 예시 사진 상세페이지 · 쿠팡 등록 정리 도구</p>
     </div>
   </div>
   <div class="badges">
@@ -133,7 +150,7 @@
 <nav class="tabs">
   <button class="active" onclick="openTab('t1', this)">1단계 · 틈새 키워드</button>
   <button onclick="openTab('t2', this)">2단계 · 농장 최저가 자동필터 (UP)</button>
-  <button onclick="openTab('t3', this)">3단계 · 실사사진 AI 상세페이지 (UP)</button>
+  <button onclick="openTab('t3', this)">3단계 · 예시 사진 AI 상세페이지</button>
   <button onclick="openTab('t4', this)">4단계 · 쿠팡 SEO·CSV 등록</button>
   <button onclick="openTab('t5', this)">5단계 · 발주·송장·AI CS 봇</button>
 </nav>
@@ -143,7 +160,7 @@
   <section id="t1" class="panel active">
     <div class="card">
       <h2>🔍 1단계: 저경쟁 틈새 과일 키워드 발굴기 (가공사과 블루오션 전략)</h2>
-      <p class="hint">경쟁률 2,400:1인 「사과」 대신 <b>「가공사과」「흠과」「꼬마감귤 10kg」</b> 같은 저경쟁 틈새 키워드 12종을 추출해 즉시 시장 시세를 확인합니다.</p>
+      <p class="hint">경쟁이 치열한 「사과」 대신 <b>「가공사과」「흠과」「꼬마감귤 10kg」</b> 같은 저경쟁 틈새 키워드 12종을 추출해 즉시 시장 시세를 확인합니다.</p>
       <div class="row">
         <div>
           <label>과일 품목</label>
@@ -172,10 +189,13 @@
       <div class="btn-group">
         <button class="btn" onclick="generateKeywords()">⚡ 황금 틈새 키워드 12개 자동 추출</button>
       </div>
+      <div class="table-wrap">
       <table id="kwTable">
         <thead><tr><th>추천 틈새 키워드</th><th>공략 포인트</th><th>예상 경쟁강도</th><th>실시간 시장 확인</th></tr></thead>
         <tbody></tbody>
       </table>
+      </div>
+      <p class="hint mobile-only" style="margin:6px 0 0">👉 표가 잘려 보이면 <b>표를 옆으로 넘겨서</b> 보세요.</p>
     </div>
   </section>
 
@@ -215,12 +235,15 @@
         </div>
       </div>
 
+      <div class="table-wrap">
       <table id="wholesaleTable">
         <thead>
           <tr><th>과일명 / 규격</th><th>농장·도매처</th><th>도매+택배</th><th>추천판매가</th><th>1박스 순수익</th><th>마진율</th><th>원클릭 파이프라인</th></tr>
         </thead>
         <tbody></tbody>
       </table>
+      </div>
+      <p class="hint mobile-only" style="margin:6px 0 0">👉 표가 잘려 보이면 <b>표를 옆으로 넘겨서</b> 보세요.</p>
     </div>
 
     <div class="grid-2">
@@ -250,27 +273,29 @@
 
       <div class="card">
         <h2>🌐 국내 주요 농산물 위탁 B2B 도매처</h2>
+        <div class="table-wrap">
         <table>
           <thead><tr><th>소싱처</th><th>핵심 강점</th><th>접속</th></tr></thead>
           <tbody>
-            <tr><td><b>팜모닝 도매몰</b></td><td>국내 최대 산지직송 B2B · 엑셀 대량발주</td><td><a href="https://farmmorning.com" target="_blank">열기 ↗</a></td></tr>
-            <tr><td><b>행운프레시</b></td><td>과일 전문 위탁 · 빠른 CS · 실시간 재고</td><td><a href="https://luckyfresh.co.kr" target="_blank">열기 ↗</a></td></tr>
-            <tr><td><b>에코앤팜</b></td><td>친환경·제철 산지직송 과일 위탁</td><td><a href="https://econfarm.co.kr" target="_blank">열기 ↗</a></td></tr>
-            <tr><td><b>온채널 / 도매매</b></td><td>대량등록 CSV · API 연동 지원</td><td><a href="https://www.onch3.co.kr" target="_blank">열기 ↗</a></td></tr>
+            <tr><td><b>팜모닝 도매몰</b></td><td>국내 최대 산지직송 B2B · 엑셀 대량발주</td><td><a href="https://farmmorning.com" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+            <tr><td><b>행운프레시</b></td><td>과일 전문 위탁 · 빠른 CS · 실시간 재고</td><td><a href="https://luckyfresh.co.kr" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+            <tr><td><b>에코앤팜</b></td><td>친환경·제철 산지직송 과일 위탁</td><td><a href="https://econfarm.co.kr" target="_blank" rel="noopener">열기 ↗</a></td></tr>
+            <tr><td><b>온채널 / 도매매</b></td><td>대량등록 CSV · API 연동 지원</td><td><a href="https://www.onch3.co.kr" target="_blank" rel="noopener">열기 ↗</a></td></tr>
           </tbody>
         </table>
+        </div>
       </div>
     </div>
   </section>
 
-  <!-- 3단계 (UPGRADED: 실사 과일 사진 자동 삽입!) -->
+  <!-- 3단계 (예시 이미지 자동 삽입) -->
   <section id="t3" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h2>🎨 3단계: 실사 과일 사진 포함 AI 상세페이지 1초 자동 생성기</h2>
-        <p class="hint">고화질 과일 실사 사진 프리셋을 클릭하거나, <b>농장 사진 파일을 직접 첨부</b>하면 이미지가 완벽하게 배치된 고전환 상세페이지 HTML이 1초 만에 완성됩니다!</p>
+        <h2>🎨 3단계: 예시 사진 포함 AI 상세페이지 생성기</h2>
+        <p class="hint">무료 스톡 <b>예시 이미지</b>를 클릭하거나 <b>직접 촬영한 사진 파일</b>을 첨부하면 이미지가 배치된 상세페이지 HTML이 만들어집니다. <b>예시 이미지는 실제 상품 사진이 아니므로, 쿠팡에 올릴 때는 본인이 촬영한 사진을 쓰세요.</b></p>
 
-        <label>📷 과일 실사 사진 원클릭 선택 (또는 아래 파일 첨부/URL 입력)</label>
+        <label>📷 과일 예시 이미지 선택 (또는 아래 파일 첨부/URL 입력)</label>
         <div class="photo-presets">
           <span class="photo-chip" onclick="setFruitPhoto('감귤')">🍊 제주 감귤</span>
           <span class="photo-chip" onclick="setFruitPhoto('사과')">🍎 청송 사과</span>
@@ -293,14 +318,14 @@
         </div>
         <div class="row">
           <div><label>산지</label><input id="dpOrigin" value="제주특별자치도 서귀포시"></div>
-          <div><label>평균 당도</label><input id="dpBrix" value="12~14 Brix 비파괴 선별"></div>
+          <div><label>평균 당도</label><input id="dpBrix" value="판매처 표시 기준"></div>
         </div>
         <label>핵심 판매 포인트 (3줄)</label>
-        <textarea id="dpPoints" rows="3">당일 새벽 수확 후 산지 직배송으로 마트보다 3배 신선합니다.
-강제 착색·왁스 코팅 ZERO! 자연 그대로 키워 껍질까지 안심!
-비파괴 당도 선별기로 깐깐하게 골라 새콤달콤 실패 없는 맛</textarea>
-        <label>보관법 및 100% 신선 안심 보장</label>
-        <input id="dpCare" value="수령 즉시 박스를 열어 서늘한 곳에 보관하세요. 파손·무름 발생 시 24시간 내 사진 보내주시면 100% 책임 재발송 또는 환불해 드립니다.">
+        <textarea id="dpPoints" rows="3">산지에서 수확해 바로 출고되는 제철 과일입니다. (출고·배송 일정은 판매처 안내 확인)
+가정용·주스용 등 용도에 맞춘 실속 구성입니다.
+규격과 당도는 판매처 상품 페이지의 표시사항을 확인해 주세요.</textarea>
+        <label>보관법 및 교환·환불 안내</label>
+        <input id="dpCare" value="수령 즉시 박스를 열어 서늘한 곳에 보관하세요. 파손·무름이 있는 경우 사진을 남겨 판매처(쿠팡)의 교환·환불 정책에 따라 신청하시면 됩니다.">
 
         <div class="btn-group">
           <button class="btn outline" onclick="autoFillDetail()">✨ AI 카피 자동 작성</button>
@@ -311,7 +336,7 @@
       </div>
 
       <div class="card">
-        <h2>📱 실사 사진 포함 상세페이지 실시간 미리보기</h2>
+        <h2>📱 예시 사진 포함 상세페이지 미리보기</h2>
         <div class="preview-frame" id="dpPreview"></div>
       </div>
     </div>
@@ -320,7 +345,7 @@
   <!-- 4단계 -->
   <section id="t4" class="panel">
     <div class="card">
-      <h2>🚀 4단계: 쿠팡 윙 SEO 상품명 · 태그 20개 · 대량등록 CSV 생성기</h2>
+      <h2>🚀 4단계: 쿠팡 SEO 상품명 · 태그 20개 · 간단 정리 CSV</h2>
       <div class="row">
         <div><label>핵심 과일</label><input id="seoFruit" value="제주 노지 감귤"></div>
         <div><label>틈새 수식어</label><input id="seoNiche" value="가정용 꼬마 알뜰"></div>
@@ -329,7 +354,7 @@
       </div>
       <div class="btn-group">
         <button class="btn" onclick="generateSEO()">⚡ 쿠팡 SEO 상품명 & 태그 20개 생성</button>
-        <button class="btn green" onclick="downloadCoupangCSV()">📥 쿠팡 윙 등록용 CSV 다운로드</button>
+        <button class="btn green" onclick="downloadCoupangCSV()">📥 간단 정리 CSV 다운로드</button>
       </div>
       <label style="margin-top:14px">추천 쿠팡 알고리즘 최적화 상품명 (클릭 시 복사)</label>
       <div id="seoTitles" style="display:grid;gap:8px;margin-top:6px;"></div>
@@ -345,7 +370,7 @@
   <section id="t5" class="panel">
     <div class="grid-2">
       <div class="card">
-        <h2>🤖 5-1. 24시간 쿠팡 API 자동 발주·송장·AI CS 봇 안내</h2>
+        <h2>🤖 5-1. 쿠팡 API 자동 발주·송장·AI CS 봇 안내 (내 PC에서 실행)</h2>
         <p class="hint">바탕화면 폴더의 <b><code>⚙️_쿠팡API키_설정하기.bat</code></b>에 쿠팡 윙 무료 API 키를 입력한 뒤 <b><code>🤖_쿠팡_자동발주_송장_봇실행.bat</code></b>을 켜두시면 5분마다 무인 가동됩니다.</p>
         <ul style="font-size:13.5px;padding-left:18px;line-height:1.85;color:#44403C;">
           <li><b>주문 자동 수집</b> → 상품명 키워드 인식 → <code>auto_engine/farm_orders/</code>에 농장별 발주서 CSV 자동 분할</li>
@@ -391,7 +416,7 @@ const PHOTO_PRESETS = {
   '딸기': 'https://images.unsplash.com/photo-1464965911861-746a04b4bca6?w=900&q=80',
   '배': 'https://images.unsplash.com/photo-1514756331096-242fdeb70d4a?w=900&q=80',
   '포도': 'https://images.unsplash.com/photo-1537640538966-79f369143f8f?w=900&q=80',
-  '고구마': 'https://images.unsplash.com/photo-1596097635121-14b63b7a0c19?w=900&q=80'
+  '고구마': 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?w=900&q=80'
 };
 
 const DEFAULT_WHOLESALE = [
@@ -428,9 +453,9 @@ function openTab(id, btn) {
 
 // 1단계: 틈새 키워드
 const NICHE_PATTERNS = [
-  { p: "가공용", desc: "주스·잼·베이킹 대량 구매층 (0.1:1 블루오션)", level: "best", label: "매우 좋음" },
+  { p: "가공용", desc: "주스·잼·베이킹 대량 구매층 (경쟁 낮음 추정)", level: "best", label: "매우 좋음" },
   { p: "못난이 흠과", desc: "외관보다 가성비·당도 중시 가정용 실수요", level: "best", label: "매우 좋음" },
-  { p: "가정용 알뜰", desc: "재구매율 1위 생활 소비 키워드", level: "best", label: "좋음" },
+  { p: "가정용 알뜰", desc: "재구매가 많은 생활 소비 키워드", level: "best", label: "좋음" },
   { p: "꼬마 소과", desc: "아이 간식·1인 가구 한입 크기 선호", level: "best", label: "매우 좋음" },
   { p: "주스용 착즙용", desc: "카페·건강주스 정기 구매층", level: "best", label: "매우 좋음" },
   { p: "산지직송 당일수확", desc: "신선도 강조 프리미엄 검색어", level: "mid", label: "보통" },
@@ -534,7 +559,7 @@ function sendToPipeline(idx) {
   buildDetailPage();
   generateSEO();
   openTab('t3', document.querySelectorAll('nav.tabs button')[2]);
-  showToast(`🚀 [${r.name} ${r.weight}] 실사 상세페이지 & 쿠팡 SEO 자동 세팅 완료!`);
+  showToast(`🚀 [${r.name} ${r.weight}] 상세페이지 & 쿠팡 SEO 자동 세팅 완료!`);
 }
 function calcMargin() {
   const cost = Number(document.getElementById('mCost').value) || 0;
@@ -564,11 +589,11 @@ function addSingleToDB() {
   showToast('➕ 최저가 비교표에 추가되었습니다!');
 }
 
-// 3단계: 실사 과일 사진 자동 삽입 상세페이지
+// 3단계: 예시 이미지 자동 삽입 상세페이지
 function setFruitPhoto(key) {
   document.getElementById('dpImgUrl').value = PHOTO_PRESETS[key];
   buildDetailPage();
-  showToast(`📷 ${key} 고화질 실사 사진이 자동 배치되었습니다!`);
+  showToast(`📷 ${key} 예시 이미지가 배치되었습니다! (쿠팡에는 직접 촬영한 사진을 쓰세요)`);
 }
 function uploadLocalPhoto(ev) {
   const file = ev.target.files[0];
@@ -584,11 +609,11 @@ function uploadLocalPhoto(ev) {
 function autoFillDetail() {
   const f = document.getElementById('dpFruit').value || '제철 과일';
   document.getElementById('dpPoints').value =
-    `산지 농장에서 당일 새벽 수확해 중간 유통 없이 바로 보내드리는 ${f}입니다.\n` +
-    `인위적인 후숙·왁스 코팅 없이 자연 햇살 그대로 키워 껍질째 안심하고 드실 수 있습니다.\n` +
-    `엄격한 당도·중량 선별을 거쳐 한 입 베어 물면 입안 가득 진한 과즙이 퍼집니다.`;
+    `산지에서 수확해 바로 출고되는 제철 ${f}입니다. 출고·배송 일정은 판매처 안내를 확인해 주세요.\n` +
+    `가정용·주스용 등 용도에 맞춘 실속 구성입니다.\n` +
+    `규격·당도·재배 방식은 판매처 상품 페이지의 표시사항만 사용하세요.`;
   buildDetailPage();
-  showToast('✨ AI 카피 & 실사 상세페이지 1초 생성 완료!');
+  showToast('✨ AI 카피 & 상세페이지 생성 완료!');
 }
 function buildDetailPage() {
   const fruit = document.getElementById('dpFruit').value;
@@ -607,7 +632,7 @@ function buildDetailPage() {
   </div>
   ${imgUrl ? `<div style="position:relative;background:#1C1917;">
     <img src="${imgUrl}" alt="${fruit}" style="width:100%;max-height:460px;object-fit:cover;display:block;">
-    <div style="background:#15803D;color:#fff;text-align:center;padding:10px;font-size:14px;font-weight:800;">✨ 마트 창고 NO! 농장 당일 새벽 수확 직배송 실사 ✨</div>
+    <div style="background:#15803D;color:#fff;text-align:center;padding:10px;font-size:14px;font-weight:800;">📷 이미지는 이해를 돕기 위한 참고 이미지입니다 (실제 상품과 다를 수 있습니다)</div>
   </div>` : ''}
   <div style="padding:30px 24px;background:#FFFBF5;">
     <h2 style="font-size:21px;font-weight:900;color:#EA580C;text-align:center;margin:0 0 18px;">왜 달콤산지 ${fruit}일까요?</h2>
@@ -619,14 +644,14 @@ function buildDetailPage() {
   <div style="padding:26px 24px;background:#fff;border-top:1px solid #F3F4F6;">
     <h3 style="font-size:17px;font-weight:900;margin:0 0 12px;">📋 상품 핵심 정보 (신선 농산물 면세)</h3>
     <table style="width:100%;border-collapse:collapse;font-size:14px;">
-      <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;width:30%;border:1px solid #FED7AA;">원산지</td><td style="padding:10px;border:1px solid #FED7AA;">${origin} (국내산 100%)</td></tr>
+      <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;width:30%;border:1px solid #FED7AA;">원산지</td><td style="padding:10px;border:1px solid #FED7AA;">${origin}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">규격 / 중량</td><td style="padding:10px;border:1px solid #FED7AA;">${weight}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">당도 기준</td><td style="padding:10px;border:1px solid #FED7AA;">${brix}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">출고 안내</td><td style="padding:10px;border:1px solid #FED7AA;">평일 오전 10시 이전 주문 시 당일 산지 직출고</td></tr>
     </table>
   </div>
   <div style="background:#F0FDF4;padding:22px 24px;border-top:2px solid #86EFAC;">
-    <h3 style="font-size:16.5px;font-weight:900;color:#15803D;margin:0 0 6px;">✅ 달콤산지 100% 신선 안심 보장</h3>
+    <h3 style="font-size:16.5px;font-weight:900;color:#15803D;margin:0 0 6px;">✅ 신선 보관 · 교환·환불 안내</h3>
     <p style="font-size:14px;margin:0;color:#166534;">${care}</p>
   </div>
 </div>`;
@@ -641,9 +666,9 @@ function generateSEO() {
   const n = document.getElementById('seoNiche').value.trim();
   const w = document.getElementById('seoWeight').value.trim();
   const titles = [
-    `[달콤산지] ${f} ${n} ${w} 산지직송 당일수확 50박스 한정특가`,
-    `달콤산지 ${n} ${f} ${w} 고당도 비파괴선별 껍질째 안심 농장직배송`,
-    `[산지직송] ${f} ${w} ${n} 실속팩 마트보다 신선한 새벽수확 과일`
+    `[달콤산지] ${f} ${n} ${w} 산지직송 제철과일`,
+    `달콤산지 ${n} ${f} ${w} 가정용 실속 구성`,
+    `[산지직송] ${f} ${w} ${n} 실속팩 제철 과일`
   ];
   document.getElementById('seoTitles').innerHTML = titles.map(t =>
     `<div onclick="copyText('${t}')" style="cursor:pointer;padding:11px 14px;background:#FFF7ED;border:1px solid #FED7AA;border-radius:10px;font-weight:800;font-size:14px;">✨ ${t} <span style="float:right;color:#EA580C;font-size:12px">클릭 복사</span></div>`
@@ -663,7 +688,7 @@ function downloadCoupangCSV() {
   const csv = "\uFEFF노출상품명,판매가,면세여부,브랜드,옵션중량,연관검색어,배송유형\n" +
     `"[달콤산지] ${f} ${n} ${w} 산지직송 당일수확",${p},면세,달콤산지,${w},"${tags}",판매자직접배송\n`;
   downloadBlob(csv, `달콤산지_쿠팡등록_${f}_${w}.csv`);
-  showToast('📥 쿠팡 윙 등록용 CSV 다운로드 완료!');
+  showToast('📥 간단 정리 CSV 다운로드 완료! (쿠팡 WING 대량등록 양식과는 다릅니다)');
 }
 
 // 5단계: 발주 & CS
@@ -678,11 +703,11 @@ function exportFarmOrder() {
   showToast('📦 농장 발주서 CSV 다운로드 완료!');
 }
 const CS_TEMPLATES = {
-  bruise: `안녕하세요, 달콤산지 고객센터입니다.\n소중한 시간을 내어 주문해 주셨는데 배송 중 과일이 무르거나 파손되어 정말 죄송합니다.\n번거로우시겠지만 [파손된 과일 사진 + 운송장 번호 사진]을 이곳에 첨부해 주시면 확인 즉시 부분 환불 또는 신속 재발송으로 100% 책임 처리해 드리겠습니다. 불편을 드려 거듭 사과드립니다.`,
+  bruise: `안녕하세요, 달콤산지 고객센터입니다.\n소중한 시간을 내어 주문해 주셨는데 배송 중 과일이 무르거나 파손되어 정말 죄송합니다.\n번거로우시겠지만 [파손된 과일 사진 + 운송장 번호 사진]을 이곳에 첨부해 주시면 판매처 환불 정책에 따라 부분 환불 또는 재발송으로 처리해 드리겠습니다. 불편을 드려 거듭 사과드립니다.`,
   delay: `안녕하세요, 달콤산지입니다.\n저희 상품은 가장 신선한 상태로 보내드리기 위해 주문 확인 후 산지 농장에서 당일 수확·선별하여 순차 출고하고 있습니다.\n금일 오후 출고 예정이며, 저녁 6시 이후 택배사 집화 완료 시 송장 조회가 가능합니다. 조금만 기다려 주시면 신선하게 보내드리겠습니다. 감사합니다!`,
   brix: `안녕하세요, 달콤산지입니다.\n농산물은 자연에서 자라는 생물 특성상 수확 시기·기온에 따라 알 크기나 당도에 약간의 차이가 있을 수 있습니다. 수령 후 실온에서 1~2일 정도 후숙하시면 산미가 빠지고 당도가 훨씬 올라가 더욱 맛있게 드실 수 있습니다.\n혹시 심하게 불량인 과실이 있다면 사진 남겨주시면 성심껏 안내 도와드리겠습니다.`,
   storage: `안녕하세요, 달콤산지입니다.\n과일을 받으시면 즉시 박스를 열어 습기를 빼주시고, 무른 과일이 있다면 먼저 골라내 주세요.\n직사광선을 피해 서늘한 베란다 또는 신문지/키친타월에 싸서 냉장 보관하시면 마지막 한 알까지 싱싱하게 드실 수 있습니다.`,
-  review: `소중한 후기와 별점 진심으로 감사드립니다! 🍊\n산지 농장에서 새벽마다 정성껏 선별해 보내드린 보람을 느낍니다. 앞으로도 마트보다 신선하고 달콤한 제철 과일만 엄선해 보내드리는 달콤산지가 되겠습니다. 건강하고 행복한 하루 보내세요!`
+  review: `소중한 후기와 별점 진심으로 감사드립니다! 🍊\n정성껏 준비해 보낸 보람을 느낍니다. 앞으로도 제철 과일을 정성껏 소개하는 달콤산지가 되겠습니다. 건강하고 행복한 하루 보내세요!`
 };
 function updateCS() { document.getElementById('csReply').value = CS_TEMPLATES[document.getElementById('csType').value]; }
 function downloadBlob(content, filename) {

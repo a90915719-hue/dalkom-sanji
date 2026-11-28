@@ -1,7 +1,7 @@
 {
   "name": "달콤산지 - 산지직송 AI 과일마켓",
   "short_name": "달콤산지",
-  "description": "당일 새벽 수확 산지직송 프리미엄 과일 & AI 매니저 수아 안내",
+  "description": "산지직송 신선농산물 소개 & AI 가상 캐릭터 수아 안내",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
