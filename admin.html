@@ -320,6 +320,10 @@
           <div><label>산지</label><input id="dpOrigin" value="제주특별자치도 서귀포시"></div>
           <div><label>평균 당도</label><input id="dpBrix" value="판매처 표시 기준"></div>
         </div>
+        <div class="row">
+          <div><label>개수(입수) 기준</label><input id="dpCount" value="5kg 가정용 28~40입 · 선물용 14~22입 (실제 입수는 상품 페이지 표기 기준)" oninput="buildDetailPage()"></div>
+          <div><label>파손·무름 보상 기준</label><input id="dpClaim" value="파손·무름 확인 시 100% 교환 또는 전액 환불 (수령 후 24시간 이내 사진 접수)" oninput="buildDetailPage()"></div>
+        </div>
         <label>핵심 판매 포인트 (3줄)</label>
         <textarea id="dpPoints" rows="3">산지에서 수확해 바로 출고되는 제철 과일입니다. (출고·배송 일정은 판매처 안내 확인)
 가정용·주스용 등 용도에 맞춘 실속 구성입니다.
@@ -390,10 +394,11 @@
         <label>CS 유형 선택</label>
         <select id="csType" onchange="updateCS()">
           <option value="bruise">1. 배송 중 무름 / 터짐 / 파손 문의</option>
-          <option value="delay">2. 배송 지연 / 언제 출발하나요?</option>
-          <option value="brix">3. 생각보다 덜 달아요 / 크기 편차 문의</option>
-          <option value="storage">4. 보관 방법 문의</option>
-          <option value="review">5. 좋은 후기 감사 답변</option>
+          <option value="claim">2. 파손·무름 보상 기준 안내 (100% 교환·환불)</option>
+          <option value="delay">3. 배송 지연 / 언제 출발하나요?</option>
+          <option value="brix">4. 생각보다 덜 달아요 / 크기 편차 문의</option>
+          <option value="storage">5. 보관 방법 문의</option>
+          <option value="review">6. 좋은 후기 감사 답변</option>
         </select>
         <label>AI 추천 답변 (원클릭 복사)</label>
         <textarea id="csReply" rows="8"></textarea>
@@ -620,6 +625,8 @@ function buildDetailPage() {
   const weight = document.getElementById('dpWeight').value;
   const origin = document.getElementById('dpOrigin').value;
   const brix = document.getElementById('dpBrix').value;
+  const count = document.getElementById('dpCount') ? document.getElementById('dpCount').value : '';
+  const claim = document.getElementById('dpClaim') ? document.getElementById('dpClaim').value : '';
   const imgUrl = document.getElementById('dpImgUrl').value.trim();
   const points = document.getElementById('dpPoints').value.split('\n').filter(Boolean);
   const care = document.getElementById('dpCare').value;
@@ -647,8 +654,20 @@ function buildDetailPage() {
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;width:30%;border:1px solid #FED7AA;">원산지</td><td style="padding:10px;border:1px solid #FED7AA;">${origin}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">규격 / 중량</td><td style="padding:10px;border:1px solid #FED7AA;">${weight}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">당도 기준</td><td style="padding:10px;border:1px solid #FED7AA;">${brix}</td></tr>
+      <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">개수(입수) 기준</td><td style="padding:10px;border:1px solid #FED7AA;">${count || '판매처 상품 페이지 표기 기준'}</td></tr>
+      <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">파손·무름 보상</td><td style="padding:10px;border:1px solid #FED7AA;">${claim || '판매처 교환·환불 정책에 따름'}</td></tr>
       <tr><td style="padding:10px;background:#FFF7ED;font-weight:700;border:1px solid #FED7AA;">출고 안내</td><td style="padding:10px;border:1px solid #FED7AA;">평일 오전 10시 이전 주문 시 당일 산지 직출고</td></tr>
     </table>
+  </div>
+  <div style="background:#FFF7ED;padding:22px 24px;border-top:1px solid #FED7AA;">
+    <h3 style="font-size:16.5px;font-weight:900;color:#EA580C;margin:0 0 8px;">🍊 선별 기준 &amp; 파손 보상 안내</h3>
+    <ul style="font-size:13.5px;margin:0;padding-left:18px;line-height:1.8;color:#44403C;">
+      <li><b>크기·개수</b> — 가정용은 맛·양 중심으로 크기가 조금씩 섞이고 개수가 많으며, 선물용은 흠집·모양을 선별한 큰 과로 개수가 적고 포장이 다릅니다.</li>
+      <li><b>당도</b> — 측정값이 있을 때만 “측정 평균 ○○°Bx (측정일·알 수 표기)”로 적고, 출하 기준만 있을 때는 “출하 기준에 맞춰 출하된 물량”으로 적습니다. 상자마다 잰 값이 아니므로 ‘당도 보장’으로 쓰지 않습니다.</li>
+      <li><b>파손·무름</b> — 수령 후 24시간 이내 파손 부위·운송장 사진을 보내주시면 확인 후 교환 또는 환불로 처리합니다. 보상 범위와 기한은 판매처 교환·환불 정책을 따릅니다.</li>
+      <li><b>보관 주의</b> — 수령 후 3일 이상 실온에 방치한 경우와 단순 변심은 보상에서 제외될 수 있습니다.</li>
+    </ul>
+    <p style="font-size:12.5px;color:#78716C;margin:10px 0 0;line-height:1.7;">※ 이 기준표는 판매처(농가·셀러)가 상품 페이지에 그대로 쓸 수 있는 표준 양식입니다. 실제 결제·배송·교환·환불의 주체는 판매처이며, 판매처 정책과 판매자 안내가 우선합니다.</p>
   </div>
   <div style="background:#F0FDF4;padding:22px 24px;border-top:2px solid #86EFAC;">
     <h3 style="font-size:16.5px;font-weight:900;color:#15803D;margin:0 0 6px;">✅ 신선 보관 · 교환·환불 안내</h3>
@@ -703,7 +722,8 @@ function exportFarmOrder() {
   showToast('📦 농장 발주서 CSV 다운로드 완료!');
 }
 const CS_TEMPLATES = {
-  bruise: `안녕하세요, 달콤산지 고객센터입니다.\n소중한 시간을 내어 주문해 주셨는데 배송 중 과일이 무르거나 파손되어 정말 죄송합니다.\n번거로우시겠지만 [파손된 과일 사진 + 운송장 번호 사진]을 이곳에 첨부해 주시면 판매처 환불 정책에 따라 부분 환불 또는 재발송으로 처리해 드리겠습니다. 불편을 드려 거듭 사과드립니다.`,
+  bruise: `안녕하세요, 달콤산지 고객센터입니다.\n소중한 시간을 내어 주문해 주셨는데 배송 중 과일이 무르거나 파손되어 정말 죄송합니다.\n번거로우시겠지만 [파손된 과일 사진 + 운송장(박스 라벨) 사진]을 첨부해 주시면 확인 후 교환 또는 환불로 처리해 드리겠습니다.\n· 전체가 먹기 어려운 상태 → 전액 환불 또는 같은 상품 재발송 (고객님 선택)\n· 1/3 이상 무름·터짐 → 피해 수량만큼 부분 환불 또는 다음 출고분 교환\n· 1~2알 경미한 눌림 → 개당 단가로 부분 보상\n접수 후 2영업일 안에 회신드리며, 교환품은 다음 출고일에 발송합니다. 불편을 드려 거듭 사과드립니다.`,
+  claim: `안녕하세요, 달콤산지입니다. 파손·무름 보상 기준을 안내드립니다.\n1) 수령 후 24시간 이내에 파손 부위 사진과 운송장(박스 라벨) 사진을 보내주세요.\n2) 전체 파손은 전액 환불 또는 재발송, 1/3 이상 부분 파손은 피해 수량만큼 부분 환불, 1~2알 경미한 흠은 개당 단가로 보상합니다.\n3) 수령 후 3일 이상 실온 방치·단순 변심은 보상에서 제외됩니다.\n4) 환불은 판매처 결제 취소 절차로 처리되어 카드사에 따라 3~7영업일이 걸립니다.`,
   delay: `안녕하세요, 달콤산지입니다.\n저희 상품은 가장 신선한 상태로 보내드리기 위해 주문 확인 후 산지 농장에서 당일 수확·선별하여 순차 출고하고 있습니다.\n금일 오후 출고 예정이며, 저녁 6시 이후 택배사 집화 완료 시 송장 조회가 가능합니다. 조금만 기다려 주시면 신선하게 보내드리겠습니다. 감사합니다!`,
   brix: `안녕하세요, 달콤산지입니다.\n농산물은 자연에서 자라는 생물 특성상 수확 시기·기온에 따라 알 크기나 당도에 약간의 차이가 있을 수 있습니다. 수령 후 실온에서 1~2일 정도 후숙하시면 산미가 빠지고 당도가 훨씬 올라가 더욱 맛있게 드실 수 있습니다.\n혹시 심하게 불량인 과실이 있다면 사진 남겨주시면 성심껏 안내 도와드리겠습니다.`,
   storage: `안녕하세요, 달콤산지입니다.\n과일을 받으시면 즉시 박스를 열어 습기를 빼주시고, 무른 과일이 있다면 먼저 골라내 주세요.\n직사광선을 피해 서늘한 베란다 또는 신문지/키친타월에 싸서 냉장 보관하시면 마지막 한 알까지 싱싱하게 드실 수 있습니다.`,

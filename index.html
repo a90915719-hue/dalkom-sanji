@@ -4,11 +4,11 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>🍊 달콤산지 (DALKOM SANJI) | AI 가상 캐릭터 수아 · 산지직송 상품 안내</title>
-  <meta name="description" content="제주 감귤·청송 가공사과·청도 단감 등 산지직송 신선농산물을 소개하는 페이지입니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격·배송·교환·환불은 판매처(쿠팡) 정책을 따릅니다.">
+  <meta name="description" content="제주 감귤·청송 가공사과·청도 단감 등 산지직송 신선농산물을 소개하는 페이지입니다. 크기·개수 기준표, 당도(Brix)·수확 시기, 파손·무름 시 100% 교환·환불 기준을 함께 안내합니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격·배송·교환·환불은 판매처(쿠팡) 정책을 따릅니다.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="달콤산지">
   <meta property="og:title" content="🍊 달콤산지 (DALKOM SANJI) | AI 가상 캐릭터 수아 산지직송 상품 안내">
-  <meta property="og:description" content="제주 감귤·청송 가공사과·청도 단감 등 산지직송 신선농산물 소개. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격과 배송은 판매처(쿠팡) 정보를 확인해 주세요.">
+  <meta property="og:description" content="제주 감귤·청송 가공사과·청도 단감 등 산지직송 신선농산물 소개. 크기·개수 기준표와 당도·수확 시기, 파손·무름 보상 기준을 안내합니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격과 배송은 판매처(쿠팡) 정보를 확인해 주세요.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -249,6 +249,40 @@
     .price { font-size: 1.35rem; font-weight: 900; color: #FEF08A; }
     .origin { font-size: 0.75rem; color: var(--orange-bright); font-weight: 700; }
 
+    /* 선별 기준 & 파손 보상 안내 */
+    .std-lead { font-size: 0.86rem; color: var(--muted); margin: -4px 0 14px; line-height: 1.75; }
+    .std-lead b { color: #FDE68A; }
+    .std-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+    .std-card { background: var(--bg-panel); border: 1px solid var(--border); border-radius: 18px; padding: 18px; }
+    .std-card.wide { grid-column: 1 / -1; }
+    .std-tag {
+      display: inline-block; background: rgba(255,122,26,0.18); border: 1px solid rgba(255,176,103,0.45);
+      color: #FDBA74; font-size: 0.72rem; font-weight: 900; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
+    }
+    .std-card h3 { font-size: 1.02rem; font-weight: 900; margin-bottom: 10px; color: #fff; line-height: 1.45; }
+    .std-card h4 { font-size: 0.85rem; font-weight: 900; color: var(--orange-bright); margin: 16px 0 6px; }
+    .std-table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; margin-bottom: 10px; }
+    table.std-table { width: 100%; border-collapse: collapse; font-size: 0.78rem; min-width: 430px; }
+    table.std-table th, table.std-table td { border: 1px solid var(--border); padding: 8px 9px; text-align: left; vertical-align: top; line-height: 1.55; }
+    table.std-table th { background: rgba(255,122,26,0.16); color: #FDE68A; font-weight: 900; white-space: nowrap; }
+    table.std-table td b { color: #86EFAC; }
+    table.std-table td .no { color: #FCA5A5; }
+    .std-note { font-size: 0.75rem; color: var(--muted); line-height: 1.75; }
+    .std-note b { color: #FDBA74; }
+    ol.std-steps { list-style: none; display: grid; gap: 8px; margin: 4px 0 12px; counter-reset: st; }
+    ol.std-steps li { counter-increment: st; position: relative; padding-left: 34px; font-size: 0.8rem; color: #FDE6D2; line-height: 1.65; }
+    ol.std-steps li::before {
+      content: counter(st); position: absolute; left: 0; top: 1px; width: 24px; height: 24px; border-radius: 50%;
+      background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; font-weight: 900; font-size: 0.74rem;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .std-cta {
+      margin-top: 14px; background: rgba(34,197,94,0.10); border: 1px dashed rgba(134,239,172,0.5);
+      border-radius: 14px; padding: 14px 16px; font-size: 0.8rem; line-height: 1.75; color: #DCFCE7;
+    }
+    .std-cta b { color: #FEF08A; }
+    .std-cta a { color: #86EFAC; font-weight: 900; }
+
     /* 1초 PWA 설치 배너 */
     .pwa-banner {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 2000;
@@ -376,6 +410,7 @@
 
         <div class="quick-actions">
           <a href="#products" class="act-btn act-orange">🛒 오늘의 산지직송 특가 보기</a>
+          <a href="#standard" class="act-btn act-dark">🍊 선별·파손보상 기준 보기</a>
           <a href="./admin.html" class="act-btn act-dark">⚙️ 5단계 위탁 자동화 컨트롤센터</a>
           <a href="javascript:shareSite()" class="act-btn act-green">💬 카톡으로 사이트 공유하기</a>
         </div>
@@ -425,6 +460,90 @@
     </div>
   </div>
   <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;line-height:1.65">※ 표시된 가격은 <b>참고 시세</b>이며, 실제 판매가·배송비·재고는 쿠팡 상품 페이지가 기준입니다. 사진은 상품 설명을 돕기 위한 이미지로 실제 상품과 다를 수 있습니다. 결제·배송·교환·환불은 판매처(쿠팡) 정책에 따릅니다.</p>
+
+  <!-- 3. 선별 기준 & 파손 보상 안내 -->
+  <h2 class="sec-title" id="standard">🍊 선별 기준 &amp; <span>파손·무름 보상 안내</span></h2>
+  <p class="std-lead">과일은 <b>같은 5kg도 몇 알이 들어 있느냐</b>로 값이 달라지고, <b>당도</b>와 <b>도착 상태</b>가 불만의 대부분을 차지합니다.
+    그래서 달콤산지는 상품을 소개할 때 아래 세 가지를 <b>숫자와 기준으로</b> 먼저 밝힙니다. 측정하지 않은 것은 보장한다고 쓰지 않습니다.</p>
+
+  <div class="std-grid">
+    <!-- ① 크기 · 개수 -->
+    <div class="std-card">
+      <span class="std-tag">① 크기 · 개수 기준</span>
+      <h3>가정용과 선물용은 같은 중량이라도 알맹이가 다릅니다</h3>
+      <div class="std-table-wrap">
+        <table class="std-table">
+          <tr><th>품목 / 중량</th><th>가정용 (맛·실속)</th><th>선물용 (모양·크기)</th></tr>
+          <tr><td>감귤 · 한라봉 · 레드향<br>5kg</td><td><b>28~40입</b><br>꼬마·소과·크기 혼합</td><td><b>14~22입</b><br>중대과, 흠집·모양 선별</td></tr>
+          <tr><td>사과 · 단감 5kg<br>배 7.5kg</td><td><b>16~22입</b><br>중소과·혼합, 흠과 일부 포함 가능</td><td><b>12~16입</b><br>대과, 흠집·모양 선별<br>(배는 8~12입)</td></tr>
+          <tr><td>샤인머스캣 2kg</td><td><b>3~5송이</b><br>송이 크기 혼합</td><td><b>2~3송이</b><br>굵은 송이 선별</td></tr>
+        </table>
+      </div>
+      <h4>무엇이 다른가</h4>
+      <p class="std-note"><b>가정용</b>은 맛과 양이 기준입니다. 크기가 조금씩 섞여 있고 알이 작은 대신 개수가 많으며, 껍질에 작은 흠이 있을 수 있습니다.
+        <b>선물용</b>은 외관 선별(흠집·모양·색)과 큰 과가 기준이고 보자기·선물박스로 포장하므로 개수는 적고 단가가 높습니다.</p>
+      <p class="std-note" style="margin-top:8px">※ 위 입수는 <b>참고 범위</b>입니다. 실제 개수는 수확 시기와 과실 크기에 따라 달라지므로, 주문 전 <b>판매처 상품 페이지의 ‘입수’ 표기</b>를 확인해 주세요. 달콤산지는 입수를 단정하지 않습니다.</p>
+    </div>
+
+    <!-- ② 당도 · 수확 시기 -->
+    <div class="std-card">
+      <span class="std-tag">② 당도(Brix) · 수확 시기</span>
+      <h3>당도는 ‘측정값’과 ‘출하 기준’을 구분해 적습니다</h3>
+      <div class="std-table-wrap">
+        <table class="std-table">
+          <tr><th>가지고 있는 자료</th><th>이렇게 적습니다</th><th>이렇게는 적지 않습니다</th></tr>
+          <tr><td>직접 측정한 값이 있을 때</td><td><b>“12/1 수확분 · 10알 측정 평균 13.2°Bx”</b><br>측정일과 알 수를 함께 적습니다</td><td class="no">“최고급 당도”</td></tr>
+          <tr><td>출하 기준만 있을 때</td><td><b>“제주 만감류 출하 기준(당도 11.5°Bx 이상 · 산함량 1.1% 이하)에 맞춰 출하된 물량”</b></td><td class="no">“당도 11.5 보장”</td></tr>
+          <tr><td>측정 자료가 없을 때</td><td><b>“출하 시기에 맞춰 순서대로 출고”</b><br>당도 문구를 쓰지 않습니다</td><td class="no">“고당도 · 못난이 없음”</td></tr>
+        </table>
+      </div>
+      <p class="std-note">제주특별자치도 「감귤생산 및 유통에 관한 조례·시행규칙」상 만감류(한라봉·천혜향·레드향·카라향) 상품 기준은 <b>당도 11.5°Bx 이상, 산함량 1.1% 이하</b>입니다.
+        다만 이는 <b>출하 기준</b>이고, 출하 전 품질검사도 검사 샘플의 80% 이상이 기준을 넘으면 합격입니다. <b>상자마다 잰 값이 아니므로</b> ‘당도 보장’으로 쓰지 않습니다.</p>
+      <h4>품종별 수확·출하 시기</h4>
+      <div class="std-table-wrap">
+        <table class="std-table">
+          <tr><th>품종</th><th>출하 시기</th></tr>
+          <tr><td>노지 온주감귤 (극조생·조생)</td><td>10~12월</td></tr>
+          <tr><td>황금향</td><td>11~12월</td></tr>
+          <tr><td>레드향</td><td>1~2월 (12월 일부 물량)</td></tr>
+          <tr><td>한라봉</td><td>1~3월</td></tr>
+          <tr><td>천혜향</td><td>2~3월</td></tr>
+          <tr><td>사과 · 배 (저장 출하)</td><td>연중, 12~1월 선물 수요 집중</td></tr>
+        </table>
+      </div>
+      <p class="std-note">※ 시기는 산지·기상에 따라 매년 달라집니다. “12월 24일 도착 보장”처럼 <b>날짜를 못 박지 않고</b>, 배송은 택배사·판매자 사정에 따릅니다.</p>
+    </div>
+
+    <!-- ③ 파손 · 무름 보상 -->
+    <div class="std-card wide">
+      <span class="std-tag">③ 파손 · 무름 보상 기준</span>
+      <h3>파손·무름이 확인되면 100% 교환 또는 전액 환불</h3>
+      <p class="std-note" style="margin:-2px 0 10px">달콤산지·농가가 함께 쓰는 <b>표준 기준</b>이며, 실제 적용은 그 상품을 파는 판매처의 교환·환불 정책을 따릅니다.</p>
+      <div class="std-table-wrap">
+        <table class="std-table">
+          <tr><th>구분</th><th>인정 기준</th><th>처리</th></tr>
+          <tr><td>전체 파손 · 변질</td><td>상자 안 과실 대부분이 먹을 수 없는 상태</td><td><b>전액 환불 또는 같은 상품 재발송</b> (고객 선택)</td></tr>
+          <tr><td>부분 파손</td><td>1/3 이상 무름·터짐·곰팡이</td><td><b>피해 수량만큼 부분 환불</b> 또는 다음 출고분 교환</td></tr>
+          <tr><td>경미한 흠</td><td>1~2알 눌림·살짝 무름</td><td>사진 확인 후 <b>개당 단가로 부분 보상</b></td></tr>
+          <tr><td>보상 제외</td><td>수령 후 3일 이상 실온 방치, 고객 보관 부주의, 단순 변심</td><td>교환·환불 제외 (판매처 정책에 따름)</td></tr>
+        </table>
+      </div>
+      <h4>신청 순서 (4단계)</h4>
+      <ol class="std-steps">
+        <li>수령 당일 박스를 열어 상태를 확인합니다. 사진은 <b>박스 겉면(운송장)부터</b> 찍어 두면 처리가 빠릅니다.</li>
+        <li><b>수령 후 24시간 이내</b> 신청합니다. 파손 부위 사진 + 운송장(박스 라벨) 사진을 함께 보내 주세요.</li>
+        <li>접수 후 <b>2영업일 안에 회신</b>하고, 교환품은 다음 출고일에 발송합니다.</li>
+        <li>환불은 판매처(쿠팡 등) 결제 취소 절차로 처리되며, 카드사에 따라 <b>3~7영업일</b>이 걸립니다.</li>
+      </ol>
+      <p class="std-note"><b>꼭 확인해 주세요.</b> 위 기준표는 달콤산지가 상품을 소개할 때 쓰는 표기 원칙이자, <b>농가·판매처가 상품 페이지에 그대로 쓸 수 있는 표준 양식</b>입니다.
+        실제 결제·배송·교환·환불의 주체는 그 상품을 파는 <b>판매처</b>이며, 화면에 적힌 판매처의 교환·환불 정책과 판매자 안내가 우선합니다.
+        택배사 과실로 확인되면 택배사 배상 절차를 함께 진행하고, 신선식품은 시간이 지나면 재판매가 어려워 <b>단순 변심 반품이 제한</b>될 수 있습니다(제한하는 경우 상품 페이지에 미리 안내합니다).</p>
+      <div class="std-cta">
+        🏡 <b>과수원·농가 사장님께</b> — 이 기준표는 사장님 상품 페이지에 그대로 넣을 수 있는 표준 양식입니다. 품종·중량만 바꾸고, 사장님 농장의 <b>실제 측정값과 보상 기준</b>을 채워 넣으시면 그대로 손님 신뢰가 됩니다.
+        기준표 파일이 필요하시면 <a href="mailto:a90915719@gmail.com?subject=%5B%EB%8B%AC%EC%BD%A4%EC%82%B0%EC%A7%80%5D%20%EC%84%A0%EB%B3%84%20%C2%B7%20%ED%8C%8C%EC%86%90%EB%B3%B4%EC%83%81%20%EA%B8%B0%EC%A4%80%ED%91%9C%20%EC%9A%94%EC%B2%AD">메일로 요청</a>해 주세요.
+      </div>
+    </div>
+  </div>
 </div>
 
 <footer style="max-width:1020px;margin:8px auto 40px;padding:18px 16px;border-top:1px solid rgba(255,160,80,.3);color:#D6C3B3;font-size:0.78rem;line-height:1.85">
