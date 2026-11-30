@@ -282,6 +282,12 @@
     }
     .std-cta b { color: #FEF08A; }
     .std-cta a { color: #86EFAC; font-weight: 900; }
+    @media (max-width: 480px) {
+      .std-grid { grid-template-columns: 1fr; }
+      table.std-table { min-width: 0; font-size: 0.72rem; }
+      table.std-table th { white-space: normal; }
+      table.std-table th, table.std-table td { padding: 7px 6px; }
+    }
 
     /* 1초 PWA 설치 배너 */
     .pwa-banner {
