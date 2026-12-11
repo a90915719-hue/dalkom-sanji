@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dalkom-sanji-v3';
+const CACHE_NAME = 'dalkom-sanji-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -6,7 +6,10 @@ const ASSETS = [
   './icon-192.png',
   './icon-512.png',
   './avatar_idle.png',
-  './avatar_talk.png'
+  './avatar_talk.png',
+  './img/tangerine.jpg',
+  './img/apple.jpg',
+  './img/persimmon.jpg'
 ];
 
 self.addEventListener('install', (e) => {
