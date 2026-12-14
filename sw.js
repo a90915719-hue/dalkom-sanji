@@ -1,4 +1,4 @@
-const CACHE_NAME = 'dalkom-sanji-v7';
+const CACHE_NAME = 'dalkom-sanji-v8';
 const ASSETS = [
   './',
   './index.html',
