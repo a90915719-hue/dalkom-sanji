@@ -159,8 +159,8 @@
   <!-- 1단계 -->
   <section id="t1" class="panel active">
     <div class="card">
-      <h2>🔍 1단계: 저경쟁 틈새 과일 키워드 발굴기 (가공사과 블루오션 전략)</h2>
-      <p class="hint">경쟁이 치열한 「사과」 대신 <b>「가공사과」「흠과」「꼬마감귤 10kg」</b> 같은 저경쟁 틈새 키워드 12종을 추출해 즉시 시장 시세를 확인합니다.</p>
+      <h2>🔍 1단계: 저경쟁 틈새 과일 키워드 발굴기 (거창사과 흠과 블루오션 전략)</h2>
+      <p class="hint">경쟁이 치열한 「사과」 대신 <b>「거창사과 흠과」「가정용 흠과」「꼬마감귤 10kg」</b> 같은 저경쟁 틈새 키워드 12종을 추출해 즉시 시장 시세를 확인합니다.</p>
       <div class="row">
         <div>
           <label>과일 품목</label>
@@ -298,7 +298,7 @@
         <label>📷 과일 예시 이미지 선택 (또는 아래 파일 첨부/URL 입력)</label>
         <div class="photo-presets">
           <span class="photo-chip" onclick="setFruitPhoto('감귤')">🍊 제주 감귤</span>
-          <span class="photo-chip" onclick="setFruitPhoto('사과')">🍎 청송 사과</span>
+          <span class="photo-chip" onclick="setFruitPhoto('사과')">🍎 거창사과</span>
           <span class="photo-chip" onclick="setFruitPhoto('단감')">🍑 청도 단감</span>
           <span class="photo-chip" onclick="setFruitPhoto('한라봉')">🍋 한라봉·레드향</span>
           <span class="photo-chip" onclick="setFruitPhoto('딸기')">🍓 논산 딸기</span>
@@ -383,7 +383,7 @@
         </ul>
         <label style="margin-top:12px">빠른 수동 주문 → 농장 발주서 CSV 변환</label>
         <textarea id="ordInput" rows="4">홍길동, 010-1234-5678, 충남 천안시 서북구 성정동 123, 달콤산지 제주 감귤 5kg, 1
-김철수, 010-9876-5432, 서울시 강남구 테헤란로 45, 달콤산지 청송 가공사과 10kg, 2</textarea>
+김철수, 010-9876-5432, 서울시 강남구 테헤란로 45, 달콤산지 거창사과 가정용 흠과 10kg, 2</textarea>
         <div class="btn-group">
           <button class="btn green" onclick="exportFarmOrder()">📥 농장 발주서 CSV 즉시 다운로드</button>
         </div>
@@ -408,6 +408,12 @@
       </div>
     </div>
   </section>
+  <section class="panel active" style="display:block;margin-top:18px">
+    <div class="card" style="border:1.5px dashed #86EFAC;background:#F0FDF4">
+      <h2>🏡 과수원·농가 사장님께 — 선별·파손보상 기준표 양식</h2>
+      <p class="hint">이 기준표는 사장님 상품 페이지에 그대로 넣을 수 있는 표준 양식입니다. 품종·중량만 바꾸고, 사장님 농장의 <b>실제 측정값과 보상 기준</b>을 채워 넣으시면 그대로 손님 신뢰가 됩니다. 기준표 파일이 필요하시면 <a href="mailto:a90915719@gmail.com?subject=%5B%EB%8B%AC%EC%BD%A4%EC%82%B0%EC%A7%80%5D%20%EC%84%A0%EB%B3%84%20%C2%B7%20%ED%8C%8C%EC%86%90%EB%B3%B4%EC%83%81%20%EA%B8%B0%EC%A4%80%ED%91%9C%20%EC%9A%94%EC%B2%AD">메일로 요청</a>해 주세요.</p>
+    </div>
+  </section>
 </main>
 
 <div class="toast" id="toast"></div>
@@ -428,8 +434,8 @@ const DEFAULT_WHOLESALE = [
   { name: '제주 노지 꼬마감귤', weight: '5kg', farm: '팜모닝 제주농장', cost: 5200, ship: 3000, price: 12900, img: PHOTO_PRESETS['감귤'] },
   { name: '제주 노지 꼬마감귤', weight: '5kg', farm: '행운프레시 서귀포', cost: 5800, ship: 3000, price: 12900, img: PHOTO_PRESETS['감귤'] },
   { name: '제주 노지 가정용 감귤', weight: '10kg', farm: '팜모닝 제주농장', cost: 9400, ship: 3500, price: 19900, img: PHOTO_PRESETS['감귤'] },
-  { name: '청송 꿀 가공사과 (주스용)', weight: '10kg', farm: '행운프레시 청송', cost: 13500, ship: 3500, price: 25900, img: PHOTO_PRESETS['사과'] },
-  { name: '청송 꿀 가공사과 (주스용)', weight: '5kg', farm: '에코앤팜 안동', cost: 7800, ship: 3000, price: 16900, img: PHOTO_PRESETS['사과'] },
+  { name: '거창사과 가정용 흠과', weight: '10kg', farm: '행운프레시 거창', cost: 13500, ship: 3500, price: 25900, img: PHOTO_PRESETS['사과'] },
+  { name: '거창사과 가정용 흠과', weight: '5kg', farm: '에코앤팜 거창', cost: 7800, ship: 3000, price: 16900, img: PHOTO_PRESETS['사과'] },
   { name: '청도 단감 흠과 알뜰', weight: '5kg', farm: '에코앤팜 청도', cost: 7200, ship: 3000, price: 15900, img: PHOTO_PRESETS['단감'] },
   { name: '제주 한라봉 못난이 가정용', weight: '3kg', farm: '팜모닝 서귀포', cost: 9800, ship: 3000, price: 19800, img: PHOTO_PRESETS['한라봉'] },
   { name: '제주 레드향 고당도 꼬마과', weight: '3kg', farm: '행운프레시 제주', cost: 11500, ship: 3000, price: 22900, img: PHOTO_PRESETS['한라봉'] },

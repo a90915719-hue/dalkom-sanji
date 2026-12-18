@@ -41,12 +41,12 @@ gtag('config', 'G-15TDY72GHG');
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>🍊 달콤산지 (DALKOM SANJI) | AI 가상 캐릭터 수아 · 산지직송 상품 안내</title>
-  <meta name="description" content="제주 감귤·거창 가공사과·청도 단감 등 산지직송 신선농산물을 소개하는 페이지입니다. 크기·개수 기준표, 당도(Brix)·수확 시기, 파손·무름 시 100% 교환·환불 기준을 함께 안내합니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격·배송·교환·환불은 판매처(쿠팡) 정책을 따릅니다.">
+  <meta name="description" content="제주 감귤·거창사과·청도 단감 등 산지직송 신선농산물을 소개하는 페이지입니다. 상품별 가격·100g당 단가·배송·도착 예정·상품평 수와 크기·개수 기준표, 당도(Brix)·수확 시기, 파손·무름 보상 기준을 함께 안내합니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격·배송·교환·환불은 판매처(쿠팡) 정책을 따릅니다.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="달콤산지">
   <meta property="og:image" content="https://a90915719-hue.github.io/dalkom-sanji/img/tangerine.jpg">
   <meta property="og:title" content="🍊 달콤산지 (DALKOM SANJI) | AI 가상 캐릭터 수아 산지직송 상품 안내">
-  <meta property="og:description" content="제주 감귤·거창 가공사과·청도 단감 등 산지직송 신선농산물 소개. 크기·개수 기준표와 당도·수확 시기, 파손·무름 보상 기준을 안내합니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격과 배송은 판매처(쿠팡) 정보를 확인해 주세요.">
+  <meta property="og:description" content="제주 감귤·거창사과·청도 단감 등 산지직송 신선농산물 소개. 상품별 가격·100g당 단가·배송·도착 예정·상품평 수와 크기·개수 기준표, 당도·수확 시기, 파손·무름 보상 기준을 안내합니다. 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터이며, 가격과 배송은 판매처(쿠팡) 정보를 확인해 주세요.">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -74,7 +74,7 @@ gtag('config', 'G-15TDY72GHG');
       background: var(--bg-deep);
       color: var(--cream);
       line-height: 1.55;
-      padding-bottom: 110px;
+      padding-bottom: 62px;
       background-image:
         radial-gradient(circle at 18% 0%, rgba(255, 122, 26, 0.22) 0%, transparent 48%),
         radial-gradient(circle at 86% 14%, rgba(34, 197, 94, 0.14) 0%, transparent 45%);
@@ -84,44 +84,113 @@ gtag('config', 'G-15TDY72GHG');
       background: linear-gradient(90deg, #C2410C, #EA580C, #15803D);
       color: #fff;
       text-align: center;
-      padding: 8px 12px;
-      font-size: 0.82rem;
+      padding: 4px 10px;
+      font-size: 0.68rem;
       font-weight: 800;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .top-bar span { color: #FEF08A; }
 
+    /* 상단 헤더: 본문을 가리지 않도록 고정하지 않고 낮게 유지 */
     header {
-      position: sticky; top: 0; z-index: 1000;
       background: rgba(26, 17, 11, 0.94);
-      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
-      padding: 10px 16px;
-      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      padding: 5px 12px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px;
     }
-    .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; }
-    .brand img { width: 42px; height: 42px; border-radius: 12px; border: 1.5px solid var(--orange); background: #fff; }
-    .brand-eng { font-size: 0.62rem; font-weight: 900; color: var(--orange-bright); letter-spacing: 1.6px; }
-    .brand-name { font-size: 1.15rem; font-weight: 900; color: #fff; line-height: 1.15; }
-    .brand-sub { font-size: 0.68rem; color: #86EFAC; font-weight: 700; }
+    .brand { display: flex; align-items: center; gap: 8px; text-decoration: none; }
+    .brand img { width: 30px; height: 30px; border-radius: 9px; border: 1.5px solid var(--orange); background: #fff; }
+    .brand-eng { font-size: 0.5rem; font-weight: 900; color: var(--orange-bright); letter-spacing: 1.2px; line-height: 1.1; }
+    .brand-name { font-size: 1rem; font-weight: 900; color: #fff; line-height: 1.1; }
+    .brand-sub { font-size: 0.6rem; color: #86EFAC; font-weight: 700; line-height: 1.15; }
 
     .hdr-btns { display: flex; gap: 7px; align-items: center; }
     .hdr-btn {
-      text-decoration: none; font-weight: 900; font-size: 0.78rem; padding: 8px 12px;
+      text-decoration: none; font-weight: 900; font-size: 0.7rem; padding: 6px 10px;
       border-radius: 50px; white-space: nowrap; cursor: pointer; border: none;
     }
     .hdr-admin { background: rgba(255, 176, 103, 0.16); border: 1px solid var(--orange-bright); color: var(--orange-bright); }
     .hdr-install { background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; }
 
-    .wrap { max-width: 1020px; margin: 0 auto; padding: 18px 14px; }
+    .wrap { max-width: 1020px; margin: 0 auto; padding: 8px 12px 16px; }
+
+    /* 첫 화면 상품 3종 (모바일 390px에서 사진·가격·버튼이 스크롤 없이 보이도록 압축) */
+    .shop-head { display: flex; align-items: center; justify-content: space-between; gap: 6px; flex-wrap: wrap; margin: 2px 0 8px; }
+    .shop-head h2 { font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 5px; line-height: 1.25; }
+    .shop-head h2 span { color: var(--orange-bright); }
+    .shop-date { font-size: 0.64rem; font-weight: 800; color: #FEF08A; background: rgba(255,122,26,0.16); border: 1px solid rgba(255,176,103,0.45); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+    .prod-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
+    .prod-card {
+      background: var(--bg-panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 8px; display: grid; grid-template-columns: 82px 1fr; gap: 9px; align-items: start;
+    }
+    .prod-img {
+      position: relative; border-radius: 10px; overflow: hidden; aspect-ratio: 1 / 1;
+      background: #1A110B; border: 1px solid rgba(255,176,103,0.25);
+    }
+    .prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .ai-badge {
+      position: absolute; left: 3px; bottom: 3px; z-index: 2; white-space: nowrap;
+      background: rgba(26,17,11,0.84); border: 1px solid rgba(255,176,103,0.5);
+      color: #FDBA74; font-size: 0.46rem; font-weight: 900; padding: 1px 4px; border-radius: 999px;
+    }
+    .prod-main { min-width: 0; display: flex; flex-direction: column; gap: 4px; }
+    .prod-tag {
+      display: inline-block; background: rgba(34,197,94,0.2); color: #86EFAC;
+      font-size: 0.6rem; font-weight: 800; padding: 1px 7px; border-radius: 999px; align-self: flex-start; line-height: 1.5;
+    }
+    .prod-card h3 { font-size: 0.84rem; font-weight: 900; line-height: 1.28; color: #fff; margin: 0; }
+    .spec-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 3px; }
+    .spec-grid div { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,176,103,0.18); border-radius: 7px; padding: 2px 6px; line-height: 1.25; min-width: 0; }
+    .spec-grid span { display: block; font-size: 0.54rem; color: var(--muted); font-weight: 700; }
+    .spec-grid b { display: block; font-size: 0.68rem; color: #FDE6D2; font-weight: 900; line-height: 1.2; word-break: keep-all; }
+    .prod-buy { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+    .price { font-size: 1.04rem; font-weight: 900; color: #FEF08A; line-height: 1.1; white-space: nowrap; }
+    .price small { display: block; font-size: 0.54rem; font-weight: 700; color: var(--muted); line-height: 1.25; }
+    .act-btn {
+      text-decoration: none; text-align: center; font-weight: 900; font-size: 0.86rem;
+      padding: 12px 14px; border-radius: 12px; display: block;
+    }
+    .prod-buy .act-btn { padding: 8px 10px; font-size: 0.72rem; border-radius: 10px; flex: 0 0 auto; line-height: 1.1; }
+    .act-orange { background: linear-gradient(135deg, #FF7A1A, #EA580C); color: #fff; }
+    .act-green { background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; }
+    .act-dark { background: #3B281B; border: 1px solid var(--orange-bright); color: #FEF08A; }
+    .prod-more { font-size: 0.64rem; color: var(--muted); }
+    .prod-more summary { cursor: pointer; color: #FDBA74; font-weight: 800; font-size: 0.62rem; }
+    .prod-more p { margin-top: 4px; font-size: 0.66rem !important; color: var(--muted) !important; line-height: 1.55; }
+    .prod-more p b { color: #FDBA74; }
+    .price-extra { font-size: 0.58rem; color: var(--muted); font-weight: 700; line-height: 1.35; margin-top: 1px; }
+    .prod-notes { margin-top: 8px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,176,103,0.18); border-radius: 10px; padding: 6px 9px; }
+    .prod-notes summary { font-size: 0.66rem; }
+    .prod-notes p { margin-top: 5px; }
+    @media (min-width: 720px) {
+      .prod-grid { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+      .prod-card { display: flex; flex-direction: column; padding: 16px; gap: 10px; }
+      .prod-img { aspect-ratio: 4 / 5; width: 100%; }
+      .ai-badge { left: 8px; bottom: 8px; font-size: 0.62rem; padding: 3px 8px; }
+      .prod-main { gap: 8px; width: 100%; }
+      .prod-card h3 { font-size: 1.02rem; }
+      .prod-tag { font-size: 0.72rem; padding: 3px 10px; }
+      .spec-grid { gap: 5px; }
+      .spec-grid div { padding: 4px 8px; }
+      .spec-grid span { font-size: 0.62rem; }
+      .spec-grid b { font-size: 0.8rem; }
+      .price { font-size: 1.3rem; }
+      .price small { font-size: 0.64rem; }
+      .prod-buy .act-btn { padding: 11px 14px; font-size: 0.84rem; border-radius: 12px; }
+      .prod-more { font-size: 0.74rem; }
+      .prod-more summary { font-size: 0.72rem; }
+      .prod-more p { font-size: 0.76rem !important; }
+    }
 
     /* AI 말하는 영상 비서 스튜디오 */
     .studio {
       background: linear-gradient(155deg, rgba(50, 32, 21, 0.96) 0%, rgba(24, 15, 10, 0.99) 100%);
       border: 2px solid rgba(255, 150, 60, 0.65);
-      border-radius: 24px;
-      padding: 20px;
+      border-radius: 20px;
+      padding: 12px;
       box-shadow: 0 20px 50px rgba(0,0,0,0.6);
-      margin-bottom: 24px;
+      margin: 16px 0 20px;
     }
     .studio-head {
       display: flex; align-items: center; justify-content: space-between;
@@ -143,7 +212,29 @@ gtag('config', 'G-15TDY72GHG');
     .studio-title span { color: var(--orange-bright); }
 
     .studio-grid { display: grid; grid-template-columns: 320px 1fr; gap: 20px; align-items: start; }
-    @media (max-width: 780px) { .studio-grid { grid-template-columns: 1fr; } }
+    @media (max-width: 780px) {
+      .studio-grid { grid-template-columns: 1fr; gap: 10px; }
+      .studio-head { padding-bottom: 8px; margin-bottom: 10px; gap: 4px; }
+      .studio-title { font-size: 0.95rem; }
+      .stage { max-height: 330px; }
+      .mgr-tag { padding: 3px 6px; border-radius: 8px; }
+      .mgr-tag b { font-size: 0.66rem; }
+      .stage-top { top: 6px; left: 6px; right: 6px; }
+      .stage-top .hdr-btn { font-size: 0.62rem !important; padding: 4px 7px !important; }
+      .caption-box { bottom: 6px; left: 6px; right: 6px; padding: 6px 8px; min-height: 36px; font-size: 0.72rem; border-radius: 9px; }
+      .wave-bar { bottom: 50px; }
+      .tap-overlay { padding: 10px 8px 54px; }
+      .play-cta { font-size: 0.78rem; padding: 9px 14px; }
+      .ai-note { font-size: 0.66rem; padding: 6px 8px; margin-top: 5px; line-height: 1.45; }
+      .topic-list { gap: 6px; }
+      .topic-btn { padding: 8px 10px; border-radius: 11px; gap: 6px; }
+      .topic-btn b { font-size: 0.8rem; line-height: 1.3; }
+      .topic-btn span { font-size: 0.66rem; line-height: 1.35; }
+      .topic-play { font-size: 0.62rem; padding: 4px 8px; }
+      .speech-bubble { margin-top: 8px; padding: 9px 11px; font-size: 0.78rem; }
+      .quick-actions { gap: 6px; margin-top: 8px; grid-template-columns: repeat(2, 1fr); }
+      .quick-actions .act-btn { padding: 9px 8px; font-size: 0.74rem; }
+    }
 
     .stage {
       position: relative; width: 100%; aspect-ratio: 3 / 4; max-height: 440px;
@@ -193,8 +284,8 @@ gtag('config', 'G-15TDY72GHG');
     /* 쿠팡 파트너스 대가성 고지 바 (coupa.ng 링크가 들어오면 자동 표시) */
     .aff-bar {
       background: #7C2D12; color: #FFF7ED; text-align: center;
-      padding: 10px 14px; font-size: 0.86rem; font-weight: 900; line-height: 1.45;
-      border-bottom: 2px solid #FEF08A;
+      padding: 3px 8px; font-size: 0.66rem; font-weight: 800; line-height: 1.35;
+      border-bottom: 1px solid #FEF08A;
     }
     .aff-bar[hidden], .js-affiliate-notice[hidden] { display: none; }
 
@@ -269,34 +360,12 @@ gtag('config', 'G-15TDY72GHG');
     .act-green { background: linear-gradient(135deg, #22C55E, #15803D); color: #fff; }
     .act-dark { background: #3B281B; border: 1px solid var(--orange-bright); color: #FEF08A; }
 
-    /* 오늘의 산지직송 상품 쇼케이스 */
-    .sec-title { font-size: 1.25rem; font-weight: 900; margin: 26px 0 14px; display: flex; align-items: center; gap: 8px; }
+    .sec-title { font-size: 1.15rem; font-weight: 900; margin: 22px 0 10px; display: flex; align-items: center; gap: 8px; }
     .sec-title span { color: var(--orange-bright); }
-    .prod-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 14px; }
-    .prod-card {
-      background: var(--bg-panel); border: 1px solid var(--border);
-      border-radius: 18px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between;
-    }
-    .prod-tag {
-      display: inline-block; background: rgba(34,197,94,0.2); color: #86EFAC;
-      font-size: 0.72rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; margin-bottom: 10px;
-    }
-    .prod-card h3 { font-size: 1.05rem; font-weight: 900; margin-bottom: 6px; }
-    .prod-card p { font-size: 0.83rem; color: var(--muted); margin-bottom: 12px; }
-    .prod-img {
-      position: relative; border-radius: 14px; overflow: hidden; aspect-ratio: 4 / 5;
-      margin-bottom: 12px; background: #1A110B; border: 1px solid rgba(255,176,103,0.25);
-    }
-    .prod-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .ai-badge {
-      position: absolute; left: 8px; bottom: 8px; z-index: 2;
-      background: rgba(26,17,11,0.84); border: 1px solid rgba(255,176,103,0.5);
-      color: #FDBA74; font-size: 0.62rem; font-weight: 900; padding: 3px 8px; border-radius: 999px;
-    }
-    .prod-copy { font-size: 0.95rem !important; font-weight: 800; color: #FDE6D2 !important; line-height: 1.5; margin-bottom: 6px !important; }
-    .prod-note { font-size: 0.76rem !important; color: var(--muted) !important; line-height: 1.6; margin-bottom: 12px !important; }
-    .img-note { font-size: 0.74rem; color: var(--muted); line-height: 1.65; margin-top: 10px; }
+    .img-note { font-size: 0.68rem; color: var(--muted); line-height: 1.6; margin-top: 8px; }
     .img-note b { color: #FDBA74; }
+    .aff-note { font-size: 0.68rem; color: var(--muted); margin-top: 6px; line-height: 1.6; }
+    .aff-note b { color: #FDBA74; }
 
     /* 하단 유튜브 쇼츠 유입 */
     .shorts-cta {
@@ -319,9 +388,6 @@ gtag('config', 'G-15TDY72GHG');
     .yt-red { background: linear-gradient(135deg, #FF3D3D, #C2410C); color: #fff; }
     .yt-dark { background: #3B281B; border: 1px solid var(--orange-bright); color: #FEF08A; }
     .shorts-tip { font-size: 0.72rem; color: var(--muted); margin-top: 12px; line-height: 1.6; }
-    .price-row { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
-    .price { font-size: 1.35rem; font-weight: 900; color: #FEF08A; }
-    .origin { font-size: 0.75rem; color: var(--orange-bright); font-weight: 700; }
 
     /* 선별 기준 & 파손 보상 안내 */
     .std-lead { font-size: 0.86rem; color: var(--muted); margin: -4px 0 14px; line-height: 1.75; }
@@ -363,19 +429,23 @@ gtag('config', 'G-15TDY72GHG');
       table.std-table th, table.std-table td { padding: 7px 6px; }
     }
 
-    /* 1초 PWA 설치 배너 */
+    /* 1초 PWA 설치 배너 (본문을 가리지 않게 낮게) */
     .pwa-banner {
       position: fixed; bottom: 0; left: 0; right: 0; z-index: 2000;
       background: linear-gradient(90deg, #1C1917, #7C2D12);
-      border-top: 2px solid var(--orange);
-      padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      border-top: 1px solid var(--orange);
+      padding: 5px 10px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+      min-height: 46px;
     }
-    .pwa-banner b { font-size: 0.9rem; display: block; }
-    .pwa-banner span { font-size: 0.74rem; color: #FDBA74; }
+    .pwa-banner b { font-size: 0.72rem; display: block; line-height: 1.25; }
+    .pwa-banner span { font-size: 0.6rem; color: #FDBA74; display: block; line-height: 1.25; }
     .pwa-btn {
       background: #22C55E; color: #fff; border: none; border-radius: 999px;
-      padding: 10px 16px; font-weight: 900; font-size: 0.84rem; cursor: pointer; white-space: nowrap;
+      padding: 6px 11px; font-weight: 900; font-size: 0.68rem; cursor: pointer; white-space: nowrap;
     }
+    .pwa-x { background: transparent; border: none; color: #FDBA74; font-size: 0.95rem; padding: 2px 4px; cursor: pointer; line-height: 1; }
+    .biz-link { font-size: 0.68rem; opacity: 0.72; }
+    .biz-link a { color: #FDBA74; }
     .toast {
       position: fixed; top: 76px; left: 50%; transform: translateX(-50%);
       background: #15803D; color: #fff; padding: 10px 18px; border-radius: 999px;
@@ -392,7 +462,7 @@ gtag('config', 'G-15TDY72GHG');
   [광고] 이 게시물은 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.
 </div>
 
-<div class="top-bar">🍊 산지직송 신선농산물 <span>부가세 면세 특가</span> · 교환·환불은 판매처 정책에 따름</div>
+<div class="top-bar">🍊 산지직송 신선농산물 <span>부가세 면세</span> · 환불은 판매처 기준</div>
 
 <header>
   <a href="./" class="brand">
@@ -404,13 +474,96 @@ gtag('config', 'G-15TDY72GHG');
     </div>
   </a>
   <div class="hdr-btns">
-    <a href="./admin.html" class="hdr-btn hdr-admin">⚙️ 사장님 5단계 자동화본부</a>
     <button class="hdr-btn hdr-install" onclick="installApp()">📲 1초 앱설치</button>
   </div>
 </header>
 
 <div class="wrap">
-  <!-- 1. AI 말하는 영상 안내 비서 -->
+  <!-- 1. 오늘의 산지직송 상품 3종 — 첫 화면에 사진·가격·쿠팡 버튼이 바로 보이도록 최상단 배치 -->
+  <section aria-labelledby="productsTitle" id="products">
+    <div class="shop-head">
+      <h2 id="productsTitle">🍊 오늘의 <span>산지직송 상품 3종</span></h2>
+      <span class="shop-date">가격 2026-12-19 기준</span>
+    </div>
+    <!-- 2026-12-01: 쿠팡 파트너스(AF8048731) 상품 링크 연결. 모든 구매 버튼은 rel="sponsored noopener". -->
+    <!-- 2026-12-13: 감귤은 기존 곰곰 GAP 5kg이 판매종료되어 귤탐 당도선별 11brix 5kg(대과, 로켓프레시) 링크로 교체. -->
+    <!-- 2026-12-15: 단감 링크 교체 — 기존 링크(i7xkrOMuZM)는 5kg·14,350원 상품으로 연결되어 카드의 4kg 상품(9787495267) 파트너스 링크(jukBIftVy8)로 교체. -->
+    <!-- 2026-12-19: 감귤 14,610원(100g당 292원)으로 가격 갱신, 3개 상품 100g당 단가·배송 형태·도착 예정·상품평 수 표기, 확인일 2026-12-19로 갱신. -->
+    <div class="prod-grid">
+      <article class="prod-card" id="p-tangerine">
+        <div class="prod-img">
+          <img src="./img/tangerine.jpg" alt="제주 감귤 참고 이미지" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
+          <span class="ai-badge">AI 참고 이미지</span>
+        </div>
+        <div class="prod-main">
+          <span class="prod-tag">로켓프레시 · 제주</span>
+          <h3>귤탐 당도선별 11brix 감귤 5kg (대과)</h3>
+          <div class="spec-grid">
+            <div><span>100g당</span><b>292원</b></div>
+            <div><span>배송</span><b>로켓프레시</b></div>
+            <div><span>도착 예정</span><b>오늘(토) 오후 20시 전 도착</b></div>
+            <div><span>상품평</span><b>9,999+ (★4.5)</b></div>
+          </div>
+          <div class="prod-buy">
+            <span class="price">14,610원<small>2026-12-19 기준</small></span>
+            <a href="https://link.coupang.com/a/jrcQ6elqxg" target="_blank" rel="sponsored noopener" class="act-btn act-orange">쿠팡에서 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="prod-card" id="p-apple">
+        <div class="prod-img">
+          <img src="./img/apple.jpg" alt="거창 사과 참고 이미지" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
+          <span class="ai-badge">AI 참고 이미지</span>
+        </div>
+        <div class="prod-main">
+          <span class="prod-tag">가정용 흠과 · 10kg</span>
+          <h3>애플팜스 거창사과 고랭지 부사 가정용 (10kg)</h3>
+          <div class="spec-grid">
+            <div><span>100g당 · 10kg 기준</span><b>258원</b></div>
+            <div><span>배송</span><b>무료배송</b></div>
+            <div><span>도착 예정</span><b>12/23(수) 도착 예정</b></div>
+            <div><span>상품평</span><b>157 (★4.5)</b></div>
+          </div>
+          <div class="prod-buy">
+            <span class="price">25,830원<small>와우 할인가 · 2026-12-19 기준</small></span>
+            <a href="https://link.coupang.com/a/i7xi8vQIge" target="_blank" rel="sponsored noopener" class="act-btn act-orange">쿠팡에서 보기 ↗</a>
+          </div>
+          <p class="price-extra">일반 할인가 26,100원(정가 60,000원) · 2026-12-19 기준</p>
+        </div>
+      </article>
+
+      <article class="prod-card" id="p-persimmon">
+        <div class="prod-img">
+          <img src="./img/persimmon.jpg" alt="청도 단감 참고 이미지" width="800" height="1000" loading="eager" fetchpriority="high" decoding="async">
+          <span class="ai-badge">AI 참고 이미지</span>
+        </div>
+        <div class="prod-main">
+          <span class="prod-tag">제철 · 청도</span>
+          <h3>청도 특품 단감 중과 아삭한 감</h3>
+          <div class="spec-grid">
+            <div><span>100g당</span><b>315원</b></div>
+            <div><span>배송</span><b>무료배송</b></div>
+            <div><span>도착 예정</span><b>12/23(수) 도착 예정</b></div>
+            <div><span>상품평</span><b>10 (★4.0)</b></div>
+          </div>
+          <div class="prod-buy">
+            <span class="price">12,600원<small>2026-12-19 기준</small></span>
+            <a href="https://link.coupang.com/a/jukBIftVy8" target="_blank" rel="sponsored noopener" class="act-btn act-orange">쿠팡에서 보기 ↗</a>
+          </div>
+        </div>
+      </article>
+    </div>
+    <details class="prod-more prod-notes"><summary>상품 설명·주의사항 보기</summary>
+      <p><b>귤탐 당도선별 11brix 감귤 5kg (대과)</b> — 당도선별 11brix 기준을 내건 제품이며, 5kg 한 상자(대과) 로켓프레시 상품입니다. 과실 크기·개수는 수확 시기와 판매처 표기에 따라 달라질 수 있습니다.</p>
+      <p><b>애플팜스 거창사과 고랭지 부사 가정용 10kg</b> — 흠집이 있는 가정용·주스용 부사사과(흠집 중소과 38~42과)입니다. <b>흠과 상품은 단순 변심 반품이 제한</b>될 수 있으니 판매처 안내를 먼저 확인하세요. 100g당 단가는 저장소에 등록된 10kg 기준으로 계산한 값입니다.</p>
+      <p><b>청도 특품 단감 중과 아삭한 감 4kg</b> — 경북 청도군에서 나온 단감 4kg 한 상자 상품입니다. 수령 후 서늘한 곳에 보관하시고 흠·무름은 판매처 교환·환불 기준으로 신청하세요.</p>
+    </details>
+    <p class="img-note">※ 상품 사진 3장은 실제 상품을 찍은 사진이 아니라 <b>AI로 만든 참고 이미지</b>입니다. 실제 과실의 크기·색·모양·포장은 판매처 상품 페이지와 수령한 상품이 기준입니다.</p>
+    <p class="aff-note">※ 위 버튼은 <b>쿠팡 파트너스 제휴 링크</b>이며, 구매가 이뤄지면 달콤산지가 일정액의 수수료를 받습니다(가격은 그대로). 표시 가격·단가·배송·도착 예정·상품평 수는 <b>2026-12-19 기준</b>으로 쿠팡 앱 화면에서 확인한 값이며, 쿠폰·시세·배송지에 따라 달라질 수 있으니 결제 직전 <b>쿠팡 상품 페이지의 금액과 배송 안내</b>를 꼭 확인해 주세요. 결제·배송·교환·환불은 판매처(쿠팡) 정책에 따릅니다.</p>
+  </section>
+
+  <!-- 2. AI 말하는 영상 안내 비서 (상품 아래로 이동) -->
   <section class="studio">
     <div class="studio-head">
       <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
@@ -451,114 +604,44 @@ gtag('config', 'G-15TDY72GHG');
       <p class="ai-note">ℹ️ 수아는 실제 인물이 아닌 <b>AI 가상 캐릭터</b>입니다. 음성은 AI로 생성되며, 상품 정보·가격은 판매처(쿠팡) 상품 페이지를 확인해 주세요.</p>
       </div>
 
-      <!-- 오른쪽 원터치 주제 버튼 -->
+      <!-- 오른쪽 원터치 주제 버튼 (소비자 안내 3종) -->
       <div>
         <div class="topic-list" id="topicList">
           <button class="topic-btn active" onclick="playTrack(0, this)">
             <div>
-              <b>🍊 1. 달콤산지 산지직송 인사 + 오늘의 특가</b>
+              <b>🍊 1. 달콤산지 산지직송 인사 + 상품 안내</b>
               <span>산지에서 바로 보내는 제철 과일 안내</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
           </button>
           <button class="topic-btn" onclick="playTrack(1, this)">
             <div>
-              <b>🔥 2. 제철 인기 · 제주 감귤 & 청송 가공사과</b>
-              <span>비파괴 고당도 선별 · 가정용 알뜰 대용량</span>
+              <b>🔥 2. 제철 인기 · 제주 감귤 & 거창사과</b>
+              <span>제주 감귤 5kg 대과 · 거창사과 가정용 흠과 10kg</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
           </button>
           <button class="topic-btn" onclick="playTrack(2, this)">
             <div>
-              <b>🚀 3. 무재고 위탁판매 · AI 자동화 시스템 소개</b>
-              <span>재고 0원 · 면세 혜택 · 5단계 스마트 유통</span>
-            </div>
-            <span class="topic-play">▶ 듣기</span>
-          </button>
-          <button class="topic-btn" onclick="playTrack(3, this)">
-            <div>
-              <b>✅ 4. 신선 보관 안내 & 과일 보관 꿀팁</b>
+              <b>✅ 3. 신선 보관 안내 & 과일 보관 꿀팁</b>
               <span>파손·무름은 판매처 교환·환불 정책 안내</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
           </button>
         </div>
-
-        <div class="speech-bubble" id="speechBubble">
-          ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다.</b> 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 AI 음성으로 산지직송 상품 정보와 보관 안내를 들려드립니다.
-        </div>
-
-        <div class="quick-actions">
-          <a href="#products" class="act-btn act-orange">🛒 오늘의 산지직송 특가 보기</a>
-          <a href="#standard" class="act-btn act-dark">🍊 선별·파손보상 기준 보기</a>
-          <a href="./admin.html" class="act-btn act-dark">⚙️ 5단계 위탁 자동화 컨트롤센터</a>
-          <a href="javascript:shareSite()" class="act-btn act-green">💬 카톡으로 사이트 공유하기</a>
-        </div>
       </div>
+    </div>
+
+    <div class="speech-bubble" id="speechBubble">
+      ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다.</b> 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 AI 음성으로 산지직송 상품 정보와 보관 안내를 들려드립니다.
+    </div>
+
+    <div class="quick-actions">
+      <a href="#products" class="act-btn act-orange">🛒 오늘의 산지직송 상품 보기</a>
+      <a href="#standard" class="act-btn act-dark">🍊 선별·파손보상 기준 보기</a>
+      <a href="javascript:shareSite()" class="act-btn act-green">💬 카톡으로 사이트 공유하기</a>
     </div>
   </section>
-
-  <!-- 2. 오늘의 산지직송 특가 -->
-  <h2 class="sec-title" id="products">🔥 오늘의 <span>산지직송 추천 상품</span></h2>
-  <!-- 2026-12-01: 쿠팡 파트너스(AF8048731) 상품 링크 연결. 모든 구매 버튼은 rel="sponsored noopener". -->
-  <!-- 2026-12-13: 감귤은 기존 곰곰 GAP 5kg이 판매종료되어 귤탐 당도선별 11brix 5kg(대과, 로켓프레시) 링크로 교체. -->
-  <!-- 2026-12-15: 세 상품 모두 쿠팡 파트너스에서 판매 중·가격 동일 확인(감귤 18,590 · 사과 25,830 · 단감 12,600). 확인일만 12/15로 갱신. -->
-  <!-- 2026-12-15: 단감 링크 교체 — 기존 링크(i7xkrOMuZM)는 5kg·14,350원 상품으로 연결되고 있어 카드의 4kg·12,600원과 어긋남. 같은 판매처의 4kg 상품(9787495267) 파트너스 링크(jukBIftVy8)로 교체. -->
-  <div class="prod-grid">
-    <div class="prod-card">
-      <div>
-        <span class="prod-tag">로켓프레시 · 제주</span>
-        <div class="prod-img">
-          <img src="./img/tangerine.jpg" alt="제주 감귤 참고 이미지" width="800" height="1000" loading="lazy" decoding="async">
-          <span class="ai-badge">AI 생성 참고 이미지</span>
-        </div>
-        <h3>귤탐 당도선별 11brix 제주 감귤 5kg (대과)</h3>
-        <p class="prod-copy">당도선별 11brix로 골라낸 제주 감귤, 껍질을 벗기면 과즙이 뚝뚝 떨어집니다</p>
-        <p class="prod-note">당도 11brix 이상 선별 기준을 내건 제품입니다. <b>5kg 한 상자(대과)</b> 로켓프레시 상품이며, 과실 크기·개수는 수확 시기와 판매처 표기에 따라 달라질 수 있습니다.</p>
-      </div>
-      <div>
-        <div class="price-row"><span class="price">18,590원<span style="font-size:0.72rem;font-weight:700;color:var(--muted)"> 12/15 확인</span></span><span class="origin">제주</span></div>
-        <a href="https://link.coupang.com/a/jrcQ6elqxg" target="_blank" rel="sponsored noopener" class="act-btn act-orange">쿠팡에서 보기 ↗</a>
-      </div>
-    </div>
-
-    <div class="prod-card">
-      <div>
-        <span class="prod-tag">가정용 흠과 · 10kg</span>
-        <div class="prod-img">
-          <img src="./img/apple.jpg" alt="거창 사과 참고 이미지" width="800" height="1000" loading="lazy" decoding="async">
-          <span class="ai-badge">AI 생성 참고 이미지</span>
-        </div>
-        <h3>거창사과 가정용 흠과 10kg (흠집 중소과 38~42과)</h3>
-        <p class="prod-copy">아삭하고 달콤한 거창사과, 가정용으로 실속 있게 드세요</p>
-        <p class="prod-note">껍질에 흠집이 있는 가정용·주스용 부사사과입니다. <b>흠과 상품은 단순 변심 반품이 제한</b>될 수 있으니 판매처 안내를 먼저 확인하세요.</p>
-      </div>
-      <div>
-        <div class="price-row"><span class="price">25,830원<span style="font-size:0.72rem;font-weight:700;color:var(--muted)"> 12/15 확인</span></span><span class="origin">경남 거창</span></div>
-        <p style="font-size:0.76rem;font-weight:700;color:var(--muted);margin:-6px 0 10px">와우 할인가 · 일반 26,100원(12/12 판매처 표기)</p>
-        <a href="https://link.coupang.com/a/i7xi8vQIge" target="_blank" rel="sponsored noopener" class="act-btn act-orange">쿠팡에서 보기 ↗</a>
-      </div>
-    </div>
-
-    <div class="prod-card">
-      <div>
-        <span class="prod-tag">제철 · 청도</span>
-        <div class="prod-img">
-          <img src="./img/persimmon.jpg" alt="청도 단감 참고 이미지" width="800" height="1000" loading="lazy" decoding="async">
-          <span class="ai-badge">AI 생성 참고 이미지</span>
-        </div>
-        <h3>청도 특품 단감 중과 4kg</h3>
-        <p class="prod-copy">청도에서 온 단감, 아삭하고 달콤합니다</p>
-        <p class="prod-note">경북 청도군에서 나온 단감입니다. <b>4kg 한 상자</b>(100g당 315원, 12/15 판매처 표기) 상품이며, 수령 후 서늘한 곳에 두시고 흠·무름은 판매처 교환·환불 기준으로 신청하세요.</p>
-      </div>
-      <div>
-        <div class="price-row"><span class="price">12,600원<span style="font-size:0.72rem;font-weight:700;color:var(--muted)"> 12/15 확인</span></span><span class="origin">경북 청도</span></div>
-        <a href="https://link.coupang.com/a/jukBIftVy8" target="_blank" rel="sponsored noopener" class="act-btn act-orange">쿠팡에서 보기 ↗</a>
-      </div>
-    </div>
-  </div>
-  <p class="img-note">※ 상품 사진 3장은 실제 상품을 찍은 사진이 아니라 <b>AI로 만든 참고 이미지</b>입니다. 실제 과실의 크기·색·모양·포장은 판매처 상품 페이지와 수령한 상품이 기준입니다.</p>
-  <p style="font-size:0.78rem;color:var(--muted);margin-top:12px;line-height:1.65">※ 위 버튼은 <b>쿠팡 파트너스 제휴 링크</b>이며, 구매가 이뤄지면 달콤산지가 일정액의 수수료를 받습니다(가격은 그대로). 표시 가격은 상품별 확인일 기준(<b>감귤·사과·단감 2026-12-15</b>)이며 쿠폰·시세에 따라 달라졌을 수 있으니, 결제 직전 <b>쿠팡 상품 페이지의 금액</b>을 꼭 확인해 주세요. 결제·배송·교환·환불은 판매처(쿠팡) 정책에 따릅니다.</p>
 
   <!-- 4. 제철 과일 고르는 기준 — 네이버 블로그 연결(검색 유입) -->
   <div class="std-cta" style="margin-top:18px">
@@ -624,7 +707,7 @@ gtag('config', 'G-15TDY72GHG');
     <!-- ③ 파손 · 무름 보상 -->
     <div class="std-card wide">
       <span class="std-tag">③ 파손 · 무름 보상 기준</span>
-      <h3>파손·무름이 확인되면 100% 교환 또는 전액 환불</h3>
+      <h3>파손·무름이 확인되면 교환 또는 전액 환불 (달콤산지 표기 원칙)</h3>
       <p class="std-note" style="margin:-2px 0 10px">달콤산지·농가가 함께 쓰는 <b>표준 기준</b>이며, 실제 적용은 그 상품을 파는 판매처의 교환·환불 정책을 따릅니다.</p>
       <div class="std-table-wrap">
         <table class="std-table">
@@ -645,10 +728,6 @@ gtag('config', 'G-15TDY72GHG');
       <p class="std-note"><b>꼭 확인해 주세요.</b> 위 기준표는 달콤산지가 상품을 소개할 때 쓰는 표기 원칙이자, <b>농가·판매처가 상품 페이지에 그대로 쓸 수 있는 표준 양식</b>입니다.
         실제 결제·배송·교환·환불의 주체는 그 상품을 파는 <b>판매처</b>이며, 화면에 적힌 판매처의 교환·환불 정책과 판매자 안내가 우선합니다.
         택배사 과실로 확인되면 택배사 배상 절차를 함께 진행하고, 신선식품은 시간이 지나면 재판매가 어려워 <b>단순 변심 반품이 제한</b>될 수 있습니다(제한하는 경우 상품 페이지에 미리 안내합니다).</p>
-      <div class="std-cta">
-        🏡 <b>과수원·농가 사장님께</b> — 이 기준표는 사장님 상품 페이지에 그대로 넣을 수 있는 표준 양식입니다. 품종·중량만 바꾸고, 사장님 농장의 <b>실제 측정값과 보상 기준</b>을 채워 넣으시면 그대로 손님 신뢰가 됩니다.
-        기준표 파일이 필요하시면 <a href="mailto:a90915719@gmail.com?subject=%5B%EB%8B%AC%EC%BD%A4%EC%82%B0%EC%A7%80%5D%20%EC%84%A0%EB%B3%84%20%C2%B7%20%ED%8C%8C%EC%86%90%EB%B3%B4%EC%83%81%20%EA%B8%B0%EC%A4%80%ED%91%9C%20%EC%9A%94%EC%B2%AD">메일로 요청</a>해 주세요.
-      </div>
     </div>
   </div>
 
@@ -672,16 +751,18 @@ gtag('config', 'G-15TDY72GHG');
   <b style="color:#FFB067">달콤산지 (DALKOM SANJI)</b> · 운영자 양철배 · 문의 <a href="mailto:a90915719@gmail.com" style="color:#FFB067">a90915719@gmail.com</a><br>
   이 페이지는 산지직송 신선농산물 정보를 소개하며, 화면의 수아는 실제 인물이 아닌 AI 가상 캐릭터입니다.<br>
   <span class="js-affiliate-notice" hidden>이 사이트는 쿠팡 파트너스 활동의 일환으로, 이에 따른 일정액의 수수료를 제공받습니다.<br></span>
-  상품 결제·배송·교환·환불은 판매처(쿠팡)의 정책에 따릅니다. · <a href="./privacy.html" style="color:#FFB067">개인정보처리방침</a> · <a href="./admin.html" style="color:#FFB067">사업자용 대시보드</a>
+  상품 결제·배송·교환·환불은 판매처(쿠팡)의 정책에 따릅니다. · <a href="./privacy.html" style="color:#FFB067">개인정보처리방침</a><br>
+  <span class="biz-link"><a href="./admin.html" style="color:#FDBA74">사업자용 메뉴</a></span>
 </footer>
 
 <!-- 하단 1초 PWA 설치 배너 -->
 <div class="pwa-banner" id="pwaBanner">
   <div>
     <b>📲 달콤산지 홈화면 1초 앱설치</b>
-    <span>앱처럼 바탕화면에 꺼내두고 산지직송 특가 & 자동화 본부 바로 열기</span>
+    <span>홈화면에 꺼내두고 산지직송 상품 바로 보기</span>
   </div>
   <button class="pwa-btn" onclick="installApp()">1초 설치</button>
+  <button class="pwa-x" aria-label="설치 배너 닫기" onclick="document.getElementById('pwaBanner').style.display='none';document.body.style.paddingBottom='8px'">✕</button>
 </div>
 
 <div class="toast" id="toast"></div>
@@ -690,31 +771,24 @@ gtag('config', 'G-15TDY72GHG');
 const TRACKS = [
   {
     src: './audio/track1_intro.mp3',
-    bubble: '🍊 <b>산지직송 신선농산물!</b> 산지에서 바로 보내는 제철 과일을 중간 유통 단계를 줄여 소개해 드립니다. (화면의 수아는 AI 가상 캐릭터입니다.)',
+    bubble: '🍊 <b>산지직송 신선농산물!</b> 산지에서 바로 보내는 제철 과일을 중간 유통 단계를 줄여 소개해 드립니다. (화면의 수아는 AI 가상 캐릭터이며, 상품 정보·가격은 판매처 상품 페이지 기준입니다.)',
     captions: [
       [0.0, '🍊 안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다!'],
-      [0.26, '산지에서 바로 보내는 제철 과일을'],
-      [0.52, '중간 유통 단계를 줄여 소개해 드립니다!'],
-      [0.76, '아래 오늘의 산지직송 상품과 보관 안내를 확인해 보세요! ✨']
+      [0.34, '산지에서 바로 보내는 제철 과일을'],
+      [0.53, '중간 유통 단계를 줄여 소개해 드립니다!'],
+      [0.74, '상품 정보와 가격은 판매처 상품 페이지에서 확인해 주세요! ✨']
     ]
   },
   {
     src: './audio/track2_best.mp3',
-    bubble: '🔥 <b>이번 주 많이 찾는 상품!</b> 제주 서귀포 꼬마감귤 5kg & 청송 꿀 가공사과 10kg. 규격과 당도는 판매처 상품 페이지에서 확인해 주세요.',
+    bubble: '🔥 <b>오늘 소개하는 제철 과일!</b> 제주 감귤 5kg 대과 &amp; 거창사과 가정용 흠과 10kg. 규격과 가격은 판매처 상품 페이지에서 확인해 주세요.',
     captions: [
-      [0.0, '🔥 이번 주 가장 많이 찾는 상품!'],
-      [0.25, '제주 서귀포 노지 꼬마감귤 5kg과'],
-      [0.50, '주스용·가정용으로 찾는 청송 꿀 가공사과 10kg입니다!'],
-      [0.75, '규격과 당도는 판매처 상품 페이지에서 확인해 주세요! 🍊']
-    ]
-  },
-  {
-    src: './audio/track3_biz.mp3',
-    bubble: '🚀 <b>위탁판매 준비 도구!</b> 상단 [사장님 5단계 자동화본부]에서 키워드 발굴·마진 계산·상세페이지·정리 CSV를 한 화면에서 준비해 보세요.',
-    captions: [
-      [0.0, '🚀 달콤산지는 농가와 연결하는 위탁판매 도구도 준비하고 있습니다!'],
-      [0.32, '재고 0원! 신선농산물 부가세 면세 혜택!'],
-      [0.64, '상세페이지·쿠팡 등록 도구를 한 화면에서 준비할 수 있습니다! ⚡']
+      [0.0, '🔥 오늘 소개할 제철 과일 상품!'],
+      [0.15, '제주 감귤 5kg 대과와'],
+      [0.30, '거창사과 가정용 흠과 10kg입니다!'],
+      [0.51, '당도선별한 제주 감귤과'],
+      [0.65, '거창사과를 산지에서 보내 드립니다!'],
+      [0.81, '규격과 가격은 판매처 상품 페이지에서 확인해 주세요! 🍊']
     ]
   },
   {
@@ -722,9 +796,9 @@ const TRACKS = [
     bubble: '✅ <b>신선 보관 안내</b> 수령 후 과일 상태를 확인하시고, 파손·무름이 있으면 판매처(쿠팡)의 교환·환불 정책에 따라 신청하실 수 있습니다.',
     captions: [
       [0.0, '✅ 혹시 배송 중 과일이 무르거나 파손되었다면?'],
-      [0.32, '파손·무름이 있으면 판매처 정책에 따라'],
-      [0.62, '교환·환불을 신청하실 수 있습니다!'],
-      [0.84, '받으시면 즉시 박스를 열어 서늘한 곳에 보관해 주세요! 🍀']
+      [0.25, '수령 후 24시간 안에 사진과 함께 판매처에 신청해 주세요.'],
+      [0.55, '교환·환불은 판매처 정책에 따라 처리됩니다.'],
+      [0.79, '받으시면 바로 박스를 열어 서늘한 곳에 보관해 주세요! 🍀']
     ]
   }
 ];
