@@ -119,6 +119,18 @@ gtag('config', 'G-15TDY72GHG');
     .shop-head h2 { font-size: 1.02rem; font-weight: 900; display: flex; align-items: center; gap: 5px; line-height: 1.25; }
     .shop-head h2 span { color: var(--orange-bright); }
     .shop-date { font-size: 0.64rem; font-weight: 800; color: #FEF08A; background: rgba(255,122,26,0.16); border: 1px solid rgba(255,176,103,0.45); padding: 2px 8px; border-radius: 999px; white-space: nowrap; }
+
+    /* 상단 소개 문구 — 가계 물가·제철 농수산물 가격 비교 안내 */
+    .intro-note {
+      display: flex; align-items: center; justify-content: center; gap: 6px;
+      margin: 2px 0 8px; padding: 7px 8px; text-align: left;
+      background: linear-gradient(135deg, rgba(255, 122, 26, 0.15), rgba(50, 32, 21, 0.92));
+      border: 1px solid rgba(255, 176, 103, 0.42); border-radius: 12px;
+    }
+    .intro-ico { font-size: 1rem; line-height: 1; flex: 0 0 auto; }
+    .intro-txt { min-width: 0; }
+    .intro-txt b { display: block; font-size: 0.82rem; font-weight: 900; color: #FEF08A; line-height: 1.3; letter-spacing: -0.2px; word-break: keep-all; }
+    .intro-sub { display: block; font-size: 0.64rem; font-weight: 700; color: var(--muted); line-height: 1.4; margin-top: 1px; word-break: keep-all; }
     .prod-grid { display: grid; grid-template-columns: 1fr; gap: 7px; }
     .prod-card {
       background: var(--bg-panel); border: 1px solid var(--border);
@@ -479,6 +491,15 @@ gtag('config', 'G-15TDY72GHG');
 </header>
 
 <div class="wrap">
+  <!-- 0. 상단 소개 — 가계 물가·제철 농수산물 가격 비교 안내 (2026-12-20 추가) -->
+  <p class="intro-note" aria-label="가계 물가 안내">
+    <span class="intro-ico" aria-hidden="true">🍊</span>
+    <span class="intro-txt">
+      <b>여러분의 가계 물가 정보를 알려드립니다.</b>
+      <span class="intro-sub">제철 농수산물 가격·비교 정보를 이곳에서 참고하실 수 있습니다.</span>
+    </span>
+  </p>
+
   <!-- 1. 오늘의 산지직송 상품 3종 — 첫 화면에 사진·가격·쿠팡 버튼이 바로 보이도록 최상단 배치 -->
   <section aria-labelledby="productsTitle" id="products">
     <div class="shop-head">
@@ -595,7 +616,7 @@ gtag('config', 'G-15TDY72GHG');
         <div class="wave-bar" id="waveBar">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
-        <div class="caption-box" id="captionBox">🍊 화면을 터치하시면 AI 캐릭터 수아가 산지직송 상품을 안내합니다!</div>
+        <div class="caption-box" id="captionBox">🍊 화면을 터치하시면 수아가 가계 물가·제철 농수산물 가격 정보를 안내합니다!</div>
         <div class="tap-overlay" id="tapOverlay">
           <div class="play-cta">▶ 수아 AI 음성 안내 듣기</div>
           <div class="tap-sub">산지직송 상품 안내 · AI 가상 캐릭터</div>
@@ -609,8 +630,8 @@ gtag('config', 'G-15TDY72GHG');
         <div class="topic-list" id="topicList">
           <button class="topic-btn active" onclick="playTrack(0, this)">
             <div>
-              <b>🍊 1. 달콤산지 산지직송 인사 + 상품 안내</b>
-              <span>산지에서 바로 보내는 제철 과일 안내</span>
+              <b>🍊 1. 가계 물가 인사 + 산지직송 상품 안내</b>
+              <span>여러분의 가계 물가 정보를 알려드립니다</span>
             </div>
             <span class="topic-play">▶ 듣기</span>
           </button>
@@ -633,7 +654,7 @@ gtag('config', 'G-15TDY72GHG');
     </div>
 
     <div class="speech-bubble" id="speechBubble">
-      ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다.</b> 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 AI 음성으로 산지직송 상품 정보와 보관 안내를 들려드립니다.
+      ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다.</b> 여러분의 가계 물가 정보를 알려드립니다. 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 AI 음성으로 제철 농수산물 가격·비교 정보와 보관 안내를 들려드립니다.
     </div>
 
     <div class="quick-actions">
@@ -771,12 +792,14 @@ gtag('config', 'G-15TDY72GHG');
 const TRACKS = [
   {
     src: './audio/track1_intro.mp3',
-    bubble: '🍊 <b>산지직송 신선농산물!</b> 산지에서 바로 보내는 제철 과일을 중간 유통 단계를 줄여 소개해 드립니다. (화면의 수아는 AI 가상 캐릭터이며, 상품 정보·가격은 판매처 상품 페이지 기준입니다.)',
+    bubble: '🍊 <b>여러분의 가계 물가 정보를 알려드립니다!</b> 제철 농수산물 가격·비교 정보를 이곳에서 참고하실 수 있습니다. 산지에서 바로 보내는 제철 과일을 중간 유통 단계를 줄여 소개해 드립니다. (화면의 수아는 AI 가상 캐릭터이며, 상품 정보·가격은 판매처 상품 페이지 기준입니다.)',
     captions: [
       [0.0, '🍊 안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다!'],
-      [0.34, '산지에서 바로 보내는 제철 과일을'],
-      [0.53, '중간 유통 단계를 줄여 소개해 드립니다!'],
-      [0.74, '상품 정보와 가격은 판매처 상품 페이지에서 확인해 주세요! ✨']
+      [0.24, '여러분의 가계 물가 정보를 알려드립니다!'],
+      [0.39, '제철 농수산물 가격·비교 정보를 이곳에서 참고하실 수 있습니다!'],
+      [0.60, '산지에서 바로 보내는 제철 과일을'],
+      [0.69, '중간 유통 단계를 줄여 소개해 드립니다!'],
+      [0.84, '상품 정보와 가격은 판매처 상품 페이지에서 확인해 주세요! ✨']
     ]
   },
   {
