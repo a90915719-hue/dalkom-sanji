@@ -464,6 +464,94 @@ gtag('config', 'G-15TDY72GHG');
       font-weight: 800; font-size: 0.84rem; display: none; z-index: 3000;
       box-shadow: 0 8px 24px rgba(0,0,0,0.35);
     }
+
+    /* ===== 2026-12-20: 상단 슬림 수아 안내 바 + 상품 아래 컴팩트 음성 안내 목록 ===== */
+    .sua-bar {
+      display: flex; align-items: center; gap: 7px;
+      margin: 2px 0 8px; padding: 10px 8px;
+      background: linear-gradient(135deg, rgba(255, 122, 26, 0.22), rgba(50, 32, 21, 0.96) 72%);
+      border: 1px solid rgba(255, 176, 103, 0.5); border-radius: 16px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
+    }
+    .sua-ava {
+      position: relative; flex: 0 0 58px; width: 58px; height: 58px;
+      border-radius: 50%; overflow: hidden; background: #E9DDD2;
+      border: 2px solid var(--orange); box-shadow: 0 0 0 2px rgba(255, 176, 103, 0.22);
+    }
+    .sua-ava img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: 50% 30%; pointer-events: none;
+      transform: scale(1.3); transform-origin: 50% 32%;
+    }
+    .sua-ava #avatarTalk { opacity: 0; will-change: opacity; }
+    .sua-bar.playing .sua-ava { border-color: #4ADE80; box-shadow: 0 0 0 3px rgba(74, 222, 128, 0.28); }
+    .sua-txt { flex: 1 1 auto; min-width: 0; }
+    .sua-txt b {
+      display: block; font-size: 0.70rem; font-weight: 900; color: #FEF08A;
+      line-height: 1.3; letter-spacing: -0.35px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sua-txt span {
+      display: block; font-size: 0.59rem; font-weight: 700; color: var(--muted);
+      line-height: 1.35; margin-top: 2px; letter-spacing: -0.3px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .sua-act { flex: 0 0 auto; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+    .sua-play {
+      background: linear-gradient(135deg, #FF7A1A, #EA580C); color: #fff;
+      border: 1.5px solid #FEF08A; border-radius: 999px; padding: 6px 10px;
+      font-size: 0.72rem; font-weight: 900; line-height: 1.1; white-space: nowrap;
+      cursor: pointer; box-shadow: 0 3px 10px rgba(234, 88, 12, 0.4);
+    }
+    .sua-bar.playing .sua-play { background: linear-gradient(135deg, #15803D, #166534); border-color: #86EFAC; }
+    .sua-more { font-size: 0.58rem; font-weight: 800; color: #FDBA74; text-decoration: none; white-space: nowrap; line-height: 1.2; }
+    @media (max-width: 370px) {
+      .sua-bar { gap: 6px; padding: 11px 7px; }
+      .sua-ava { flex-basis: 56px; width: 56px; height: 56px; }
+      .sua-txt b { font-size: 0.62rem; letter-spacing: -0.4px; }
+      .sua-txt span { font-size: 0.53rem; letter-spacing: -0.3px; }
+      .sua-act { gap: 2px; }
+      .sua-play { padding: 5px 8px; font-size: 0.66rem; }
+      .sua-more { font-size: 0.55rem; }
+    }
+    @media (min-width: 720px) {
+      .sua-bar { max-width: 640px; margin-left: auto; margin-right: auto; padding: 12px 14px; gap: 12px; }
+      .sua-ava { flex-basis: 64px; width: 64px; height: 64px; }
+      .sua-txt b { font-size: 0.92rem; }
+      .sua-txt span { font-size: 0.76rem; }
+      .sua-play { font-size: 0.84rem; padding: 8px 16px; }
+      .sua-more { font-size: 0.66rem; }
+    }
+
+    .studio.compact { padding: 9px 10px; border-radius: 16px; border-width: 1.5px; margin: 10px 0 12px; box-shadow: 0 8px 22px rgba(0,0,0,0.4); }
+    .studio.compact .studio-head { padding-bottom: 6px; margin-bottom: 7px; gap: 4px; }
+    .studio.compact .studio-title { font-size: 0.86rem; }
+    .studio.compact .live-pill { font-size: 0.62rem; padding: 2px 8px; gap: 4px; }
+    .studio.compact .live-dot { width: 6px; height: 6px; }
+    .studio.compact .vg-hint { font-size: 0.62rem; color: #86EFAC; font-weight: 800; }
+    .studio.compact .topic-list { gap: 5px; }
+    .studio.compact .topic-btn { padding: 6px 9px; border-radius: 10px; gap: 6px; border-width: 1px; }
+    .studio.compact .topic-btn b { font-size: 0.74rem; line-height: 1.3; }
+    .studio.compact .topic-btn span { display: block; font-size: 0.62rem; line-height: 1.3; }
+    .studio.compact .topic-play { font-size: 0.6rem; padding: 3px 8px; }
+    .studio.compact .vg-now {
+      display: flex; align-items: center; gap: 7px; margin-top: 7px;
+      background: rgba(15, 10, 6, 0.72); border: 1px solid rgba(255, 176, 103, 0.3);
+      border-radius: 10px; padding: 5px 8px;
+    }
+    .studio.compact .wave-bar { position: static; transform: none; height: 18px; opacity: 0.35; flex: 0 0 auto; }
+    .studio.compact .wave-bar.on { opacity: 1; }
+    .studio.compact .wave-bar i { width: 3px; }
+    .studio.compact .caption-box {
+      position: static; flex: 1 1 auto; min-width: 0; min-height: 0; padding: 0;
+      border: none; background: transparent; border-radius: 0;
+      font-size: 0.68rem; font-weight: 800; line-height: 1.4; text-align: left;
+      color: #FEF9C3; display: block;
+    }
+    .studio.compact .speech-bubble { margin-top: 7px; padding: 7px 9px; font-size: 0.7rem; line-height: 1.5; border-left-width: 3px; }
+    .studio.compact .ai-note { margin-top: 6px; padding: 5px 7px; font-size: 0.62rem; line-height: 1.45; }
+    .studio.compact .quick-actions { margin-top: 7px; gap: 5px; grid-template-columns: repeat(3, 1fr); }
+    .studio.compact .quick-actions .act-btn { padding: 7px 4px; font-size: 0.64rem; border-radius: 9px; }
   </style>
 </head>
 <body>
@@ -491,14 +579,21 @@ gtag('config', 'G-15TDY72GHG');
 </header>
 
 <div class="wrap">
-  <!-- 0. 상단 소개 — 가계 물가·제철 농수산물 가격 비교 안내 (2026-12-20 추가) -->
-  <p class="intro-note" aria-label="가계 물가 안내">
-    <span class="intro-ico" aria-hidden="true">🍊</span>
-    <span class="intro-txt">
-      <b>여러분의 가계 물가 정보를 알려드립니다.</b>
-      <span class="intro-sub">제철 농수산물 가격·비교 정보를 이곳에서 참고하실 수 있습니다.</span>
-    </span>
-  </p>
+  <!-- 0. 상단 슬림 수아 안내 바 — 가계 물가·제철 농수산물 안내 + 수아 미니 아바타 + 듣기 (2026-12-20 개편: intro-note 통합) -->
+  <section class="sua-bar" id="suaBar" aria-label="AI 가상 캐릭터 수아 가계 물가 안내">
+    <div class="sua-ava">
+      <img src="./avatar_idle.png" id="avatarIdle" alt="달콤산지 AI 가상 캐릭터 수아">
+      <img src="./avatar_talk.png" id="avatarTalk" alt="">
+    </div>
+    <div class="sua-txt">
+      <b>고물가 시대, 장바구니를 조금이라도 가볍게!</b>
+      <span>과일·해산물·대파·양파 등 농수산물 가격·비교 정보</span>
+    </div>
+    <div class="sua-act">
+      <button type="button" class="sua-play" id="suaPlayBtn" onclick="toggleSuaIntro()" aria-label="수아 가계 물가 안내 듣기">▶ 듣기</button>
+      <a href="#voiceGuide" class="sua-more">주제 2·3 듣기 ▾</a>
+    </div>
+  </section>
 
   <!-- 1. 오늘의 산지직송 상품 3종 — 첫 화면에 사진·가격·쿠팡 버튼이 바로 보이도록 최상단 배치 -->
   <section aria-labelledby="productsTitle" id="products">
@@ -584,83 +679,54 @@ gtag('config', 'G-15TDY72GHG');
     <p class="aff-note">※ 위 버튼은 <b>쿠팡 파트너스 제휴 링크</b>이며, 구매가 이뤄지면 달콤산지가 일정액의 수수료를 받습니다(가격은 그대로). 표시 가격·단가·배송·도착 예정·상품평 수는 <b>2026-12-19 기준</b>으로 쿠팡 앱 화면에서 확인한 값이며, 쿠폰·시세·배송지에 따라 달라질 수 있으니 결제 직전 <b>쿠팡 상품 페이지의 금액과 배송 안내</b>를 꼭 확인해 주세요. 결제·배송·교환·환불은 판매처(쿠팡) 정책에 따릅니다.</p>
   </section>
 
-  <!-- 2. AI 말하는 영상 안내 비서 (상품 아래로 이동) -->
-  <section class="studio">
+  <!-- 2. 수아 음성 안내 — 상품 아래 슬림 목록 (2026-12-20: 큰 아바타 무대 제거, 주제 버튼·자막·말풍선 축소) -->
+  <section class="studio compact" id="voiceGuide" aria-label="수아 음성 안내 목록">
     <div class="studio-head">
-      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
-        <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveTxt">AI 매니저 대기중</span></span>
-        <div class="studio-title">달콤산지 <span>AI 가상 캐릭터 수아</span> 음성 안내</div>
-      </div>
-      <span style="font-size:0.74rem;color:#86EFAC;font-weight:800">🔊 터치하면 AI 음성 안내가 재생됩니다</span>
+      <span class="live-pill" id="livePill"><span class="live-dot"></span><span id="liveTxt">AI 매니저 대기중</span></span>
+      <div class="studio-title">달콤산지 <span>수아</span> 음성 안내</div>
     </div>
 
-    <div class="studio-grid">
-      <!-- 왼쪽 아바타 무대 -->
-      <div>
-      <div class="stage" onclick="togglePlayCurrent()">
-        <div class="motion-box" id="motionBox">
-          <img src="./avatar_idle.png" class="avatar-img" id="avatarIdle" alt="달콤산지 AI 가상 캐릭터 수아">
-          <img src="./avatar_talk.png" class="avatar-img" id="avatarTalk" alt="달콤산지 AI 가상 캐릭터 수아가 말하는 모습">
+    <div class="topic-list" id="topicList">
+      <button class="topic-btn active" onclick="playTrack(0, this)">
+        <div>
+          <b>🍊 1. 고물가 시대, 장바구니를 조금이라도 가볍게!</b>
+          <span>과일·해산물·대파·양파 등 농수산물 가격·비교 정보</span>
         </div>
-        <div class="vignette"></div>
-        <div class="stage-top">
-          <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
-            <div class="mgr-tag">
-              <b>AI 매니저 수아</b>
-              <span>AI 가상 캐릭터 · 산지직송 안내</span>
-            </div>
-            <span style="background:#FEF08A;color:#7C2D12;font-size:0.66rem;font-weight:900;padding:4px 8px;border-radius:6px;border:1px solid #FDE047;white-space:nowrap">AI 가상인물</span>
-          </div>
-          <button class="hdr-btn" style="background:rgba(0,0,0,0.7);color:#FEF08A;border:1px solid #FFB067;padding:5px 10px" onclick="event.stopPropagation();stopAudio()">⏹ 정지</button>
+        <span class="topic-play">▶ 듣기</span>
+      </button>
+      <button class="topic-btn" onclick="playTrack(1, this)">
+        <div>
+          <b>🔥 2. 제철 인기 · 제주 감귤 &amp; 거창사과</b>
+          <span>제주 감귤 5kg 대과 · 거창사과 가정용 흠과 10kg</span>
         </div>
-        <div class="wave-bar" id="waveBar">
-          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        <span class="topic-play">▶ 듣기</span>
+      </button>
+      <button class="topic-btn" onclick="playTrack(2, this)">
+        <div>
+          <b>✅ 3. 신선 보관 안내 &amp; 과일 보관 꿀팁</b>
+          <span>파손·무름은 판매처 교환·환불 정책 안내</span>
         </div>
-        <div class="caption-box" id="captionBox">🍊 화면을 터치하시면 수아가 가계 물가·제철 농수산물 가격 정보를 안내합니다!</div>
-        <div class="tap-overlay" id="tapOverlay">
-          <div class="play-cta">▶ 수아 AI 음성 안내 듣기</div>
-          <div class="tap-sub">산지직송 상품 안내 · AI 가상 캐릭터</div>
-        </div>
-      </div>
-      <p class="ai-note">ℹ️ 수아는 실제 인물이 아닌 <b>AI 가상 캐릭터</b>입니다. 음성은 AI로 생성되며, 상품 정보·가격은 판매처(쿠팡) 상품 페이지를 확인해 주세요.</p>
-      </div>
+        <span class="topic-play">▶ 듣기</span>
+      </button>
+    </div>
 
-      <!-- 오른쪽 원터치 주제 버튼 (소비자 안내 3종) -->
-      <div>
-        <div class="topic-list" id="topicList">
-          <button class="topic-btn active" onclick="playTrack(0, this)">
-            <div>
-              <b>🍊 1. 가계 물가 인사 + 산지직송 상품 안내</b>
-              <span>여러분의 가계 물가 정보를 알려드립니다</span>
-            </div>
-            <span class="topic-play">▶ 듣기</span>
-          </button>
-          <button class="topic-btn" onclick="playTrack(1, this)">
-            <div>
-              <b>🔥 2. 제철 인기 · 제주 감귤 & 거창사과</b>
-              <span>제주 감귤 5kg 대과 · 거창사과 가정용 흠과 10kg</span>
-            </div>
-            <span class="topic-play">▶ 듣기</span>
-          </button>
-          <button class="topic-btn" onclick="playTrack(2, this)">
-            <div>
-              <b>✅ 3. 신선 보관 안내 & 과일 보관 꿀팁</b>
-              <span>파손·무름은 판매처 교환·환불 정책 안내</span>
-            </div>
-            <span class="topic-play">▶ 듣기</span>
-          </button>
-        </div>
+    <div class="vg-now">
+      <div class="wave-bar" id="waveBar">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
       </div>
+      <div class="caption-box" id="captionBox">🍊 '듣기'를 누르면 수아가 고물가 시대 장바구니·생활 농수산물 가격 정보를 안내합니다!</div>
     </div>
 
     <div class="speech-bubble" id="speechBubble">
-      ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다.</b> 여러분의 가계 물가 정보를 알려드립니다. 위 주제 버튼을 누르시거나 왼쪽 화면을 터치하시면 AI 음성으로 제철 농수산물 가격·비교 정보와 보관 안내를 들려드립니다.
+      ✨ <b>안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다!</b> 요즘 같은 고물가 시대에 여러분의 장바구니를 조금이라도 가볍게 해 드리려 합니다. 과일과 해산물은 물론, 대파·양파 같은 생활 농수산물 가격과 비교 정보까지 이곳에서 참고하실 수 있습니다. 상품 정보와 실제 가격은 판매처 상품 페이지에서 확인해 주세요.
     </div>
 
+    <p class="ai-note">ℹ️ 수아는 실제 인물이 아닌 <b>AI 가상 캐릭터</b>입니다. 음성은 AI로 생성되며, 상품 정보·가격은 판매처(쿠팡) 상품 페이지를 확인해 주세요.</p>
+
     <div class="quick-actions">
-      <a href="#products" class="act-btn act-orange">🛒 오늘의 산지직송 상품 보기</a>
-      <a href="#standard" class="act-btn act-dark">🍊 선별·파손보상 기준 보기</a>
-      <a href="javascript:shareSite()" class="act-btn act-green">💬 카톡으로 사이트 공유하기</a>
+      <a href="#products" class="act-btn act-orange">🛒 오늘의 상품 보기</a>
+      <a href="#standard" class="act-btn act-dark">🍊 선별·보상 기준</a>
+      <a href="javascript:shareSite()" class="act-btn act-green">💬 카톡 공유</a>
     </div>
   </section>
 
@@ -792,14 +858,13 @@ gtag('config', 'G-15TDY72GHG');
 const TRACKS = [
   {
     src: './audio/track1_intro.mp3',
-    bubble: '🍊 <b>여러분의 가계 물가 정보를 알려드립니다!</b> 제철 농수산물 가격·비교 정보를 이곳에서 참고하실 수 있습니다. 산지에서 바로 보내는 제철 과일을 중간 유통 단계를 줄여 소개해 드립니다. (화면의 수아는 AI 가상 캐릭터이며, 상품 정보·가격은 판매처 상품 페이지 기준입니다.)',
+    bubble: '🍊 <b>고물가 시대, 장바구니를 조금이라도 가볍게!</b> 요즘 같은 고물가 시대에 여러분의 장바구니를 조금이라도 가볍게 해 드리려 합니다. 과일과 해산물은 물론, 대파·양파 같은 생활 농수산물 가격과 비교 정보까지 이곳에서 참고하실 수 있습니다. 상품 정보와 실제 가격은 판매처 상품 페이지에서 확인해 주세요.',
     captions: [
       [0.0, '🍊 안녕하세요! 달콤산지 AI 가상 캐릭터 수아입니다!'],
-      [0.24, '여러분의 가계 물가 정보를 알려드립니다!'],
-      [0.39, '제철 농수산물 가격·비교 정보를 이곳에서 참고하실 수 있습니다!'],
-      [0.60, '산지에서 바로 보내는 제철 과일을'],
-      [0.69, '중간 유통 단계를 줄여 소개해 드립니다!'],
-      [0.84, '상품 정보와 가격은 판매처 상품 페이지에서 확인해 주세요! ✨']
+      [0.218, '요즘 같은 고물가 시대에 여러분의 장바구니를 조금이라도 가볍게 해 드리려 합니다!'],
+      [0.475, '과일과 해산물은 물론, 대파·양파 같은 생활 농수산물 가격과 비교 정보까지'],
+      [0.685, '이곳에서 참고하실 수 있습니다!'],
+      [0.815, '상품 정보와 실제 가격은 판매처 상품 페이지에서 확인해 주세요! ✨']
     ]
   },
   {
@@ -872,7 +937,7 @@ function renderLipSync() {
   // 파형 바 애니메이션
   const bars = document.querySelectorAll('#waveBar i');
   bars.forEach((b, idx) => {
-    const h = Math.max(5, Math.min(24, (level * 36) * (0.6 + Math.abs(Math.sin(Date.now() / 110 + idx)))));
+    const h = Math.max(4, Math.min(18, (level * 28) * (0.6 + Math.abs(Math.sin(Date.now() / 110 + idx)))));
     b.style.height = h + 'px';
   });
 
@@ -894,7 +959,8 @@ function playTrack(idx, btn) {
   else document.querySelectorAll('.topic-btn')[idx].classList.add('active');
 
   document.getElementById('speechBubble').innerHTML = TRACKS[idx].bubble;
-  document.getElementById('tapOverlay').classList.add('hidden');
+  const tap = document.getElementById('tapOverlay');
+  if (tap) tap.classList.add('hidden');
   setupAudioAnalyser();
   if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
 
@@ -905,6 +971,7 @@ function playTrack(idx, btn) {
     document.getElementById('liveTxt').textContent = '수아가 안내 중';
     cancelAnimationFrame(rafId);
     renderLipSync();
+    updateSuaBtn();
   }).catch(() => {
     showToast('🔊 화면을 한 번 더 터치하시면 음성이 재생됩니다.');
   });
@@ -917,6 +984,21 @@ function togglePlayCurrent() {
     playTrack(currentIdx);
   }
 }
+// 상단 슬림 수아 바의 '▶ 듣기 / ⏸ 정지' 버튼 동기화
+const CAPTION_DEFAULT = "🍊 '듣기'를 누르면 수아가 고물가 시대 장바구니·생활 농수산물 가격 정보를 안내합니다!";
+function updateSuaBtn() {
+  const btn = document.getElementById('suaPlayBtn');
+  const bar = document.getElementById('suaBar');
+  if (!btn || !bar) return;
+  const introPlaying = currentIdx === 0 && !audio.paused && !audio.ended;
+  btn.textContent = introPlaying ? '⏸ 정지' : '▶ 듣기';
+  btn.setAttribute('aria-label', introPlaying ? '수아 가계 물가 안내 정지' : '수아 가계 물가 안내 듣기');
+  bar.classList.toggle('playing', introPlaying);
+}
+function toggleSuaIntro() {
+  if (currentIdx === 0 && !audio.paused && !audio.ended) { stopAudio(); return; }
+  playTrack(0);
+}
 function stopAudio() {
   audio.pause();
   audio.currentTime = 0;
@@ -924,13 +1006,17 @@ function stopAudio() {
   document.getElementById('waveBar').classList.remove('on');
   document.getElementById('livePill').classList.remove('speaking');
   document.getElementById('liveTxt').textContent = 'AI 매니저 대기중';
-  document.getElementById('tapOverlay').classList.remove('hidden');
+  document.getElementById('captionBox').textContent = CAPTION_DEFAULT;
+  const tap = document.getElementById('tapOverlay');
+  if (tap) tap.classList.remove('hidden');
+  updateSuaBtn();
 }
 audio.addEventListener('ended', () => {
   document.getElementById('avatarTalk').style.opacity = 0;
   document.getElementById('waveBar').classList.remove('on');
   document.getElementById('livePill').classList.remove('speaking');
   document.getElementById('liveTxt').textContent = '안내 완료 · 다른 주제 선택';
+  updateSuaBtn();
 });
 
 // PWA 1초 설치 & Service Worker 등록
